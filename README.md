@@ -1,6 +1,6 @@
 # goldbach-conjecture
 
-Allen 与 Claude 关于哥德巴赫猜想的讨论记录。
+Allen 与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini）关于哥德巴赫猜想的讨论记录与论文。
 
 ## 讨论文件
 
