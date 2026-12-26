@@ -22,18 +22,18 @@
 | `theoremB` | 定理 B | 熵公设 + 引理 K（作为前提）⇒ r*(N) ~ S(N)·N/(log N)² |
 | `D2_le_chi2` | 命题 C 上界 | 0 < p, q < 1 时每一片的相对熵 ≤ χ² 表达式（单片形式） |
 
-## 已检查的三刀瘦身法（`GoldbachEntropy/Slim.lean`）
+## 已检查的公设削弱（`GoldbachEntropy/Slim.lean`，命题 E）
 
 | Lean 名称 | 论文中的位置 | 内容 |
 |---|---|---|
-| `ihatMinus_le_ihat` | 9.7 节第一刀 | 单侧接触亏损 `Î⁻_W(N) ≤ Î_W(N)`（不强于原双侧互信息） |
-| `theoremA_slim1` | 9.7 节第一刀 | `W > 0`、`K > 0` 且 `Î⁻_W(N) < 1` ⇒ `N = p + q`（互素素数对） |
-| `witness_N10` | 9.7 节第一刀 | `Î₁⁻(10) = 0 < 1 < Î₁(10)`（严格更弱的真实素数见证） |
-| `K_N_one_pos` | 9.7 节第二刀 | 对一切 `N ≥ 3`，固定 `W = 1` 无条件有 `0 < K₁(N)` |
-| `theoremA_slim2` | 9.7 节第二刀 | `N ≥ 3` 且 `Î₁⁻(N) < 1` ⇒ `N = p + q`（无需 `K > 0` 前提与 Siegel–Walfisz） |
-| `unconditioned_headroom` | 9.7 节第二刀 | `33/50 ≤ a/b ≤ 1` 且 `0 < b ≤ 1/10` 时，`dMinus a b / b < 1/7` |
-| `slim_hierarchy` | 9.7 节第三刀 | `Î₁ < 1 ⇒ Î₁⁻ < 1 ⇒ ψ⁻(R/K₁) < 1` |
-| `minimal_core_iff_goldbach` | 9.7 节第三刀 | `ψ⁻(R/K₁) < 1 ↔ ∃ 互素素数 p + q = N`（难度守恒双向等价） |
+| `ihatMinus_le_ihat` | 9.7 节 / A.10 第一步 | 单侧版本 `Î⁻_W(N) ≤ Î_W(N)`（不强于原双侧互信息） |
+| `theoremA_slim1` | 9.7 节 / A.10 第一步 | `W > 0`、`K > 0` 且 `Î⁻_W(N) < 1` ⇒ `N = p + q`（互素素数对） |
+| `witness_N10` | 9.7 节 / A.10 第一步 | `Î₁⁻(10) = 0 < 1 < Î₁(10)`（真实素数上的严格削弱见证） |
+| `K_N_one_pos` | 9.7 节 / A.10 第二步 | 对一切 `N ≥ 3`，不按余数分片（`w = 1`）时 `0 < K₁(N)` 自动成立 |
+| `theoremA_slim2` | 9.7 节 / A.10 第二步 | `N ≥ 3` 且 `Î₁⁻(N) < 1` ⇒ `N = p + q`（无需 `K > 0` 前提与 Siegel–Walfisz） |
+| `unconditioned_headroom` | 9.7 节 / A.10 第二步 | `33/50 ≤ a/b ≤ 1` 且 `0 < b ≤ 1/10` 时，`dMinus a b / b < 1/7` |
+| `slim_hierarchy` | 9.7 节 / A.10 第三步 | `Î₁ < 1 ⇒ Î₁⁻ < 1 ⇒ ψ⁻(R/K₁) < 1` |
+| `minimal_core_iff_goldbach` | 9.7 节 / A.10 第三步 | `ψ⁻(R/K₁) < 1 ↔ ∃ 互素素数 p + q = N`（与哥德巴赫双向等价） |
 
 ## 作为前提写出、没有在 Lean 中检查的
 

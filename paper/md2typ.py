@@ -24,6 +24,7 @@ DM = [
     (r'\sum_t \omega_t\,\psi', r'sum_t omega_t psi(a_t \/ b_t) >= psi(sum_t omega_t a_t \/ b_t) = psi(1/K sum_t P(t) a_t) = psi(R \/ K).'),
     (r'K_w(N)\,\varphi(N) =', r'K_w (N) phi(N) = (1+o(1)) frak(S)_w (N) N/(ln N)^2, \ frak(S)_w (N) = product_(p <= w\ p divides.not N) (1 - 1/(p-1)^2) product_(p divides N) p/(p-1),'),
     (r'\chi^2_t = \delta^2', r'chi_t^2 &= delta^2 (1/(p_t q_t) + 1/(p_t (1-q_t)) + 1/((1-p_t) q_t) + 1/((1-p_t)(1-q_t))) \ &= delta^2/(p_t (1-p_t) q_t (1-q_t)) = (a_t-b_t)^2/(b_t (1-p_t)(1-q_t)).'),
+    (r'\hat I_1(N) < 1 \;\Longrightarrow\;', r'hat(I)_1 (N) < 1 quad ==> quad hat(I)_1^(-) (N) < 1 quad ==> quad psi^(-) ((R(N))/(K_1 (N))) < 1 quad <==> quad r^* (N) > 0 .'),
 ]
 CHAIN = '#align(center)[HL-AP（猜想） $==>$ 熵公设 E $==>$ 二元 Hardy–Littlewood 渐近公式 $==>$ 足够大的偶数的哥德巴赫]'
 
@@ -71,6 +72,13 @@ def table(rows):
     cells = [[c.strip() for c in r.strip().strip('|').split('|')] for r in rows]
     head, body = cells[0], cells[2:]
     n = len(head)
+    if n == 4 and '代表性结果' in ''.join(head):
+        out = ['#block[#set text(size: 9.2pt); #figure(table(columns: (0.95fr, 1.15fr, 2.0fr, 1.2fr), align: left + horizon, stroke: 0.4pt + luma(160), inset: 4.5pt,']
+        out.append('  ' + ', '.join('table.header(' + ', '.join('[#strong[' + inline(c) + ']]' for c in head) + ')' for _ in [0]) + ',')
+        for r in body:
+            out.append('  ' + ', '.join('[' + inline(c) + ']' for c in r) + ',')
+        out.append('))]')
+        return '\n'.join(out)
     out = [f'#figure(table(columns: {n}, align: left + horizon, stroke: 0.4pt + luma(160), inset: 5pt,']
     out.append('  ' + ', '.join('table.header(' + ', '.join('[#strong[' + inline(c) + ']]' for c in head) + ')' for _ in [0]) + ',')
     for r in body:
@@ -169,6 +177,7 @@ preamble = r'''#set document(title: "An Extremely Stupid Proof of the Goldbach C
 #show strong: set text(font: ("New Computer Modern", "Noto Sans CJK SC"))
 #show raw: set text(font: ("DejaVu Sans Mono", "Noto Sans Mono CJK SC"), size: 9pt)
 #show figure: set block(breakable: true)
+#show table.cell: set par(justify: false)
 #set table(fill: (x, y) => if y == 0 { luma(235) })
 
 #align(center)[

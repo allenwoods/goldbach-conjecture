@@ -122,11 +122,11 @@ b+=T(20,400,"信息量 Î 总是高于这条曲线。曲线在 x = 0（没有接
 svg("fig4-phi.svg",Wd,415,b)
 # ---------- fig5: corridor light-column, height baffle & zipper ----------
 b=""
-b+=T(20,26,"图 5　二维走廊光柱、高度挡板与“拉链错位”（以 N = 160、W = 6 为例）",15,weight="bold")
+b+=T(20,26,"图 5　余数通道、高度界限与“拉链式错位”（以 N = 160、W = 6 为例）",15,weight="bold")
 
 # Panel (a): light-column folding in symmetric space
 b+='<rect x="18" y="42" width="300" height="176" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>\n'
-b+=T(28,60,"(a) 光柱对折：对称空间（面积独立）",12,weight="bold",fill="#222")
+b+=T(28,60,"(a) 通道对折：对称空间（面积独立相乘）",12,weight="bold",fill="#222")
 ax,ayT,ayB=60,80,186
 ayM=(ayT+ayB)/2
 cw,cg=34,7
@@ -149,26 +149,26 @@ for t in range(6):
     elif t==1:
         b+=f'<rect x="{cx}" y="{ayT}" width="{cw}" height="{ayB-ayT}" rx="4" fill="#ffffff" stroke="#999" stroke-width="1"/>\n'
         b+=T(mx,ayT+22,"折→3",10,"middle","#555")
-        b+=T(mx,ayB-14,"撞死区",9.5,"middle","#777")
+        b+=T(mx,ayB-14,"落入死区",9.0,"middle","#777")
     else:
         b+=f'<rect x="{cx}" y="{ayT}" width="{cw}" height="{ayB-ayT}" rx="4" fill="#eeeeee" stroke="#cccccc" stroke-width="1"/>\n'
         b+=T(mx,ayT+22,"死",10,"middle","#888")
         b+=T(mx,ayB-14,dead_lbl[t],9.5,"middle","#888")
     b+=T(mx,ayB+13,str(t),10,"middle","#222" if t==5 else "#666","bold" if t==5 else "normal")
 b+=f'<line x1="{ax-9}" y1="{ayM}" x2="{ax+6*cw+5*cg+4}" y2="{ayM}" stroke="#d68910" stroke-width="1.3" stroke-dasharray="5 3"/>\n'
-b+=T(180,211,"t mod 6（仅 t=5 自镜像，再切 p=7 面积×5/7）",10.5,"middle","#555")
+b+=T(180,211,"t mod 6（只有 t=5 映到自己，再看 p=7 面积×5/7）",10.2,"middle","#555")
 
 # Panel (b): zoom into corridor t=5 with height baffle n=49
 b+='<rect x="330" y="42" width="332" height="176" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>\n'
-b+=T(340,60,"(b) 放大 t = 5 光柱：高度挡板导致红蓝混居",12,weight="bold",fill="#222")
+b+=T(340,60,"(b) 放大 t = 5 这一片：越过 49 = 7² 后红蓝同住一片",11.5,weight="bold",fill="#222")
 b+='<rect x="344" y="70" width="304" height="20" rx="4" fill="#e5e7e9" stroke="#bbbbbb" stroke-width="1"/>\n'
-b+=T(496,84,"天花板投影（筛法视角）：整条走廊同影，分不清红蓝",10.2,"middle","#444")
+b+=T(496,84,"只看余数（筛法视角）：整片投下同一道影子，分不清红蓝",9.8,"middle","#444")
 txL,txR,ty,th=344,648,118,46
 b+=f'<rect x="{txL}" y="{ty}" width="{txR-txL}" height="{th}" rx="8" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>\n'
 def mapX(n): return 356+(n/160)*280
 x49=mapX(49)
 b+=f'<line x1="{x49:.1f}" y1="{ty-8}" x2="{x49:.1f}" y2="{ty+th+10}" stroke="#333" stroke-width="1.4" stroke-dasharray="4 3"/>\n'
-b+=T(x49,ty+th+23,"挡板 49 = 7²",10,"middle","#222","bold")
+b+=T(x49,ty+th+23,"界限 49 = 7²",10,"middle","#222","bold")
 pts_t5=[n for n in range(1,160) if math.gcd(n,160)==1 and n%6==5]
 for i,n in enumerate(pts_t5):
     cx=mapX(n); cy=ty+th/2+(-7 if i%2==0 else 7)
@@ -182,11 +182,11 @@ for i,n in enumerate(pts_t5):
         b+=f'<line x1="{cx:.1f}" y1="{cy-r:.1f}" x2="{cx:.1f}" y2="{ty-2}" stroke="#2471a3" stroke-width="0.8" stroke-dasharray="2 2"/>\n'
         b+=T(lx,ty-5,lbl,9.5,"middle","#2471a3","bold")
 b+=T(388,209,"< 49 全红（素数）",10.5,"middle","#c0392b")
-b+=T(554,209,"≥ 49 红蓝混居（17 红 / 3 蓝）",10.5,"middle","#2471a3")
+b+=T(554,209,"≥ 49 红蓝同片（17 红 / 3 蓝）",10.5,"middle","#2471a3")
 
 # Panel (c): folded mirror comparison (real vs zipper counterfeit)
 b+='<rect x="18" y="230" width="644" height="202" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>\n'
-b+=T(28,250,"(c) 沿 N/2 = 80 对折：真实整数（左，无串通）vs 拉链错位替身（右，同影但零接触）",12,weight="bold",fill="#222")
+b+=T(28,250,"(c) 沿 N/2 = 80 对折：真实的数（左）与错位排列的假权重（右）",12,weight="bold",fill="#222")
 b+=f'<line x1="340" y1="262" x2="340" y2="422" stroke="#d5dbdb" stroke-width="1.2" stroke-dasharray="4 3"/>\n'
 
 real_pairs=[(n,160-n,isprime(n),isprime(160-n)) for n in pts_t5 if n<80]
@@ -194,7 +194,7 @@ zip_pairs=[(i%2==0,i%2==1) for i in range(10)]
 
 def draw_fold(x_start,step,pairs,title,tcol,sub,is_zip):
     xc=x_start+4.5*step
-    b_loc=T(xc,272,title,11,"middle",tcol,"bold")
+    b_loc=T(xc,272,title,10.6,"middle",tcol,"bold")
     yT,yM,yB=302,338,374
     bx=x_start-16; bw=9*step+32
     b_loc+=f'<rect x="{bx}" y="{yT-14}" width="{bw}" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>\n'
@@ -224,26 +224,26 @@ def draw_fold(x_start,step,pairs,title,tcol,sub,is_zip):
         else:
             b_loc+=T(cx,yT-17,"红" if pb else "蓝",9,"middle","#c0392b" if pb else "#2471a3")
             b_loc+=T(cx,yB+25,"红" if pa else "蓝",9,"middle","#c0392b" if pa else "#2471a3")
-    b_loc+=T(xc,419,sub,10,"middle","#555")
+    b_loc+=T(xc,419,sub,9.8,"middle","#555")
     return b_loc
 
-b+=draw_fold(58,27,real_pairs,"真实切片：7 对红↔红接触（Î ≈ 0）","#27ae60","绿柱 = 素数对（11+149、23+137、……、71+89）",False)
-b+=draw_fold(380,27,zip_pairs,"拉链替身：单侧各 5 红 5 蓝，红↔红 = 0（Î ≥ 1）","#c0392b","总点数与单侧密度完全不变，纯筛法无法区分左右",True)
+b+=draw_fold(58,27,real_pairs,"真实的数：7 处红对红接触（Î ≈ 0）","#27ae60","绿线 = 接触点（11+149、23+137、……、71+89）",False)
+b+=draw_fold(380,27,zip_pairs,"拉链式错位：每侧仍是 5 红 5 蓝，接触 = 0（Î ≥ 1）","#c0392b","总点数与单侧比例完全不变，只看余数的筛法分不开左右",True)
 
-b+=T(20,452,"读法：覆盖塔对称只保证 (a) 的亮光柱面积；筛法只能从天花板统计走廊总点数，分不清 (c) 左和 (c) 右；",12.5)
-b+=T(20,472,"熵公设直接约束对折配对，相当于明令禁止光柱内部的红蓝珠子排成 (c) 右那样的错齿拉链。",12.5)
+b+=T(20,452,"读法：空间对称只保证 (a) 的通道面积；筛法只统计整片的总点数，分不开 (c) 的左右两图；",12.5)
+b+=T(20,472,"熵公设直接约束镜子两侧的配对，排除掉 (c) 右边那种处处错开的拉链式排列。",12.5)
 svg("fig5-zipper.svg",680,484,b)
 
-# ---------- fig6: three-cut slimming & 4D relaxation compass ----------
+# ---------- fig6: three-step weakening & 4D relaxation directions ----------
 b='<defs>\n'
 for mid,col in [("ag","#27ae60"),("ar","#c0392b"),("am","#7f8c8d")]:
     b+=f'<marker id="{mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="{col}"/></marker>\n'
 b+='</defs>\n'
-b+=T(20,27,"图 6　三刀瘦身法（Lean 4 验证）与围绕熵公设的四维放宽罗盘",16,weight="bold")
+b+=T(20,27,"图 6　把公设削弱到最小，以及四个放宽方向",15.5,weight="bold")
 
-# Left panel (a): Three-cut slimming
+# Left panel (a): Three-step weakening
 b+='<rect x="18" y="42" width="302" height="292" rx="7" fill="#fafbfc" stroke="#d5dbe0" stroke-width="1.2"/>\n'
-b+=T(30,62,"(a) 三刀瘦身：剥去多余脂肪，直抵等价最小核",12,weight="bold",fill="#2c3e50")
+b+=T(30,62,"(a) 三步削弱：去掉多余要求，剩下等价的最小核心",11.4,weight="bold",fill="#2c3e50")
 
 # Upper mini-plot: psi(x) vs psiMinus(x)
 px0,py0,pw,ph=54,186,246,98
@@ -252,7 +252,7 @@ sx=lambda x: px0+(x/xmax)*pw
 sy=lambda y: py0-(y/ymax)*ph
 def psi_f(x): return 1.0 if x<=0 else x*math.log(x)-x+1.0
 b+=f'<rect x="{sx(1):.1f}" y="{sy(ymax):.1f}" width="{sx(xmax)-sx(1):.1f}" height="{sy(0)-sy(ymax):.1f}" fill="#fdf2e9"/>\n'
-b+=T(sx(2.08),sy(ymax)-6,"第一刀：右侧罚分归零",8.8,"middle","#d35400","bold")
+b+=T(sx(2.08),sy(ymax)-6,"第一步：接触偏多时不计信息",8.6,"middle","#d35400","bold")
 b+=f'<line x1="{px0}" y1="{py0}" x2="{px0+pw+6}" y2="{py0}" stroke="#666" stroke-width="1.1"/>\n'
 b+=f'<line x1="{px0}" y1="{py0}" x2="{px0}" y2="{sy(ymax)-4}" stroke="#666" stroke-width="1.1"/>\n'
 b+=f'<line x1="{px0}" y1="{sy(1):.1f}" x2="{px0+pw+4}" y2="{sy(1):.1f}" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>\n'
@@ -277,10 +277,10 @@ b+=f'<circle cx="{sx(2):.1f}" cy="{sy(0):.1f}" r="3.6" fill="#27ae60" stroke="wh
 b+=T(sx(1.92),sy(2.65),"N=10: 2.77→0",8.4,"end","#d35400","bold")
 # Zero contact wall
 b+=f'<circle cx="{sx(0):.1f}" cy="{sy(1):.1f}" r="4" fill="#c0392b" stroke="white" stroke-width="1"/>\n'
-b+=T(sx(0.08),sy(1.22),"零接触=1",8.5,"start","#c0392b","bold")
+b+=T(sx(0.08),sy(1.22),"无接触=1",8.5,"start","#c0392b","bold")
 
-# Middle: Budget bar (Cut 2: W = 1)
-b+=T(30,226,"第二刀（W = 1 单一互素大厅，K₁ > 0 无条件成立）：",9.2,weight="bold",fill="#2c3e50")
+# Middle: Budget bar (Step 2: w = 1)
+b+=T(30,226,"第二步（退回 w = 1，不按余数分片，K₁ > 0 自动成立）：",8.8,weight="bold",fill="#2c3e50")
 bx,by,bw,bh=30,234,276,17
 b+=f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="3" fill="#edf1f5" stroke="#bcc5ce" stroke-width="0.9"/>\n'
 w_c2=bw*0.0657
@@ -288,19 +288,19 @@ w_chi=bw*(1/7)
 b+=f'<rect x="{bx}" y="{by}" width="{w_c2:.1f}" height="{bh}" rx="3" fill="#27ae60"/>\n'
 b+=f'<rect x="{bx+w_c2:.1f}" y="{by}" width="{w_chi-w_c2:.1f}" height="{bh}" fill="#d6e4f0" stroke="#2471a3" stroke-width="0.9" stroke-dasharray="2.5 1.5"/>\n'
 b+=f'<line x1="{bx+bw}" y1="{by-2}" x2="{bx+bw}" y2="{by+bh+2}" stroke="#c0392b" stroke-width="1.8"/>\n'
-b+=T(bx+w_chi+5,by+12,"6.6%（Lean χ² < 1/7）",8.3,"start","#2471a3","bold")
-b+=T(bx+bw-5,by+12,"余量 >85%",8.3,"end","#555")
-b+=T(bx,by+29,"奇素数未切代价 ≈ ψ(C₂) = 0.0657",8.3,"start","#555")
-b+=T(bx+bw,by+29,"零接触线 1.0",8.3,"end","#c0392b","bold")
+b+=T(bx+w_chi+5,by+12,"6.6%（χ² 上界 < 1/7）",8.3,"start","#2471a3","bold")
+b+=T(bx+bw-5,by+12,"余量 > 85%",8.3,"end","#555")
+b+=T(bx,by+29,"未分片的奇素数只占 ψ(C₂) ≈ 0.066",8.1,"start","#555")
+b+=T(bx+bw,by+29,"无接触高度 1.0",8.1,"end","#c0392b","bold")
 
-# Lower: Cut 3 equivalence chain
-b+=T(30,282,"第三刀（Lean 4：Slim.lean 零 sorry 证明）：",9.2,weight="bold",fill="#2c3e50")
+# Lower: Step 3 equivalence chain
+b+=T(30,282,"第三步（削弱链与最小核心，已在 Lean 中检查）：",8.8,weight="bold",fill="#2c3e50")
 b+='<rect x="30" y="290" width="276" height="32" rx="5" fill="#eafaf1" stroke="#27ae60" stroke-width="1.2"/>\n'
 b+=T(168,310,"Î₁ < 1  ⇒  Î₁⁻ < 1  ⇒  ψ⁻(R/K₁) < 1  ⟺  r*(N) > 0",9.1,"middle","#1e8449","bold")
 
 # Right panel (b): 4D Relaxation Compass
 b+='<rect x="334" y="42" width="328" height="292" rx="7" fill="#fafbfc" stroke="#d5dbe0" stroke-width="1.2"/>\n'
-b+=T(346,62,"(b) 以最小核 / 熵公设为原点的四维放宽罗盘",12,weight="bold",fill="#2c3e50")
+b+=T(346,62,"(b) 以公设为原点的四个放宽方向与反例检验",11.4,weight="bold",fill="#2c3e50")
 
 cx,cy=498,196
 # Axes
@@ -311,44 +311,44 @@ b+=f'<line x1="{cx-58}" y1="{cy}" x2="422" y2="{cy}" stroke="#27ae60" stroke-wid
 
 # Origin box
 b+=f'<rect x="{cx-58}" y="{cy-25}" width="116" height="50" rx="7" fill="#fdedec" stroke="#c0392b" stroke-width="1.8"/>\n'
-b+=T(cx,cy-4,"原点：熵公设/最小核",9.5,"middle","#c0392b","bold")
-b+=T(cx,cy+13,"∀N · 真素数 · 镜像",8.2,"middle","#444")
+b+=T(cx,cy-4,"原点：熵公设/最小核心",9.1,"middle","#c0392b","bold")
+b+=T(cx,cy+13,"每个 N · 真素数 · 镜像",8.1,"middle","#444")
 
-# North: Axis 1
+# North: Direction 1
 b+=f'<rect x="{cx-124}" y="76" width="248" height="39" rx="5" fill="#fff" stroke="#27ae60" stroke-width="1.2"/>\n'
-b+=T(cx,92,"轴一：加自由度 / 共享预算",9.2,"middle","#1e8449","bold")
+b+=T(cx,92,"方向一：多加变量或取平均（共享预算）",8.9,"middle","#1e8449","bold")
 b+=T(cx,107,"三素数 · 几乎所有 N · Tao(2016) · Green–Tao",8.1,"middle","#555")
 
-# South: Axis 3
+# South: Direction 3
 b+=f'<rect x="{cx-124}" y="276" width="248" height="39" rx="5" fill="#fff" stroke="#27ae60" stroke-width="1.2"/>\n'
-b+=T(cx,292,"轴三：退回单侧边际（p_t, q_t）",9.2,"middle","#1e8449","bold")
+b+=T(cx,292,"方向三：只看单侧分布（p_t, q_t）",9.0,"middle","#1e8449","bold")
 b+=T(cx,307,"SW → BV(θ=½) → GRH(显式) → EH(θ=1)",8.1,"middle","#555")
 
-# East: Axis 2
+# East: Direction 2
 b+='<rect x="576" y="156" width="76" height="80" rx="5" fill="#fff" stroke="#27ae60" stroke-width="1.2"/>\n'
-b+=T(614,173,"轴二：",8.7,"middle","#1e8449","bold")
-b+=T(614,186,"粗粒化",8.7,"middle","#1e8449","bold")
+b+=T(614,173,"方向二：",8.6,"middle","#1e8449","bold")
+b+=T(614,186,"放宽对象",8.6,"middle","#1e8449","bold")
 b+=T(614,203,"陈氏 1+2",8,"middle","#444")
 b+=T(614,215,"筛法上界",8,"middle","#555")
 b+=T(614,227,"颜色 λ",8,"middle","#555")
 
-# West: Axis 4
+# West: Direction 4
 b+='<rect x="344" y="156" width="76" height="80" rx="5" fill="#fff" stroke="#27ae60" stroke-width="1.2"/>\n'
-b+=T(382,173,"轴四：",8.7,"middle","#1e8449","bold")
-b+=T(382,186,"换几何舞台",8.5,"middle","#1e8449","bold")
+b+=T(382,173,"方向四：",8.6,"middle","#1e8449","bold")
+b+=T(382,186,"换底层空间",8.5,"middle","#1e8449","bold")
 b+=T(382,203,"F_q[t] 高次",7.9,"middle","#444")
 b+=T(382,215,"x²+y⁴ 等",7.9,"middle","#555")
-b+=T(382,227,"Type II",7.9,"middle","#2471a3","bold")
+b+=T(382,227,"双线性估计",7.8,"middle","#2471a3","bold")
 
 # Gatekeeper pills
 def pill(x,y,w,txt_s,col,bg):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="19" rx="9.5" fill="{bg}" stroke="{col}" stroke-width="1"/>\n'
             +T(x+w/2,y+12.8,txt_s,7.8,"middle",col,"bold"))
-b+=pill(cx+10,127,92,"闸门 8.1 稀疏删除","#d35400","#fdf2e9")
-b+=pill(526,246,118,"闸门 8.3/8.4 拉链替身","#c0392b","#fdedec")
-b+=pill(344,246,98,"闸门 8.2 低次 t²+t","#2471a3","#eaf2f8")
+b+=pill(cx+10,127,92,"反例 8.1 稀疏删除","#d35400","#fdf2e9")
+b+=pill(526,246,118,"反例 8.3/8.4 假权重","#c0392b","#fdedec")
+b+=pill(344,246,98,"反例 8.2 低次 t²+t","#2471a3","#eaf2f8")
 
-b+=T(20,358,"读法：(a) Lean 4 严格证明剥去多余上界与分片后，最小核与哥德巴赫双向等价（难度守恒）；",12.5)
-b+=T(20,378,"(b) 轴一止于 8.1，轴二与轴三止于 8.3/8.4；未来突破需把轴四的 Type II 乘法干涉移植回原点。",12.5)
+b+=T(20,358,"读法：(a) 去掉多余的上界和余数分片后，最弱版本与哥德巴赫本身等价；",12.5)
+b+=T(20,378,"(b) 方向一被 8.1 排除，方向二、三被 8.3–8.4 排除；跨过奇偶障碍需要方向四里的双线性估计。",12.5)
 svg("fig6-slim-compass.svg",680,390,b)
 print("ok")
