@@ -12,6 +12,8 @@ Allen 与 Claude 关于哥德巴赫猜想的讨论记录。
 
 - [An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs](paper/extremely-stupid-proof.md)（中文版，作者林懿伦；排版以 [Typst 源文件](paper/extremely-stupid-proof.typ) 和 [PDF](paper/extremely-stupid-proof.pdf) 为准）：从一条“熵公设”（整数切片在局部结构之外的镜像信息趋于 0）严格推出足够大的偶数都是两素数之和，以及 Hardy–Littlewood 渐近公式。公设本身没有证明，强度大约相当于 Hardy–Littlewood 猜想。附数值脚本 `paper/compute_info.py` 和示意图 `paper/figures/`。
 
+- [Lean 4 形式化](lean/README.md)：定理 A、推论 A′/A″、定理 B（引理 K 作为前提）和命题 C 上界已由 Lean 4 + Mathlib 检查通过，没有 sorry、没有自定义公理；熵公设在 Lean 里只作为假设出现。
+
 ## 注意
 
 part 1 中提到的 2026 年条件性证明、“谱-熵框架”以及引用的几篇预印本均未经核实，引用前请先查原文。
