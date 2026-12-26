@@ -13,14 +13,14 @@
 | `lower_bound_c` | 附录 A.3 | 对一切 c > 0，R·log c + K − c·K ≤ I |
 | `lower_bound_psi`、`ihat_ge_psi` | 定理 A 的不等式 | K·ψ(R/K) ≤ I，即 Î ≥ ψ(R/K) |
 | `no_contact` | 定理 A | 没有接触点时 I ≥ K |
-| `theoremA` | 定理 A | K > 0 且 Î < 1 ⇒ N = p + q，p、q 是与 N 互素的素数 |
+| `theoremA` | 定理 A | K > 0 且 Î < 1 ⇒ N = p + q，p、q 是与 N 互素的素数（定性存在性；6.2 节的逆函数定量下界未展开） |
 | `EntropyPostulate`、`WeakEntropyPostulate` | 5.2 节 | 熵公设作为 Lean 命题，只作为假设使用 |
 | `goldbach_eventually` | 推论 A′ | 熵公设 ⇒ 足够大的偶数都是两素数之和 |
 | `goldbach_of_effective` | 推论 A″ | 有效熵公设 + 计算验证（作为前提）⇒ 完整的哥德巴赫猜想 |
 | `ratio_of_entropy` | 定理 B 第一步 | 熵公设 ⇒ R/K → 1 |
 | `R_mul_card` | 5.2 节 | R·φ(N) = r*(N) |
 | `theoremB` | 定理 B | 熵公设 + 引理 K（作为前提）⇒ r*(N) ~ S(N)·N/(log N)² |
-| `D2_le_chi2` | 命题 C 上界 | 每一片的相对熵 ≤ χ² 表达式 |
+| `D2_le_chi2` | 命题 C 上界 | 0 < p, q < 1 时每一片的相对熵 ≤ χ² 表达式（单片形式） |
 
 ## 作为前提写出、没有在 Lean 中检查的
 
