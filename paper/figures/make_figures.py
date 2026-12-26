@@ -233,4 +233,122 @@ b+=draw_fold(380,27,zip_pairs,"拉链替身：单侧各 5 红 5 蓝，红↔红 
 b+=T(20,452,"读法：覆盖塔对称只保证 (a) 的亮光柱面积；筛法只能从天花板统计走廊总点数，分不清 (c) 左和 (c) 右；",12.5)
 b+=T(20,472,"熵公设直接约束对折配对，相当于明令禁止光柱内部的红蓝珠子排成 (c) 右那样的错齿拉链。",12.5)
 svg("fig5-zipper.svg",680,484,b)
+
+# ---------- fig6: three-cut slimming & 4D relaxation compass ----------
+b='<defs>\n'
+for mid,col in [("ag","#27ae60"),("ar","#c0392b"),("am","#7f8c8d")]:
+    b+=f'<marker id="{mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="{col}"/></marker>\n'
+b+='</defs>\n'
+b+=T(20,27,"图 6　三刀瘦身法（Lean 4 验证）与围绕熵公设的四维放宽罗盘",16,weight="bold")
+
+# Left panel (a): Three-cut slimming
+b+='<rect x="18" y="42" width="302" height="292" rx="7" fill="#fafbfc" stroke="#d5dbe0" stroke-width="1.2"/>\n'
+b+=T(30,62,"(a) 三刀瘦身：剥去多余脂肪，直抵等价最小核",12,weight="bold",fill="#2c3e50")
+
+# Upper mini-plot: psi(x) vs psiMinus(x)
+px0,py0,pw,ph=54,186,246,98
+xmax,ymax=3.15,3.0
+sx=lambda x: px0+(x/xmax)*pw
+sy=lambda y: py0-(y/ymax)*ph
+def psi_f(x): return 1.0 if x<=0 else x*math.log(x)-x+1.0
+b+=f'<rect x="{sx(1):.1f}" y="{sy(ymax):.1f}" width="{sx(xmax)-sx(1):.1f}" height="{sy(0)-sy(ymax):.1f}" fill="#fdf2e9"/>\n'
+b+=T(sx(2.08),sy(ymax)-6,"第一刀：右侧罚分归零",8.8,"middle","#d35400","bold")
+b+=f'<line x1="{px0}" y1="{py0}" x2="{px0+pw+6}" y2="{py0}" stroke="#666" stroke-width="1.1"/>\n'
+b+=f'<line x1="{px0}" y1="{py0}" x2="{px0}" y2="{sy(ymax)-4}" stroke="#666" stroke-width="1.1"/>\n'
+b+=f'<line x1="{px0}" y1="{sy(1):.1f}" x2="{px0+pw+4}" y2="{sy(1):.1f}" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 3"/>\n'
+b+=T(px0-5,sy(1)+3.5,"1",9.5,"end","#c0392b","bold")
+b+=T(px0-5,sy(0)+3.5,"0",9.5,"end","#555")
+b+=T(px0-5,sy(2)+3.5,"2",9.2,"end","#555")
+for tk,lbl in [(0,"0"),(1,"1"),(2,"2"),(2.718,"e")]:
+    b+=f'<line x1="{sx(tk):.1f}" y1="{py0}" x2="{sx(tk):.1f}" y2="{py0+3}" stroke="#666"/>\n'
+    b+=T(sx(tk),py0+13,lbl,8.8,"middle","#555")
+b+=T(sx(1.58),py0+24,"x = R / K（实际 ÷ 预测）",8.8,"middle","#555")
+# Original right wing psi(x)
+pts_r=" ".join(f"{sx(1+(xmax-1)*i/40):.1f},{sy(min(ymax,psi_f(1+(xmax-1)*i/40))):.1f}" for i in range(41))
+b+=f'<polyline points="{pts_r}" fill="none" stroke="#d35400" stroke-width="1.6" stroke-dasharray="4 2.5"/>\n'
+# Slimmed psiMinus(x)
+pts_m=" ".join(f"{sx(i/30):.1f},{sy(psi_f(i/30)):.1f}" for i in range(31))+f" {sx(xmax):.1f},{sy(0):.1f}"
+b+=f'<polyline points="{pts_m}" fill="none" stroke="#27ae60" stroke-width="2.4"/>\n'
+b+=T(sx(0.45),sy(0.55),"ψ⁻(x)",9,"start","#27ae60","bold")
+# N=10 spike
+b+=f'<line x1="{sx(2):.1f}" y1="{sy(2.77):.1f}" x2="{sx(2):.1f}" y2="{sy(0.1):.1f}" stroke="#27ae60" stroke-width="1.2" stroke-dasharray="2.5 2" marker-end="url(#ag)"/>\n'
+b+=f'<circle cx="{sx(2):.1f}" cy="{sy(2.77):.1f}" r="3.6" fill="#d35400" stroke="white" stroke-width="0.9"/>\n'
+b+=f'<circle cx="{sx(2):.1f}" cy="{sy(0):.1f}" r="3.6" fill="#27ae60" stroke="white" stroke-width="0.9"/>\n'
+b+=T(sx(1.92),sy(2.65),"N=10: 2.77→0",8.4,"end","#d35400","bold")
+# Zero contact wall
+b+=f'<circle cx="{sx(0):.1f}" cy="{sy(1):.1f}" r="4" fill="#c0392b" stroke="white" stroke-width="1"/>\n'
+b+=T(sx(0.08),sy(1.22),"零接触=1",8.5,"start","#c0392b","bold")
+
+# Middle: Budget bar (Cut 2: W = 1)
+b+=T(30,226,"第二刀（W = 1 单一互素大厅，K₁ > 0 无条件成立）：",9.2,weight="bold",fill="#2c3e50")
+bx,by,bw,bh=30,234,276,17
+b+=f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="3" fill="#edf1f5" stroke="#bcc5ce" stroke-width="0.9"/>\n'
+w_c2=bw*0.0657
+w_chi=bw*(1/7)
+b+=f'<rect x="{bx}" y="{by}" width="{w_c2:.1f}" height="{bh}" rx="3" fill="#27ae60"/>\n'
+b+=f'<rect x="{bx+w_c2:.1f}" y="{by}" width="{w_chi-w_c2:.1f}" height="{bh}" fill="#d6e4f0" stroke="#2471a3" stroke-width="0.9" stroke-dasharray="2.5 1.5"/>\n'
+b+=f'<line x1="{bx+bw}" y1="{by-2}" x2="{bx+bw}" y2="{by+bh+2}" stroke="#c0392b" stroke-width="1.8"/>\n'
+b+=T(bx+w_chi+5,by+12,"6.6%（Lean χ² < 1/7）",8.3,"start","#2471a3","bold")
+b+=T(bx+bw-5,by+12,"余量 >85%",8.3,"end","#555")
+b+=T(bx,by+29,"奇素数未切代价 ≈ ψ(C₂) = 0.0657",8.3,"start","#555")
+b+=T(bx+bw,by+29,"零接触线 1.0",8.3,"end","#c0392b","bold")
+
+# Lower: Cut 3 equivalence chain
+b+=T(30,282,"第三刀（Lean 4：Slim.lean 零 sorry 证明）：",9.2,weight="bold",fill="#2c3e50")
+b+='<rect x="30" y="290" width="276" height="32" rx="5" fill="#eafaf1" stroke="#27ae60" stroke-width="1.2"/>\n'
+b+=T(168,310,"Î₁ < 1  ⇒  Î₁⁻ < 1  ⇒  ψ⁻(R/K₁) < 1  ⟺  r*(N) > 0",9.1,"middle","#1e8449","bold")
+
+# Right panel (b): 4D Relaxation Compass
+b+='<rect x="334" y="42" width="328" height="292" rx="7" fill="#fafbfc" stroke="#d5dbe0" stroke-width="1.2"/>\n'
+b+=T(346,62,"(b) 以最小核 / 熵公设为原点的四维放宽罗盘",12,weight="bold",fill="#2c3e50")
+
+cx,cy=498,196
+# Axes
+b+=f'<line x1="{cx}" y1="{cy-26}" x2="{cx}" y2="117" stroke="#27ae60" stroke-width="1.8" marker-end="url(#ag)"/>\n'
+b+=f'<line x1="{cx}" y1="{cy+26}" x2="{cx}" y2="274" stroke="#27ae60" stroke-width="1.8" marker-end="url(#ag)"/>\n'
+b+=f'<line x1="{cx+58}" y1="{cy}" x2="574" y2="{cy}" stroke="#27ae60" stroke-width="1.8" marker-end="url(#ag)"/>\n'
+b+=f'<line x1="{cx-58}" y1="{cy}" x2="422" y2="{cy}" stroke="#27ae60" stroke-width="1.8" marker-end="url(#ag)"/>\n'
+
+# Origin box
+b+=f'<rect x="{cx-58}" y="{cy-25}" width="116" height="50" rx="7" fill="#fdedec" stroke="#c0392b" stroke-width="1.8"/>\n'
+b+=T(cx,cy-4,"原点：熵公设/最小核",9.5,"middle","#c0392b","bold")
+b+=T(cx,cy+13,"∀N · 真素数 · 镜像",8.2,"middle","#444")
+
+# North: Axis 1
+b+=f'<rect x="{cx-124}" y="76" width="248" height="39" rx="5" fill="#fff" stroke="#27ae60" stroke-width="1.2"/>\n'
+b+=T(cx,92,"轴一：加自由度 / 共享预算",9.2,"middle","#1e8449","bold")
+b+=T(cx,107,"三素数 · 几乎所有 N · Tao(2016) · Green–Tao",8.1,"middle","#555")
+
+# South: Axis 3
+b+=f'<rect x="{cx-124}" y="276" width="248" height="39" rx="5" fill="#fff" stroke="#27ae60" stroke-width="1.2"/>\n'
+b+=T(cx,292,"轴三：退回单侧边际（p_t, q_t）",9.2,"middle","#1e8449","bold")
+b+=T(cx,307,"SW → BV(θ=½) → GRH(显式) → EH(θ=1)",8.1,"middle","#555")
+
+# East: Axis 2
+b+='<rect x="576" y="156" width="76" height="80" rx="5" fill="#fff" stroke="#27ae60" stroke-width="1.2"/>\n'
+b+=T(614,173,"轴二：",8.7,"middle","#1e8449","bold")
+b+=T(614,186,"粗粒化",8.7,"middle","#1e8449","bold")
+b+=T(614,203,"陈氏 1+2",8,"middle","#444")
+b+=T(614,215,"筛法上界",8,"middle","#555")
+b+=T(614,227,"颜色 λ",8,"middle","#555")
+
+# West: Axis 4
+b+='<rect x="344" y="156" width="76" height="80" rx="5" fill="#fff" stroke="#27ae60" stroke-width="1.2"/>\n'
+b+=T(382,173,"轴四：",8.7,"middle","#1e8449","bold")
+b+=T(382,186,"换几何舞台",8.5,"middle","#1e8449","bold")
+b+=T(382,203,"F_q[t] 高次",7.9,"middle","#444")
+b+=T(382,215,"x²+y⁴ 等",7.9,"middle","#555")
+b+=T(382,227,"Type II",7.9,"middle","#2471a3","bold")
+
+# Gatekeeper pills
+def pill(x,y,w,txt_s,col,bg):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="19" rx="9.5" fill="{bg}" stroke="{col}" stroke-width="1"/>\n'
+            +T(x+w/2,y+12.8,txt_s,7.8,"middle",col,"bold"))
+b+=pill(cx+10,127,92,"闸门 8.1 稀疏删除","#d35400","#fdf2e9")
+b+=pill(526,246,118,"闸门 8.3/8.4 拉链替身","#c0392b","#fdedec")
+b+=pill(344,246,98,"闸门 8.2 低次 t²+t","#2471a3","#eaf2f8")
+
+b+=T(20,358,"读法：(a) Lean 4 严格证明剥去多余上界与分片后，最小核与哥德巴赫双向等价（难度守恒）；",12.5)
+b+=T(20,378,"(b) 轴一止于 8.1，轴二与轴三止于 8.3/8.4；未来突破需把轴四的 Type II 乘法干涉移植回原点。",12.5)
+svg("fig6-slim-compass.svg",680,390,b)
 print("ok")
