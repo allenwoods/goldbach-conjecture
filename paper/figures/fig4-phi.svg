@@ -12,8 +12,8 @@
 <text x="70" y="340" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">0</text>
 <text x="470" y="340" font-size="12" text-anchor="middle" fill="#222" font-weight="normal">2</text>
 <text x="590.0" y="358" font-size="12" text-anchor="end" fill="#222" font-weight="normal">横轴：实际接触率 ÷ 预测接触率</text>
-<text x="62" y="50.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal">纵轴：剩余信息量 Î 的下界 φ</text>
-<text x="120.0" y="199.0" font-size="13" text-anchor="start" fill="#2471a3" font-weight="normal">φ(x) = x·ln x - x + 1</text>
+<text x="62" y="50.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal">纵轴：剩余信息量 Î 的下界 ψ</text>
+<text x="120.0" y="199.0" font-size="13" text-anchor="start" fill="#2471a3" font-weight="normal">ψ(x) = x·ln x - x + 1</text>
 <text x="20" y="400" font-size="12" text-anchor="start" fill="#222" font-weight="normal">信息量 Î 总是高于这条曲线。曲线在 x = 0（没有接触）处等于 1，所以 Î &lt; 1 就排除了“没有接触”。</text>
 
 </svg>
