@@ -156,7 +156,7 @@ def convert(block_lines):
 body_start = next(k for k, l in enumerate(lines) if l.startswith('### 摘要'))
 body = convert(lines[body_start:])
 
-preamble = r'''#set document(title: "An Extremely Stupid Proof of the Goldbach Conjecture under Help of LLM", author: "林懿伦")
+preamble = r'''#set document(title: "An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs", author: "林懿伦")
 #set page(paper: "a4", margin: (x: 2.2cm, y: 2.4cm), numbering: "1")
 #set text(font: ("New Computer Modern", "Noto Serif CJK SC"), size: 10.5pt, lang: "zh", region: "cn")
 #show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif CJK SC"))
@@ -172,13 +172,13 @@ preamble = r'''#set document(title: "An Extremely Stupid Proof of the Goldbach C
 #set table(fill: (x, y) => if y == 0 { luma(235) })
 
 #align(center)[
-  #text(size: 17pt, weight: "bold")[An Extremely Stupid Proof of the Goldbach Conjecture under Help of LLM]
+  #text(size: 17pt, weight: "bold")[An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs]
   #v(0.4em)
-  #text(size: 14pt, font: ("New Computer Modern", "Noto Sans CJK SC"), weight: "bold")[一个借助大语言模型完成的、极其愚蠢的哥德巴赫猜想证明]
+  #text(size: 14pt, font: ("New Computer Modern", "Noto Sans CJK SC"), weight: "bold")[一个借助多个大语言模型完成的、极其愚蠢的哥德巴赫猜想证明]
   #v(0.3em)
   #text(size: 11pt)[——从一条“熵公设”出发，写给非数学家]
   #v(0.8em)
-  #text(size: 11pt)[林懿伦（与 Claude 对话完成）]
+  #text(size: 11pt)[林懿伦（与 Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini 协作完成）]
   #v(0.2em)
   #text(size: 9.5pt, fill: luma(90))[2026 年 12 月 26 日 · 初稿]
 ]

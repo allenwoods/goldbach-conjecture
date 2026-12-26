@@ -10,7 +10,7 @@ Allen 与 Claude 关于哥德巴赫猜想的讨论记录。
 
 ## 论文
 
-- [An Extremely Stupid Proof of the Goldbach Conjecture under Help of LLM](paper/extremely-stupid-proof.md)（中文版，作者林懿伦；排版以 [Typst 源文件](paper/extremely-stupid-proof.typ) 和 [PDF](paper/extremely-stupid-proof.pdf) 为准）：从一条“熵公设”（整数切片在局部结构之外的镜像信息趋于 0）严格推出足够大的偶数都是两素数之和，以及 Hardy–Littlewood 渐近公式。公设本身没有证明，强度大约相当于 Hardy–Littlewood 猜想。附数值脚本 `paper/compute_info.py` 和示意图 `paper/figures/`。
+- [An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs](paper/extremely-stupid-proof.md)（中文版，作者林懿伦；排版以 [Typst 源文件](paper/extremely-stupid-proof.typ) 和 [PDF](paper/extremely-stupid-proof.pdf) 为准）：从一条“熵公设”（整数切片在局部结构之外的镜像信息趋于 0）严格推出足够大的偶数都是两素数之和，以及 Hardy–Littlewood 渐近公式。公设本身没有证明，强度大约相当于 Hardy–Littlewood 猜想。附数值脚本 `paper/compute_info.py` 和示意图 `paper/figures/`。
 
 ## 注意
 
