@@ -35,7 +35,7 @@
 
 熵公设的大意是：把整数想成一个空间，偶数 N 在里面立起一面镜子（把 n 映到 N − n）。镜子这边的点是不是素数，能告诉你多少镜子那边的点是不是素数？其中一部分信息来自“局部结构”（各个余数），这部分可以直接算出来。公设说：#strong[除掉局部结构之后，剩下的信息量随着 N 变大趋于 0。]; 这就是作者提出的“整数的熵定义”：整数集可以被定义为“下一个数增加的广义熵信息量趋于 0”的那个结构。
 
-从公设到结论的推导很短，只用到信息论里三条基本不等式，每一步都是严格的。正因为这么短，它才“极其愚蠢”：全部难度都被装进了公设里。本文把这件事说清楚：公设和 Hardy–Littlewood 猜想（在余数类上的形式）基本一样强，比哥德巴赫猜想本身强得多；它像欧几里得的平行公设一样被当作先验定义，但和平行公设不同，整数是固定的，这条公设对整数来说只能是真的或假的，不能“选择”。
+从公设到结论的推导很短，只用到信息论里三条基本不等式，每一步都是严格的。正因为这么短，它才“极其愚蠢”：全部难度都被装进了公设里。本文把这件事说清楚：公设和 Hardy–Littlewood 猜想（在余数类上的形式）基本一样强，比哥德巴赫猜想本身强得多；它像欧几里得的平行公设一样被当作先验定义，但和平行公设不同，整数是固定的，这条公设对整数来说只能是真的或假的，不能“选择”。和已有工作相比（第 9.6 节），公设的核心就是 Hardy–Littlewood 与 Pólya 的独立性启发式，信息论的写法是新的包装。
 
 文中每一个说法都标了来源性质：
 
@@ -467,6 +467,35 @@ Preobrazhenskiĭ 与 Preobrazhenskaya 的预印本（arXiv:1405.0682，未经同
 
 #line(length: 100%, stroke: 0.4pt + luma(170))
 
+== 9.6 相关工作：这个思路有没有人做过
+
+#strong[一句话：]; 熵公设的核心，也就是“扣掉余数结构以后，镜子两边互不相干”，已经有一百年的历史，它就是 Hardy–Littlewood 猜想背后的独立性启发式。在我们检索到的文献里，没有人把它写成“按接触面归一的条件互信息”。这部分是新的写法，但数学内容没有超出 Hardy–Littlewood。
+
+#strong[第一类：独立性启发式本身【定理 / 已发表】];
+
+- #strong[图像：]; 先按每个素数方向算出“两边都不被它整除”的比例，再假设不同方向互不相干，乘起来就是预测。这正是第 3 节的不上色接触面。
+- #strong[Hardy 与 Littlewood（1923）]; 用圆法推出了 𝔖(N)·N/(ln N)² 这个公式，但没有证明它。
+- #strong[Pólya（1959）]; 用纯概率的语言重新推导同类公式：先算每个素数 p 上的局部比例，然后直接写道“这些事件独立吗？我们不知道，但先假设它们独立。”这句话和熵公设说的是同一件事，只是没有用信息量来度量“独立到什么程度”。
+- #strong[Granville（1995）和 Banks、Ford、Tao（arXiv:1908.08613）]; 发展了“先把余数结构放进模型、再谈随机”的随机素数模型。第 5.3 节已经说过，熵公设可以看成这类修正随机模型在镜像关联上的表述。
+
+#strong[第二类：平均意义下已经证明的结果【定理】];
+
+- #strong[图像：]; 熵公设要求每一面镜子都“几乎无剩余信息”。已经证明的是：大多数镜子是这样。
+- #strong[几乎所有偶数：]; Chudakov（1937）、van der Corput（1937）和 Estermann（1938）各自独立证明，不能写成两素数之和的偶数在全体偶数中所占比例趋于 0；Montgomery 与 Vaughan（1975）把例外的个数压到 X 的某个小于 1 的幂次以下。
+- #strong[大多数 N 上的渐近公式：]; Matomäki、Radziwiłł、Tao（2017 年预印本，后发表于 Proc. London Math. Soc.）证明，对区间 \[X, X + H\] 中的大多数偶数 N（H 至少是 X#super[8/33+ε];），Λ(n)Λ(N − n) 的和符合 Hardy–Littlewood 的预测；同一篇文章也处理了平移 Λ(n)Λ(n + h) 对大多数 h 的情形。用本文的话说，这接近于“熵公设对大多数 N 成立”。（他们的结果是否对每个余数类都成立，我们没有核对，所以这里只说“接近”。）
+
+#strong[第三类：用信息论研究素数的工作];
+
+- #strong[Kontoyiannis（arXiv:0710.4076）]; 用熵的方法重新推出 Chebyshev 关于素数分布的经典估计。它研究的是一个随机整数的素因子分解，不涉及两个数之间的关联。
+- #strong[Tao（2016）]; 的熵递减论证（第 9.1 节）是目前把信息论用在素数两点关联上最成功的例子，但它处理的是 Liouville 函数在平移下的关联，而且是对数平均意义下的。
+- 我们还检索到几篇 arXiv 预印本，用相对熵或熵研究素数在余数类上的分布、或素数指示序列本身的复杂度，它们都只涉及单点统计，不涉及镜像两点关联。本文不把它们作为依据。
+
+#strong[为什么这个思路“很直接”，却没有人这样写];
+
+【本文的判断】把“独立性”改写成“条件互信息趋于 0”，并没有让它变得更容易证明。Tao 的熵方法之所以能成功，是因为所有尺度共用一份有上限的信息预算：一段 λ 值的总熵有上界，各尺度的信息增量加起来不能超过它，所以总有某些尺度上的增量很小。镜像关联里，每个 N 是一次独立的实验，各个 N 之间没有这样一份共用的预算，信息量的语言因此带不来新的证明工具。定理 A 和命题 C 本身也只用到几条标准的信息论不等式，熟悉这些工具的人会认为是顺手可得的结论。所以本文的贡献是表述上的：把哥德巴赫与 Hardy–Littlewood 之间的关系，用一句可以计算、可以检验的话说清楚，并精确量出“多强才够”。
+
+#strong[检索的局限。]; 以上结论来自 2026 年 12 月的网络检索和对所列文献的逐篇核对。检索只能说明我们没有找到先例，不能保证没有人这样写过。
+
 = 10. 为什么说它“极其愚蠢”：平行公设的类比，以及它在哪里不成立
 
 == 10.1 作者的类比
@@ -722,4 +751,11 @@ PDF 由 Typst 排版：#raw("typst compile paper/extremely-stupid-proof.typ");�
 25. H. Davenport. #emph[Multiplicative Number Theory];, 3rd ed. Graduate Texts in Mathematics 74, Springer, 2000.
 26. T. M. Cover, J. A. Thomas. #emph[Elements of Information Theory];, 2nd ed. Wiley, 2006.
 27. Lean FRO 与 Mathlib Initiative 关于黎曼猜想形式证明的联合声明（2026-11-21），leanprover-community 博客。
+28. G. Pólya. Heuristic reasoning in the theory of numbers. #emph[The American Mathematical Monthly]; 66 (1959), no. 5, 375–384.
+29. N. G. Chudakov. On the Goldbach problem. #emph[Doklady Akad. Nauk SSSR]; 17 (1937), 335–338.
+30. J. G. van der Corput. Sur l'hypothèse de Goldbach pour presque tous les nombres pairs. #emph[Acta Arithmetica]; 2 (1937), 266–290.
+31. T. Estermann. On Goldbach's problem: proof that almost all even positive integers are sums of two primes. #emph[Proc. London Math. Soc.]; (2) 44 (1938), 307–314.
+32. K. Matomäki, M. Radziwiłł, T. Tao. Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges. #emph[Proc. London Math. Soc.];（DOI 10.1112/plms.12181）. arXiv:1707.01315.
+33. W. Banks, K. Ford, T. Tao. Large prime gaps and probabilistic models. arXiv:1908.08613.
+34. I. Kontoyiannis. Some information-theoretic computations related to the distribution of prime numbers. arXiv:0710.4076 (2007).
 
