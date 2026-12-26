@@ -120,4 +120,117 @@ b+=T(ox-8,oy-1.2*sy-6,"纵轴：剩余信息量 Î 的下界 ψ",12,"start")
 b+=T(P(0.05,0)[0]+40,P(0,0.55)[1],"ψ(x) = x·ln x − x + 1",13,fill="#2471a3")
 b+=T(20,400,"信息量 Î 总是高于这条曲线。曲线在 x = 0（没有接触）处等于 1，所以 Î < 1 就排除了“没有接触”。",12)
 svg("fig4-phi.svg",Wd,415,b)
+# ---------- fig5: corridor light-column, height baffle & zipper ----------
+b=""
+b+=T(20,26,"图 5　二维走廊光柱、高度挡板与“拉链错位”（以 N = 160、W = 6 为例）",15,weight="bold")
+
+# Panel (a): light-column folding in symmetric space
+b+='<rect x="18" y="42" width="300" height="176" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>\n'
+b+=T(28,60,"(a) 光柱对折：对称空间（面积独立）",12,weight="bold",fill="#222")
+ax,ayT,ayB=60,80,186
+ayM=(ayT+ayB)/2
+cw,cg=34,7
+b+=f'<line x1="{ax-9}" y1="{ayT}" x2="{ax-9}" y2="{ayB}" stroke="#999" stroke-width="1"/>\n'
+b+=T(ax-13,ayT+4,"160",10,"end","#666")
+b+=T(ax-13,ayM+4,"80",10,"end","#b7770d","bold")
+b+=T(ax-13,ayB+4,"0",10,"end","#666")
+dead_lbl={0:"2|n",2:"2|n",3:"3|n",4:"2|n"}
+for t in range(6):
+    cx=ax+t*(cw+cg); mx=cx+cw/2
+    if t==5:
+        b+=f'<rect x="{cx}" y="{ayT}" width="{cw}" height="{ayB-ayT}" rx="4" fill="#fef5e7" stroke="#d68910" stroke-width="1.8"/>\n'
+        sw=cw/7
+        b+=f'<rect x="{cx+1}" y="{ayT+1}" width="{sw:.1f}" height="{ayB-ayT-2}" fill="#d5dbdb" fill-opacity="0.7"/>\n'
+        b+=f'<rect x="{cx+6*sw:.1f}" y="{ayT+1}" width="{sw-1:.1f}" height="{ayB-ayT-2}" fill="#d5dbdb" fill-opacity="0.7"/>\n'
+        for k in range(1,7):
+            b+=f'<line x1="{cx+k*sw:.1f}" y1="{ayT+1}" x2="{cx+k*sw:.1f}" y2="{ayB-1}" stroke="#d68910" stroke-width="0.7" stroke-dasharray="2 2"/>\n'
+        b+=T(mx,ayT+22,"5↔5",10,"middle","#9c640c","bold")
+        b+=T(mx,ayB-14,"×5/7",10,"middle","#9c640c","bold")
+    elif t==1:
+        b+=f'<rect x="{cx}" y="{ayT}" width="{cw}" height="{ayB-ayT}" rx="4" fill="#ffffff" stroke="#999" stroke-width="1"/>\n'
+        b+=T(mx,ayT+22,"折→3",10,"middle","#555")
+        b+=T(mx,ayB-14,"撞死区",9.5,"middle","#777")
+    else:
+        b+=f'<rect x="{cx}" y="{ayT}" width="{cw}" height="{ayB-ayT}" rx="4" fill="#eeeeee" stroke="#cccccc" stroke-width="1"/>\n'
+        b+=T(mx,ayT+22,"死",10,"middle","#888")
+        b+=T(mx,ayB-14,dead_lbl[t],9.5,"middle","#888")
+    b+=T(mx,ayB+13,str(t),10,"middle","#222" if t==5 else "#666","bold" if t==5 else "normal")
+b+=f'<line x1="{ax-9}" y1="{ayM}" x2="{ax+6*cw+5*cg+4}" y2="{ayM}" stroke="#d68910" stroke-width="1.3" stroke-dasharray="5 3"/>\n'
+b+=T(180,211,"t mod 6（仅 t=5 自镜像，再切 p=7 面积×5/7）",10.5,"middle","#555")
+
+# Panel (b): zoom into corridor t=5 with height baffle n=49
+b+='<rect x="330" y="42" width="332" height="176" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>\n'
+b+=T(340,60,"(b) 放大 t = 5 光柱：高度挡板导致红蓝混居",12,weight="bold",fill="#222")
+b+='<rect x="344" y="70" width="304" height="20" rx="4" fill="#e5e7e9" stroke="#bbbbbb" stroke-width="1"/>\n'
+b+=T(496,84,"天花板投影（筛法视角）：整条走廊同影，分不清红蓝",10.2,"middle","#444")
+txL,txR,ty,th=344,648,118,46
+b+=f'<rect x="{txL}" y="{ty}" width="{txR-txL}" height="{th}" rx="8" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>\n'
+def mapX(n): return 356+(n/160)*280
+x49=mapX(49)
+b+=f'<line x1="{x49:.1f}" y1="{ty-8}" x2="{x49:.1f}" y2="{ty+th+10}" stroke="#333" stroke-width="1.4" stroke-dasharray="4 3"/>\n'
+b+=T(x49,ty+th+23,"挡板 49 = 7²",10,"middle","#222","bold")
+pts_t5=[n for n in range(1,160) if math.gcd(n,160)==1 and n%6==5]
+for i,n in enumerate(pts_t5):
+    cx=mapX(n); cy=ty+th/2+(-7 if i%2==0 else 7)
+    pr=isprime(n)
+    col="#c0392b" if pr else "#2471a3"
+    r=5.2 if pr else 6.4
+    b+=f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{col}" stroke="white" stroke-width="1"/>\n'
+    if not pr:
+        lbl={77:"77=7×11",119:"119",143:"143"}[n]
+        lx=cx if n==77 else (cx-4 if n==119 else cx+4)
+        b+=f'<line x1="{cx:.1f}" y1="{cy-r:.1f}" x2="{cx:.1f}" y2="{ty-2}" stroke="#2471a3" stroke-width="0.8" stroke-dasharray="2 2"/>\n'
+        b+=T(lx,ty-5,lbl,9.5,"middle","#2471a3","bold")
+b+=T(388,209,"< 49 全红（素数）",10.5,"middle","#c0392b")
+b+=T(554,209,"≥ 49 红蓝混居（17 红 / 3 蓝）",10.5,"middle","#2471a3")
+
+# Panel (c): folded mirror comparison (real vs zipper counterfeit)
+b+='<rect x="18" y="230" width="644" height="202" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>\n'
+b+=T(28,250,"(c) 沿 N/2 = 80 对折：真实整数（左，无串通）vs 拉链错位替身（右，同影但零接触）",12,weight="bold",fill="#222")
+b+=f'<line x1="340" y1="262" x2="340" y2="422" stroke="#d5dbdb" stroke-width="1.2" stroke-dasharray="4 3"/>\n'
+
+real_pairs=[(n,160-n,isprime(n),isprime(160-n)) for n in pts_t5 if n<80]
+zip_pairs=[(i%2==0,i%2==1) for i in range(10)]
+
+def draw_fold(x_start,step,pairs,title,tcol,sub,is_zip):
+    xc=x_start+4.5*step
+    b_loc=T(xc,272,title,11,"middle",tcol,"bold")
+    yT,yM,yB=302,338,374
+    bx=x_start-16; bw=9*step+32
+    b_loc+=f'<rect x="{bx}" y="{yT-14}" width="{bw}" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>\n'
+    b_loc+=f'<rect x="{bx}" y="{yB-14}" width="{bw}" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>\n'
+    b_loc+=f'<line x1="{bx-4}" y1="{yM}" x2="{bx+bw+4}" y2="{yM}" stroke="#d68910" stroke-width="1.2" stroke-dasharray="5 3"/>\n'
+    for i,item in enumerate(pairs):
+        cx=x_start+i*step
+        if not is_zip:
+            na,nb,pa,pb=item
+        else:
+            pa,pb=item
+        rr=pa and pb
+        if rr:
+            b_loc+=f'<line x1="{cx}" y1="{yT+8}" x2="{cx}" y2="{yB-8}" stroke="#27ae60" stroke-width="3"/>\n'
+            b_loc+=f'<circle cx="{cx}" cy="{yM}" r="6" fill="#27ae60"/>\n'
+            b_loc+=T(cx,yM+3.5,"✓",9,"middle","white","bold")
+        else:
+            b_loc+=f'<line x1="{cx}" y1="{yT+8}" x2="{cx}" y2="{yB-8}" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>\n'
+            sc="#c0392b" if is_zip else "#888"
+            b_loc+=f'<circle cx="{cx}" cy="{yM}" r="6" fill="white" stroke="{sc}" stroke-width="1.1"/>\n'
+            b_loc+=T(cx,yM+3.2,"×",9,"middle",sc,"bold")
+        b_loc+=f'<circle cx="{cx}" cy="{yT}" r="6.8" fill="{"#c0392b" if pb else "#2471a3"}" stroke="white" stroke-width="1.1"/>\n'
+        b_loc+=f'<circle cx="{cx}" cy="{yB}" r="6.8" fill="{"#c0392b" if pa else "#2471a3"}" stroke="white" stroke-width="1.1"/>\n'
+        if not is_zip:
+            b_loc+=T(cx,yT-17,str(nb),8.8,"middle","#222" if pb else "#2471a3","normal" if pb else "bold")
+            b_loc+=T(cx,yB+25,str(na),8.8,"middle","#222" if pa else "#2471a3","normal" if pa else "bold")
+        else:
+            b_loc+=T(cx,yT-17,"红" if pb else "蓝",9,"middle","#c0392b" if pb else "#2471a3")
+            b_loc+=T(cx,yB+25,"红" if pa else "蓝",9,"middle","#c0392b" if pa else "#2471a3")
+    b_loc+=T(xc,419,sub,10,"middle","#555")
+    return b_loc
+
+b+=draw_fold(58,27,real_pairs,"真实切片：7 对红↔红接触（Î ≈ 0）","#27ae60","绿柱 = 素数对（11+149、23+137、……、71+89）",False)
+b+=draw_fold(380,27,zip_pairs,"拉链替身：单侧各 5 红 5 蓝，红↔红 = 0（Î ≥ 1）","#c0392b","总点数与单侧密度完全不变，纯筛法无法区分左右",True)
+
+b+=T(20,452,"读法：覆盖塔对称只保证 (a) 的亮光柱面积；筛法只能从天花板统计走廊总点数，分不清 (c) 左和 (c) 右；",12.5)
+b+=T(20,472,"熵公设直接约束对折配对，相当于明令禁止光柱内部的红蓝珠子排成 (c) 右那样的错齿拉链。",12.5)
+svg("fig5-zipper.svg",680,484,b)
 print("ok")

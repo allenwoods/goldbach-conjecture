@@ -6,11 +6,11 @@ Allen 与 Claude 关于哥德巴赫猜想的讨论记录。
 
 - [2026-12-26 part 1 原始对话](discussions/2026-12-26-part1-原始对话.txt)：从猜想的含义谈到“找到合适的广义结构，并建立闭合桥”，完整聊天记录。
 - [2026-12-26 part 2 继续讨论](discussions/2026-12-26-part2-继续讨论.md)：广义素数结构、成立与不成立的分界轴、随机模型、投影与曲率、素数与整数的关系、与光速不变的类比、奇偶性障碍、GRH、对称与阿代尔、由投射和对称重新定义整数、圆的覆盖塔与螺线管、与 F₂[t] 的对比和 Ostrowski 定理、两栋楼的比方与 Frobenius、特性清单 P、熵与接触面。
-- [2026-12-26 收敛总结](discussions/2026-12-26-summary-收敛.md)：分界线何时清晰、整数的灰区指什么、吸引子为何不唯一；收敛二把哥德巴赫表述为局部–整体原理；收敛三是特性清单 P 与接触面（接触面是讨论中的构造，不是已有定理）。
+- [2026-12-26 收敛总结](discussions/2026-12-26-summary-收敛.md)：分界线何时清晰、整数的灰区指什么、吸引子为何不唯一；收敛二把哥德巴赫表述为局部–整体原理；收敛三是特性清单 P 与接触面（接触面是讨论中的构造，不是已有定理）；收敛四用二维走廊光柱与拉链错位图像打通空间对称、陈氏因子分离与纯筛法的奇偶边界。
 
 ## 论文
 
-- [An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs](paper/extremely-stupid-proof.md)（中文版，作者林懿伦；排版以 [Typst 源文件](paper/extremely-stupid-proof.typ) 和 [PDF](paper/extremely-stupid-proof.pdf) 为准）：从一条“熵公设”（整数切片在局部结构之外的镜像信息趋于 0）严格推出足够大的偶数都是两素数之和，以及 Hardy–Littlewood 渐近公式。公设本身没有证明，强度大约相当于 Hardy–Littlewood 猜想。附数值脚本 `paper/compute_info.py` 和示意图 `paper/figures/`。
+- [An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs](paper/extremely-stupid-proof.md)（中文版，作者林懿伦；排版以 [Typst 源文件](paper/extremely-stupid-proof.typ) 和 [PDF](paper/extremely-stupid-proof.pdf) 为准）：从一条“熵公设”（整数切片在局部结构之外的镜像信息趋于 0）严格推出足够大的偶数都是两素数之和，以及 Hardy–Littlewood 渐近公式。公设本身没有证明，强度大约相当于 Hardy–Littlewood 猜想。附数值脚本 `paper/compute_info.py` 和 5 张示意图 `paper/figures/`。
 
 - [Lean 4 形式化](lean/README.md)：定理 A、推论 A′/A″、定理 B（引理 K 作为前提）和命题 C 上界已由 Lean 4 + Mathlib 检查通过，没有 sorry、没有自定义公理；熵公设在 Lean 里只作为假设出现。
 

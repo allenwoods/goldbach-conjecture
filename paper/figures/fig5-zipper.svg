@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="484" viewBox="0 0 680 484" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="680" height="484" fill="white"/>
+<text x="20" y="26" font-size="15" text-anchor="start" fill="#222" font-weight="bold">图 5　二维走廊光柱、高度挡板与“拉链错位”（以 N = 160、W = 6 为例）</text>
+<rect x="18" y="42" width="300" height="176" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>
+<text x="28" y="60" font-size="12" text-anchor="start" fill="#222" font-weight="bold">(a) 光柱对折：对称空间（面积独立）</text>
+<line x1="51" y1="80" x2="51" y2="186" stroke="#999" stroke-width="1"/>
+<text x="47" y="84" font-size="10" text-anchor="end" fill="#666" font-weight="normal">160</text>
+<text x="47" y="137.0" font-size="10" text-anchor="end" fill="#b7770d" font-weight="bold">80</text>
+<text x="47" y="190" font-size="10" text-anchor="end" fill="#666" font-weight="normal">0</text>
+<rect x="60" y="80" width="34" height="106" rx="4" fill="#eeeeee" stroke="#cccccc" stroke-width="1"/>
+<text x="77.0" y="102" font-size="10" text-anchor="middle" fill="#888" font-weight="normal">死</text>
+<text x="77.0" y="172" font-size="9.5" text-anchor="middle" fill="#888" font-weight="normal">2|n</text>
+<text x="77.0" y="199" font-size="10" text-anchor="middle" fill="#666" font-weight="normal">0</text>
+<rect x="101" y="80" width="34" height="106" rx="4" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<text x="118.0" y="102" font-size="10" text-anchor="middle" fill="#555" font-weight="normal">折→3</text>
+<text x="118.0" y="172" font-size="9.5" text-anchor="middle" fill="#777" font-weight="normal">撞死区</text>
+<text x="118.0" y="199" font-size="10" text-anchor="middle" fill="#666" font-weight="normal">1</text>
+<rect x="142" y="80" width="34" height="106" rx="4" fill="#eeeeee" stroke="#cccccc" stroke-width="1"/>
+<text x="159.0" y="102" font-size="10" text-anchor="middle" fill="#888" font-weight="normal">死</text>
+<text x="159.0" y="172" font-size="9.5" text-anchor="middle" fill="#888" font-weight="normal">2|n</text>
+<text x="159.0" y="199" font-size="10" text-anchor="middle" fill="#666" font-weight="normal">2</text>
+<rect x="183" y="80" width="34" height="106" rx="4" fill="#eeeeee" stroke="#cccccc" stroke-width="1"/>
+<text x="200.0" y="102" font-size="10" text-anchor="middle" fill="#888" font-weight="normal">死</text>
+<text x="200.0" y="172" font-size="9.5" text-anchor="middle" fill="#888" font-weight="normal">3|n</text>
+<text x="200.0" y="199" font-size="10" text-anchor="middle" fill="#666" font-weight="normal">3</text>
+<rect x="224" y="80" width="34" height="106" rx="4" fill="#eeeeee" stroke="#cccccc" stroke-width="1"/>
+<text x="241.0" y="102" font-size="10" text-anchor="middle" fill="#888" font-weight="normal">死</text>
+<text x="241.0" y="172" font-size="9.5" text-anchor="middle" fill="#888" font-weight="normal">2|n</text>
+<text x="241.0" y="199" font-size="10" text-anchor="middle" fill="#666" font-weight="normal">4</text>
+<rect x="265" y="80" width="34" height="106" rx="4" fill="#fef5e7" stroke="#d68910" stroke-width="1.8"/>
+<rect x="266" y="81" width="4.9" height="104" fill="#d5dbdb" fill-opacity="0.7"/>
+<rect x="294.1" y="81" width="3.9" height="104" fill="#d5dbdb" fill-opacity="0.7"/>
+<line x1="269.9" y1="81" x2="269.9" y2="185" stroke="#d68910" stroke-width="0.7" stroke-dasharray="2 2"/>
+<line x1="274.7" y1="81" x2="274.7" y2="185" stroke="#d68910" stroke-width="0.7" stroke-dasharray="2 2"/>
+<line x1="279.6" y1="81" x2="279.6" y2="185" stroke="#d68910" stroke-width="0.7" stroke-dasharray="2 2"/>
+<line x1="284.4" y1="81" x2="284.4" y2="185" stroke="#d68910" stroke-width="0.7" stroke-dasharray="2 2"/>
+<line x1="289.3" y1="81" x2="289.3" y2="185" stroke="#d68910" stroke-width="0.7" stroke-dasharray="2 2"/>
+<line x1="294.1" y1="81" x2="294.1" y2="185" stroke="#d68910" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="282.0" y="102" font-size="10" text-anchor="middle" fill="#9c640c" font-weight="bold">5↔5</text>
+<text x="282.0" y="172" font-size="10" text-anchor="middle" fill="#9c640c" font-weight="bold">×5/7</text>
+<text x="282.0" y="199" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">5</text>
+<line x1="51" y1="133.0" x2="303" y2="133.0" stroke="#d68910" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="180" y="211" font-size="10.5" text-anchor="middle" fill="#555" font-weight="normal">t mod 6（仅 t=5 自镜像，再切 p=7 面积×5/7）</text>
+<rect x="330" y="42" width="332" height="176" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>
+<text x="340" y="60" font-size="12" text-anchor="start" fill="#222" font-weight="bold">(b) 放大 t = 5 光柱：高度挡板导致红蓝混居</text>
+<rect x="344" y="70" width="304" height="20" rx="4" fill="#e5e7e9" stroke="#bbbbbb" stroke-width="1"/>
+<text x="496" y="84" font-size="10.2" text-anchor="middle" fill="#444" font-weight="normal">天花板投影（筛法视角）：整条走廊同影，分不清红蓝</text>
+<rect x="344" y="118" width="304" height="46" rx="8" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
+<line x1="441.8" y1="110" x2="441.8" y2="174" stroke="#333" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="441.75" y="187" font-size="10" text-anchor="middle" fill="#222" font-weight="bold">挡板 49 = 7²</text>
+<circle cx="375.2" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="385.8" cy="148.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="396.2" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="406.8" cy="148.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="427.8" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="438.2" cy="148.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="448.8" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="459.2" cy="148.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="480.2" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="490.8" cy="148.0" r="6.4" fill="#2471a3" stroke="white" stroke-width="1"/>
+<line x1="490.8" y1="141.6" x2="490.8" y2="116" stroke="#2471a3" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="490.75" y="113" font-size="9.5" text-anchor="middle" fill="#2471a3" font-weight="bold">77=7×11</text>
+<circle cx="501.2" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="511.8" cy="148.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="532.8" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="543.2" cy="148.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="553.8" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="564.2" cy="148.0" r="6.4" fill="#2471a3" stroke="white" stroke-width="1"/>
+<line x1="564.2" y1="141.6" x2="564.2" y2="116" stroke="#2471a3" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="560.25" y="113" font-size="9.5" text-anchor="middle" fill="#2471a3" font-weight="bold">119</text>
+<circle cx="585.2" cy="134.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="595.8" cy="148.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<circle cx="606.2" cy="134.0" r="6.4" fill="#2471a3" stroke="white" stroke-width="1"/>
+<line x1="606.2" y1="127.6" x2="606.2" y2="116" stroke="#2471a3" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="610.25" y="113" font-size="9.5" text-anchor="middle" fill="#2471a3" font-weight="bold">143</text>
+<circle cx="616.8" cy="148.0" r="5.2" fill="#c0392b" stroke="white" stroke-width="1"/>
+<text x="388" y="209" font-size="10.5" text-anchor="middle" fill="#c0392b" font-weight="normal">&lt; 49 全红（素数）</text>
+<text x="554" y="209" font-size="10.5" text-anchor="middle" fill="#2471a3" font-weight="normal">≥ 49 红蓝混居（17 红 / 3 蓝）</text>
+<rect x="18" y="230" width="644" height="202" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>
+<text x="28" y="250" font-size="12" text-anchor="start" fill="#222" font-weight="bold">(c) 沿 N/2 = 80 对折：真实整数（左，无串通）vs 拉链错位替身（右，同影但零接触）</text>
+<line x1="340" y1="262" x2="340" y2="422" stroke="#d5dbdb" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="179.5" y="272" font-size="11" text-anchor="middle" fill="#27ae60" font-weight="bold">真实切片：7 对红↔红接触（Î ≈ 0）</text>
+<rect x="42" y="288" width="275" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>
+<rect x="42" y="360" width="275" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>
+<line x1="38" y1="338" x2="321" y2="338" stroke="#d68910" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="58" y1="310" x2="58" y2="366" stroke="#27ae60" stroke-width="3"/>
+<circle cx="58" cy="338" r="6" fill="#27ae60"/>
+<text x="58" y="341.5" font-size="9" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+<circle cx="58" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="58" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="58" y="285" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">149</text>
+<text x="58" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">11</text>
+<line x1="85" y1="310" x2="85" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="85" cy="338" r="6" fill="white" stroke="#888" stroke-width="1.1"/>
+<text x="85" y="341.2" font-size="9" text-anchor="middle" fill="#888" font-weight="bold">×</text>
+<circle cx="85" cy="302" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<circle cx="85" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="85" y="285" font-size="8.8" text-anchor="middle" fill="#2471a3" font-weight="bold">143</text>
+<text x="85" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">17</text>
+<line x1="112" y1="310" x2="112" y2="366" stroke="#27ae60" stroke-width="3"/>
+<circle cx="112" cy="338" r="6" fill="#27ae60"/>
+<text x="112" y="341.5" font-size="9" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+<circle cx="112" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="112" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="112" y="285" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">137</text>
+<text x="112" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">23</text>
+<line x1="139" y1="310" x2="139" y2="366" stroke="#27ae60" stroke-width="3"/>
+<circle cx="139" cy="338" r="6" fill="#27ae60"/>
+<text x="139" y="341.5" font-size="9" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+<circle cx="139" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="139" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="139" y="285" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">131</text>
+<text x="139" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">29</text>
+<line x1="166" y1="310" x2="166" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="166" cy="338" r="6" fill="white" stroke="#888" stroke-width="1.1"/>
+<text x="166" y="341.2" font-size="9" text-anchor="middle" fill="#888" font-weight="bold">×</text>
+<circle cx="166" cy="302" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<circle cx="166" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="166" y="285" font-size="8.8" text-anchor="middle" fill="#2471a3" font-weight="bold">119</text>
+<text x="166" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">41</text>
+<line x1="193" y1="310" x2="193" y2="366" stroke="#27ae60" stroke-width="3"/>
+<circle cx="193" cy="338" r="6" fill="#27ae60"/>
+<text x="193" y="341.5" font-size="9" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+<circle cx="193" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="193" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="193" y="285" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">113</text>
+<text x="193" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">47</text>
+<line x1="220" y1="310" x2="220" y2="366" stroke="#27ae60" stroke-width="3"/>
+<circle cx="220" cy="338" r="6" fill="#27ae60"/>
+<text x="220" y="341.5" font-size="9" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+<circle cx="220" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="220" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="220" y="285" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">107</text>
+<text x="220" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">53</text>
+<line x1="247" y1="310" x2="247" y2="366" stroke="#27ae60" stroke-width="3"/>
+<circle cx="247" cy="338" r="6" fill="#27ae60"/>
+<text x="247" y="341.5" font-size="9" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+<circle cx="247" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="247" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="247" y="285" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">101</text>
+<text x="247" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">59</text>
+<line x1="274" y1="310" x2="274" y2="366" stroke="#27ae60" stroke-width="3"/>
+<circle cx="274" cy="338" r="6" fill="#27ae60"/>
+<text x="274" y="341.5" font-size="9" text-anchor="middle" fill="white" font-weight="bold">✓</text>
+<circle cx="274" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="274" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="274" y="285" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">89</text>
+<text x="274" y="399" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">71</text>
+<line x1="301" y1="310" x2="301" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="301" cy="338" r="6" fill="white" stroke="#888" stroke-width="1.1"/>
+<text x="301" y="341.2" font-size="9" text-anchor="middle" fill="#888" font-weight="bold">×</text>
+<circle cx="301" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="301" cy="374" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<text x="301" y="285" font-size="8.8" text-anchor="middle" fill="#222" font-weight="normal">83</text>
+<text x="301" y="399" font-size="8.8" text-anchor="middle" fill="#2471a3" font-weight="bold">77</text>
+<text x="179.5" y="419" font-size="10" text-anchor="middle" fill="#555" font-weight="normal">绿柱 = 素数对（11+149、23+137、……、71+89）</text>
+<text x="501.5" y="272" font-size="11" text-anchor="middle" fill="#c0392b" font-weight="bold">拉链替身：单侧各 5 红 5 蓝，红↔红 = 0（Î ≥ 1）</text>
+<rect x="364" y="288" width="275" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>
+<rect x="364" y="360" width="275" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>
+<line x1="360" y1="338" x2="643" y2="338" stroke="#d68910" stroke-width="1.2" stroke-dasharray="5 3"/>
+<line x1="380" y1="310" x2="380" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="380" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="380" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="380" cy="302" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<circle cx="380" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="380" y="285" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<text x="380" y="399" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<line x1="407" y1="310" x2="407" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="407" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="407" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="407" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="407" cy="374" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<text x="407" y="285" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<text x="407" y="399" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<line x1="434" y1="310" x2="434" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="434" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="434" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="434" cy="302" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<circle cx="434" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="434" y="285" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<text x="434" y="399" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<line x1="461" y1="310" x2="461" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="461" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="461" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="461" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="461" cy="374" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<text x="461" y="285" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<text x="461" y="399" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<line x1="488" y1="310" x2="488" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="488" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="488" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="488" cy="302" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<circle cx="488" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="488" y="285" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<text x="488" y="399" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<line x1="515" y1="310" x2="515" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="515" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="515" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="515" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="515" cy="374" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<text x="515" y="285" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<text x="515" y="399" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<line x1="542" y1="310" x2="542" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="542" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="542" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="542" cy="302" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<circle cx="542" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="542" y="285" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<text x="542" y="399" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<line x1="569" y1="310" x2="569" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="569" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="569" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="569" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="569" cy="374" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<text x="569" y="285" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<text x="569" y="399" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<line x1="596" y1="310" x2="596" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="596" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="596" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="596" cy="302" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<circle cx="596" cy="374" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<text x="596" y="285" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<text x="596" y="399" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<line x1="623" y1="310" x2="623" y2="366" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>
+<circle cx="623" cy="338" r="6" fill="white" stroke="#c0392b" stroke-width="1.1"/>
+<text x="623" y="341.2" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="bold">×</text>
+<circle cx="623" cy="302" r="6.8" fill="#c0392b" stroke="white" stroke-width="1.1"/>
+<circle cx="623" cy="374" r="6.8" fill="#2471a3" stroke="white" stroke-width="1.1"/>
+<text x="623" y="285" font-size="9" text-anchor="middle" fill="#c0392b" font-weight="normal">红</text>
+<text x="623" y="399" font-size="9" text-anchor="middle" fill="#2471a3" font-weight="normal">蓝</text>
+<text x="501.5" y="419" font-size="10" text-anchor="middle" fill="#555" font-weight="normal">总点数与单侧密度完全不变，纯筛法无法区分左右</text>
+<text x="20" y="452" font-size="12.5" text-anchor="start" fill="#222" font-weight="normal">读法：覆盖塔对称只保证 (a) 的亮光柱面积；筛法只能从天花板统计走廊总点数，分不清 (c) 左和 (c) 右；</text>
+<text x="20" y="472" font-size="12.5" text-anchor="start" fill="#222" font-weight="normal">熵公设直接约束对折配对，相当于明令禁止光柱内部的红蓝珠子排成 (c) 右那样的错齿拉链。</text>
+
+</svg>
