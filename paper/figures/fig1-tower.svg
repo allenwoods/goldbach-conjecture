@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="490" viewBox="0 0 640 490" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="640" height="490" fill="white"/>
+<text x="20" y="30" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 1　圆的覆盖塔：不先定义整数，整数和素数自己冒出来</text>
+<ellipse cx="170" cy="400" rx="110" ry="18" fill="none" stroke="#333" stroke-width="2"/>
+<text x="300" y="400" font-size="13" text-anchor="start" fill="#222" font-weight="normal">底层：一个圆（不需要数）</text>
+<ellipse cx="170" cy="320" rx="110" ry="18" fill="none" stroke="#c0392b" stroke-width="2"/>
+<ellipse cx="170" cy="313" rx="110" ry="18" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="300" y="317" font-size="13" text-anchor="start" fill="#222" font-weight="normal">绕 2 圈盖住它（不可分解 → “素数” 2）</text>
+<ellipse cx="170" cy="240" rx="110" ry="18" fill="none" stroke="#c0392b" stroke-width="2"/>
+<ellipse cx="170" cy="233" rx="110" ry="18" fill="none" stroke="#c0392b" stroke-width="2"/>
+<ellipse cx="170" cy="226" rx="110" ry="18" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="300" y="234" font-size="13" text-anchor="start" fill="#222" font-weight="normal">绕 3 圈盖住它（不可分解 → “素数” 3）</text>
+<ellipse cx="170" cy="160" rx="110" ry="18" fill="none" stroke="#2c3e50" stroke-width="2"/>
+<ellipse cx="170" cy="153" rx="110" ry="18" fill="none" stroke="#2c3e50" stroke-width="2"/>
+<ellipse cx="170" cy="146" rx="110" ry="18" fill="none" stroke="#2c3e50" stroke-width="2"/>
+<ellipse cx="170" cy="139" rx="110" ry="18" fill="none" stroke="#2c3e50" stroke-width="2"/>
+<ellipse cx="170" cy="132" rx="110" ry="18" fill="none" stroke="#2c3e50" stroke-width="2"/>
+<ellipse cx="170" cy="125" rx="110" ry="18" fill="none" stroke="#2c3e50" stroke-width="2"/>
+<text x="300" y="145" font-size="13" text-anchor="start" fill="#222" font-weight="normal">绕 6 圈 = 先绕 2 再绕 3（可分解，6 = 2×3）</text>
+<line x1="170" y1="380" x2="170" y2="345" stroke="#888" stroke-dasharray="4 3"/>
+<line x1="170" y1="300" x2="170" y2="268" stroke="#888" stroke-dasharray="4 3"/>
+<line x1="170" y1="220" x2="170" y2="205" stroke="#888" stroke-dasharray="4 3"/>
+<text x="170" y="95" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">……　一层层往上叠，取极限</text>
+<circle cx="80.0" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="83.4375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="86.875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="90.3125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="93.75" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="97.1875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="100.625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="104.0625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="107.5" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="110.9375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="114.375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="117.8125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="121.25" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="124.6875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="128.125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="131.5625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="135.0" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="138.4375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="141.875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="145.3125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="148.75" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="152.1875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="155.625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="159.0625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="162.5" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="165.9375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="169.375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="172.8125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="176.25" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="179.6875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="183.125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="186.5625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="190.0" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="193.4375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="196.875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="200.3125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="203.75" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="207.1875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="210.625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="214.0625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="217.5" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="220.9375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="224.375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="227.8125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="231.25" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="234.6875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="238.125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="241.5625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="245.0" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="248.4375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="251.875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="255.3125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="258.75" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="262.1875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="265.625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="269.0625" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="272.5" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="275.9375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="279.375" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="282.8125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="286.25" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="289.6875" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="293.125" cy="62" r="2" fill="#2c3e50"/>
+<circle cx="296.5625" cy="62" r="2" fill="#2c3e50"/>
+<text x="300" y="66" font-size="13" text-anchor="start" fill="#222" font-weight="normal">顶端：螺线管（横截面是分叉的“尘埃”）</text>
+<text x="20" y="450" font-size="13" text-anchor="start" fill="#222" font-weight="normal">读法：圈数 = 整数；两段首尾相接 = 加法；两个覆盖叠起来 = 乘法；</text>
+<text x="20" y="470" font-size="13" text-anchor="start" fill="#222" font-weight="normal">不能拆成两个更小覆盖的覆盖 = 素数；你在第 n 层的哪一片上 = 除以 n 的余数。</text>
+
+</svg>

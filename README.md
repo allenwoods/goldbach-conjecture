@@ -8,6 +8,10 @@ Allen 与 Claude 关于哥德巴赫猜想的讨论记录。
 - [2026-12-26 part 2 继续讨论](discussions/2026-12-26-part2-继续讨论.md)：广义素数结构、成立与不成立的分界轴、随机模型、投影与曲率、素数与整数的关系、与光速不变的类比、奇偶性障碍、GRH、对称与阿代尔、由投射和对称重新定义整数、圆的覆盖塔与螺线管、与 F₂[t] 的对比和 Ostrowski 定理、两栋楼的比方与 Frobenius、特性清单 P、熵与接触面。
 - [2026-12-26 收敛总结](discussions/2026-12-26-summary-收敛.md)：分界线何时清晰、整数的灰区指什么、吸引子为何不唯一；收敛二把哥德巴赫表述为局部–整体原理；收敛三是特性清单 P 与接触面（接触面是讨论中的构造，不是已有定理）。
 
+## 论文
+
+- [An Extremely Stupid Proof of the Goldbach Conjecture under Help of LLM](paper/extremely-stupid-proof.md)（中文主版本）：从一条“熵公设”（整数切片在局部结构之外的镜像信息趋于 0）严格推出足够大的偶数都是两素数之和，以及 Hardy–Littlewood 渐近公式。公设本身没有证明，强度大约相当于 Hardy–Littlewood 猜想。附数值脚本 `paper/compute_info.py` 和示意图 `paper/figures/`。
+
 ## 注意
 
 part 1 中提到的 2026 年条件性证明、“谱-熵框架”以及引用的几篇预印本均未经核实，引用前请先查原文。
