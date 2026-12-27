@@ -34,8 +34,8 @@
 <text x="265.0" y="282.0" font-size="8.5" text-anchor="middle" fill="#444" font-weight="normal">ψ⁻(R/K₁) &lt; 1 ⇔ r*(N) &gt; 0</text>
 <line x1="74" y1="190" x2="250" y2="248" stroke="#555" stroke-width="1.3" marker-end="url(#a0)"/>
 <rect x="190" y="328" width="150" height="44" rx="6" fill="#fdecea" stroke="#c0392b" stroke-width="1.4"/>
-<text x="265.0" y="347.0" font-size="11.2" text-anchor="middle" fill="#c0392b" font-weight="bold">叶：哥德巴赫猜想</text>
-<text x="265.0" y="362.0" font-size="9.2" text-anchor="middle" fill="#444" font-weight="normal">Π₁ 陈述</text>
+<text x="265.0" y="347.0" font-size="11.2" text-anchor="middle" fill="#c0392b" font-weight="bold">充分大偶数的表示</text>
+<text x="265.0" y="362.0" font-size="9.2" text-anchor="middle" fill="#444" font-weight="normal">全称结论另需有效起点与验证</text>
 <line x1="265" y1="290" x2="265" y2="326" stroke="#555" stroke-width="1.3" marker-end="url(#a0)"/>
 <rect x="30" y="328" width="140" height="44" rx="6" fill="#f4f6f6" stroke="#999" stroke-width="1.4"/>
 <text x="100.0" y="347.0" font-size="10.3" text-anchor="middle" fill="#222" font-weight="bold">HL-AP（猜想）</text>

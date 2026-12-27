@@ -45,7 +45,7 @@
 <text x="306" y="263" font-size="8.1" text-anchor="end" fill="#c0392b" font-weight="bold">阈值 1.0</text>
 <text x="30" y="282" font-size="8.7" text-anchor="start" fill="#2c3e50" font-weight="bold">步骤 3（极小等价链，Lean 4 已证）：</text>
 <rect x="30" y="290" width="276" height="32" rx="5" fill="#eafaf1" stroke="#27ae60" stroke-width="1.2"/>
-<text x="168" y="310" font-size="9.1" text-anchor="middle" fill="#1e8449" font-weight="bold">Î₁ &lt; 1  ⇒  Î₁⁻ &lt; 1  ⇒  ψ⁻(R/K₁) &lt; 1  ⟺  r*(N) &gt; 0</text>
+<text x="168" y="310" font-size="9.1" text-anchor="middle" fill="#1e8449" font-weight="bold">Î₁ &lt; 1  ⇒  Î₁⁻ &lt; 1  ⇒  ψ⁻(R/K₁) &lt; 1  ⇔  r*(N) &gt; 0</text>
 <rect x="334" y="42" width="328" height="292" rx="7" fill="#fafbfc" stroke="#d5dbe0" stroke-width="1.2"/>
 <text x="346" y="62" font-size="11.2" text-anchor="start" fill="#2c3e50" font-weight="bold">(b) 以公设为原点的四个放宽方向与反例</text>
 <line x1="498" y1="170" x2="498" y2="117" stroke="#27ae60" stroke-width="1.8" marker-end="url(#ag)"/>
@@ -79,7 +79,7 @@
 <text x="585.0" y="258.8" font-size="7.8" text-anchor="middle" fill="#c0392b" font-weight="bold">反例 B.3/B.4 伪权重</text>
 <rect x="344" y="246" width="98" height="19" rx="9.5" fill="#eaf2f8" stroke="#2471a3" stroke-width="1"/>
 <text x="393.0" y="258.8" font-size="7.8" text-anchor="middle" fill="#2471a3" font-weight="bold">反例 B.2 低次 t²+t</text>
-<text x="20" y="356" font-size="12" text-anchor="start" fill="#444" font-weight="normal">注：(a) 剥离上界与余数分片后，极小核与哥德巴赫逐点等价；</text>
+<text x="20" y="356" font-size="12" text-anchor="start" fill="#444" font-weight="normal">注：(a) 单侧判据等价于存在两个不同素数之和。普通表示还包括 p + p。</text>
 <text x="20" y="376" font-size="12" text-anchor="start" fill="#444" font-weight="normal">(b) 方向一受限于反例 B.1，方向二、三受限于 B.3–B.4；突破奇偶障碍需引入双线性结构。</text>
 
 </g>
