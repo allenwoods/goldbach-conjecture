@@ -1,28 +1,123 @@
-# goldbach-conjecture
+# An Extremely Stupid Conditional Proof of the Goldbach Conjecture with Large Language Models
 
-Allen（林懿伦）与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini）关于哥德巴赫猜想的讨论记录、论文与 Lean 4 形式化证明。
+### 一个借助多个大语言模型完成的、极其愚蠢的哥德巴赫猜想条件证明
 
-## 讨论文件
+*A Local–Global Residual Entropy Postulate, Its Relaxation Coordinate System, and the Spectrum of Additive–Multiplicative Conjectures*
 
-- [2026-12-26 part 1 原始对话](discussions/2026-12-26-part1-原始对话.txt)：从猜想的含义谈到“找到合适的广义结构，并建立闭合桥”，完整聊天记录。
-- [2026-12-26 part 2 继续讨论](discussions/2026-12-26-part2-继续讨论.md)：广义素数结构、成立与不成立的分界轴、随机模型、投影与曲率、素数与整数的关系、与光速不变的类比、奇偶性障碍、GRH、对称与阿代尔、由投射和对称重新定义整数、圆的覆盖塔与螺线管、与 F₂[t] 的对比和 Ostrowski 定理、两栋楼的比方与 Frobenius、特性清单 P、熵与接触面。
-- [2026-12-26 收敛总结](discussions/2026-12-26-summary-收敛.md)：分界线何时清晰、整数的灰区指什么、吸引子为何不唯一；收敛二把哥德巴赫表述为局部–整体原理；收敛三是特性清单 P 与接触面；收敛四用余数通道与拉链式错位的图像打通空间对称、陈氏因子分离与纯筛法/GRH 的奇偶边界；收敛五记录经 Lean 4 验证的公设三步削弱（命题 E）与四个放宽方向。
+*局部–整体剩余熵公设、放宽坐标系与加乘耦合猜想谱系*
 
-## 论文（第二稿）
+[中文说明](#中文说明) | [English](#english) | [PDF 论文 / Paper](paper/extremely-stupid-proof.pdf) | [Lean 4 形式化 / Proofs](lean/)
 
-- [An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs](paper/extremely-stupid-proof.md)（中文版，作者林懿伦；排版以 [Typst 源文件](paper/extremely-stupid-proof.typ) 和 [PDF](paper/extremely-stupid-proof.pdf) 为准）：以“平移和镜像不携带乘法信息，余数能看到的部分除外”为主线，展开三条贡献——局部–整体剩余熵公设、公设的位置与极小化（定理 A / A\* / B，命题 C / D / E）、以公设为原点的四维放宽坐标系与三个反例——并扩展到加乘耦合公设族、Ulam 螺旋检验、算术逻辑层级与后记。
-- 配套脚本与插图：
-  - `paper/compute_info.py`（纯 Python 标准库）：计算各偶数 N 与分辨率 w 下的剩余信息量 `Î_w(N)` 与 `R/K`。
-  - `paper/ulam_check.py`（纯 Python 标准库）：按 Hardy–Littlewood 猜想 F 检验三个二次多项式在 `n ≤ 10⁶` 上的素数计数。
-  - `paper/figures/`：8 张 SVG 示意图及其生成脚本 `make_figures.py`。
+---
 
-## Lean 4 形式化
+## 中文说明
 
-- [Lean 4 形式化说明](lean/README.md)（Lean 4.37.1 + Mathlib v4.37.1，`lake build` 通过，无 `sorry`、无自定义公理）：
-  - `GoldbachEntropy/Basic.lean`：核心不等式、定理 A、推论 A′/A″、定理 B（引理 K 作为前提）与命题 C 单片上界。
-  - `GoldbachEntropy/Slim.lean`：命题 E（公设的三步削弱、`N = 10` 严格削弱见证及最小核心与哥德巴赫的双向等价）。
-  - `GoldbachEntropy/General.lean`：一般 k 分量构型上的定理 A\*（两格数据处理不等式、相对熵下界、存在性、渐近稳定性）与单片 2×2 链式分解。
+### 项目简介
 
-## 注意
+本项目由 Allen（林懿伦）与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini 及豆包［Doubao］手机 App）借助协同工具 [mobe](https://github.com/Hyprial/mobe/) 等协作完成，包含学术论文（Typst 源码与 PDF 成稿）、Lean 4 形式化证明、数值复现脚本与完整讨论记录。
 
-正文中引用的近期预印本均已核对 arXiv 原文并明确标为预印本；`discussions/` 中 part 1 提及的其余未核实预印本未被采用。
+**本文不宣称无条件证明二元哥德巴赫猜想。** 核心工作围绕三条主线展开：
+1. **条件推演与极小等价核**：提出单向的“局部–整体剩余熵公设”（在扣除小素数余数分片后，镜像 $n \mapsto N - n$ 两侧素性变量的条件互信息经归一化后趋于 $0$），用三步初等信息论不等式导出哥德巴赫猜想及二元 Hardy–Littlewood 公式（定理 A/B），并经三步“瘦身”证明最小核心与哥德巴赫猜想逐点等价（命题 E）。
+2. **四维可视化放宽坐标系**：以熵公设为原点，将三素数圆法、陈氏“1 + 2”、Bombieri–Vinogradov、广义黎曼猜想（GRH）与函数域结果统一排布在同一放宽坐标系下，并借助三类显式反例（稀疏删除集合、$\mathbb{F}_2[t]$ 中的 $t^2 + t$、Selberg 奇偶伪权重）刻画各方向的障碍边界。
+3. **一般加乘耦合公设树与“数形结合”人机协同**：将镜像构型推广至一般 $k$ 分量算术构型（定理 A\*），把孪生素数、$k$ 元组与 Bateman–Horn 纳入同一 $\Pi_3$ 公设树，阐明 $\Pi_1$ 独立性陷阱；同时探索由人类提出跨维度坐标、AI 在“数”（Lean 4 与数值工具）和“形”（空间图景与坐标系）两个方向协同搭桥的研究范式。
+
+### 论文与非数学专业导读
+
+- **[PDF 成稿](paper/extremely-stupid-proof.pdf)**（34 页，含中英文摘要、MSC 2020 `11P32, 94A17, 11N36, 03F30`、三线表、编号公式、8 幅示意图、独立分页后记与附录 A–G 及 67 条核实文献）
+  - **推荐入口（非数学专业 / 跨领域读者）**：可直接从 **附录 G（PDF 第 30–32 页）** 开始阅读，其中包含全文通俗导读（TL;DR）及 15 个核心概念的科普释义。
+- **[论文主文件](paper/extremely-stupid-proof.typ)**（基于自包含模板 [paper/academic-template.typ](paper/academic-template.typ)）
+- 编译命令（需 Noto Serif CJK SC 与 Noto Sans CJK SC 字体）：
+  ```bash
+  typst compile paper/extremely-stupid-proof.typ paper/extremely-stupid-proof.pdf
+  ```
+
+### Lean 4 形式化验证
+
+见 [Lean 4 形式化说明](lean/README.md)（**Lean 4.37.1 + Mathlib v4.37.1**，`lake build` 通过，**零 `sorry`、零自定义公理**；`Check.lean` 打印审计的 22 条核心定理仅依赖 `[propext, Classical.choice, Quot.sound]`）：
+
+- `lean/GoldbachEntropy/Basic.lean`：核心下界、定理 A、推论 A′/A″、定理 B（以引理 K 为显式前提）与命题 C 单片 $\chi^2$ 上界。
+- `lean/GoldbachEntropy/Slim.lean`：命题 E（公设的三步极小化、$N = 10$ 严格削弱见证及最小核心与哥德巴赫的双向等价）。
+- `lean/GoldbachEntropy/General.lean`：一般 $k$ 分量构型上的定理 A\*（两格数据处理不等式、相对熵下界、存在性、渐近稳定性）与单片 $2 \times 2$ 相对熵链式分解。
+
+```bash
+cd lean
+lake exe cache get   # 可选：下载 Mathlib 预编译缓存
+lake build
+```
+
+### 数值计算与绘图脚本
+
+- `paper/compute_info.py`（依赖 `numpy`）：计算指定偶数 $N$ 与分辨率 $w$ 下的归一化剩余信息量 $\hat{I}_w(N)$ 与 $R/K$。
+  ```bash
+  python3 paper/compute_info.py 1000000 1000002 10000000 30030000
+  ```
+- `paper/ulam_check.py`（纯 Python 标准库）：按 Hardy–Littlewood 猜想 F 检验三个二次多项式在 $n \le 10^6$ 上的素数计数。
+  ```bash
+  python3 paper/ulam_check.py
+  ```
+- `paper/figures/`：8 幅 SVG 示意图及其生成脚本 `make_figures.py`。
+
+### 讨论记录与引用说明
+
+- [2026-12-26 part 1 原始对话](discussions/2026-12-26-part1-原始对话.txt)：从猜想含义出发，讨论“寻找广义结构并建立闭合桥”。
+- [2026-12-26 part 2 继续讨论](discussions/2026-12-26-part2-继续讨论.md)：广义素数结构、奇偶性障碍、GRH、阿代尔视角、覆盖塔与螺线管、$\mathbb{F}_2[t]$ 对比、熵与接触面。
+- [2026-12-26 收敛总结](discussions/2026-12-26-summary-收敛.md)：局部–整体原理、接触面与特性清单 P、余数通道拉链式错位、纯筛法/GRH 的奇偶边界、三步削弱与四维放宽方向。
+
+> 正文中引用的近期预印本均已对照 arXiv 原文核实并明确标示预印本身份；`discussions/` 中 part 1 提及的其余未核实预印本未被采用。
+
+---
+
+## English
+
+### Overview
+
+This repository collects the paper, Lean 4 formal proofs, reproducible numerical/plotting scripts, and raw discussion archive produced collaboratively by Allen (林懿伦) and multiple large language models (Claude, ChatGPT, DeepSeek, GLM-5.4, Kimi, Gemini, and the Doubao［豆包］mobile app) with the assistance of [mobe](https://github.com/Hyprial/mobe/).
+
+**This work does not claim an unconditional proof of the binary Goldbach conjecture.** Instead, it pursues three tightly connected goals:
+1. **Conditional deduction & minimal equivalence core**: We formulate a one-way *local–global residual entropy postulate* stating that, modulo small primes $W = \prod_{p \le w} p$, the normalized conditional mutual information between $[n \text{ prime}]$ and $[N - n \text{ prime}]$ vanishes as even $N \to \infty$. Three elementary information-theoretic inequalities yield Goldbach representations and the binary Hardy–Littlewood formula (Theorems A & B), and a three-step minimization strips away redundant assumptions down to a minimal core strictly equivalent to Goldbach's conjecture (Proposition E).
+2. **A 4D relaxation coordinate system**: Placing the postulate at the origin, we organize classical analytic number theory results—ternary Goldbach / circle method, Chen's $1 + 2$, Bombieri–Vinogradov, GRH, and function-field theorems—along four relaxation axes, delimiting obstacle boundaries with explicit counterexamples (sparse deletion sets, $t^2 + t$ in $\mathbb{F}_2[t]$, and Selberg parity weights).
+3. **General coupling postulate tree & human–AI synergy**: We generalize the mirror configuration to arbitrary $k$-tuple configurations (Theorem A\*), embedding Goldbach, twin primes, $k$-tuples, and Bateman–Horn into a unified $\Pi_3$ postulate tree and clarifying the $\Pi_1$ independence trap—while exploring a human–AI research workflow where humans propose new coordinate perspectives and AI bridges both *number* (Lean 4 and numerical checks) and *shape* (spatial intuition and visual maps).
+
+### Paper & Non-Specialist Guide
+
+- **[PDF Paper](paper/extremely-stupid-proof.pdf)** (34 pages; bilingual abstracts, MSC 2020 `11P32, 94A17, 11N36, 03F30`, booktabs tables, numbered equations, 8 vector figures, independently paginated Postscript and Appendices A–G, and 67 verified references; written in Chinese with an English abstract and bilingual title/subtitle).
+  - **Recommended entry point for non-specialists**: Start with **Appendix G (pp. 30–32)** for a plain-language TL;DR and conceptual glossary covering 15 core mathematical terms.
+- **[Main Typst Source](paper/extremely-stupid-proof.typ)** (using the self-contained template [paper/academic-template.typ](paper/academic-template.typ))
+- Build command (requires Noto Serif CJK SC and Noto Sans CJK SC fonts):
+  ```bash
+  typst compile paper/extremely-stupid-proof.typ paper/extremely-stupid-proof.pdf
+  ```
+
+### Lean 4 Formal Verification
+
+See [lean/README.md](lean/README.md) (**Lean 4.37.1 + Mathlib v4.37.1**; `lake build` succeeds with **no `sorry` and no custom axioms**—all 22 audited theorems in `Check.lean` depend only on `[propext, Classical.choice, Quot.sound]`):
+
+- `lean/GoldbachEntropy/Basic.lean`: Core inequalities, Theorem A, Corollaries A′/A″, Theorem B (conditional on Lemma K), and the cellwise $\chi^2$ bound of Proposition C.
+- `lean/GoldbachEntropy/Slim.lean`: Proposition E (three-step minimization, the $N = 10$ strict-weakening witness, and logical equivalence between the minimal core and Goldbach's conjecture).
+- `lean/GoldbachEntropy/General.lean`: Theorem A\* for arbitrary $k$-tuple configurations (two-cell DPI, relative-entropy lower bound, existence, asymptotic stability) and the cellwise $2 \times 2$ KL chain decomposition.
+
+```bash
+cd lean
+lake exe cache get   # optional: fetch prebuilt Mathlib cache
+lake build
+```
+
+### Reproducible Scripts & Figures
+
+- `paper/compute_info.py` (requires `numpy`): Computes normalized residual information $\hat{I}_w(N)$ and $R/K$ across even $N$ and resolutions $w$.
+  ```bash
+  python3 paper/compute_info.py 1000000 1000002 10000000 30030000
+  ```
+- `paper/ulam_check.py` (Python standard library only): Checks Hardy–Littlewood Conjecture F for three quadratic polynomials up to $n \le 10^6$.
+  ```bash
+  python3 paper/ulam_check.py
+  ```
+- `paper/figures/`: 8 SVG diagrams and generator script `make_figures.py`.
+
+### Discussion Archive & Citation Note
+
+- [2026-12-26 part 1 (original dialogue)](discussions/2026-12-26-part1-原始对话.txt): Initial framing around generalized structures and closing bridges.
+- [2026-12-26 part 2 (continued discussion)](discussions/2026-12-26-part2-继续讨论.md): Parity barrier, GRH, adeles, circle covering towers & solenoids, $\mathbb{F}_2[t]$ contrast, entropy & contact surfaces.
+- [2026-12-26 summary (synthesis)](discussions/2026-12-26-summary-收敛.md): Local–global principle, property list $P$, residue-channel zipper anti-correlation, pure-sieve/GRH parity boundary, three-step minimization, and four relaxation axes.
+
+> All recent preprints cited in the paper have been verified against arXiv and explicitly labeled as preprints; other unverified preprints mentioned in `part 1` were excluded.
