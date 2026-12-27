@@ -6,7 +6,7 @@ Allen（林懿伦）与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM
 
 自本版本起，论文以 Typst 源文件为唯一排版与维护来源（已移除旧版 Markdown 及转换脚本）：
 
-- [PDF 成稿](paper/extremely-stupid-proof.pdf)（26 页，含中英文摘要、MSC 2020、三线表、编号公式、8 幅示意图、附录 A–F 及 65 条参考文献）
+- [PDF 成稿](paper/extremely-stupid-proof.pdf)（34 页，含中英文摘要、MSC 2020、三线表、编号公式、8 幅示意图、独立分页后记与附录 A–G［含面向非数学专业读者的 TL;DR 与核心概念科普释义］及 67 条参考文献）
 - [论文主文件](paper/extremely-stupid-proof.typ)（基于自包含学术模板 [paper/academic-template.typ](paper/academic-template.typ)）
 - 编译命令（需 Noto Serif CJK SC 与 Noto Sans CJK SC 字体）：
   ```bash

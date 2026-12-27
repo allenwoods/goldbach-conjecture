@@ -214,6 +214,8 @@
 }
 
 // Switch to Appendix numbering (附录 A, A.1, 附录 B, B.1, ...)
+// Each top-level appendix (and subsequent unnumbered top-level section such as References)
+// starts cleanly on its own page.
 #let start-appendix(body) = {
   counter(heading).update(0)
   set heading(numbering: (..nums) => {
@@ -224,6 +226,17 @@
       numbering("A.1", ..ns)
     }
   })
+  show heading.where(level: 1): it => {
+    pagebreak(weak: true)
+    block(below: 0.75em, sticky: true)[
+      #set text(size: 13pt)
+      #if it.numbering != none {
+        counter(heading).display(it.numbering)
+        h(0.6em)
+      }
+      #it.body
+    ]
+  }
   body
 }
 
