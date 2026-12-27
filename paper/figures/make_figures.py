@@ -209,7 +209,7 @@ for t in range(6):
         b += T(mx, ayB - 14, dead_lbl[t], 9.5, "middle", "#888")
     b += T(mx, ayB + 13, str(t), 10, "middle", "#222" if t == 5 else "#666", "bold" if t == 5 else "normal")
 b += f'<line x1="{ax-9}" y1="{ayM}" x2="{ax+6*cw+5*cg+4}" y2="{ayM}" stroke="#d68910" stroke-width="1.3" stroke-dasharray="5 3"/>\n'
-b += T(180, 211, "t mod 6（仅 t=5 自反；再按模 7 筛去 2/7）", 10, "middle", "#555")
+b += T(180, 211, "t mod 6（t=5 通过两侧筛选，再按模 7 筛去 2/7）", 10, "middle", "#555")
 
 # Panel (b)
 b += '<rect x="330" y="42" width="332" height="176" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>\n'
@@ -241,58 +241,49 @@ for i, n in enumerate(pts_t5):
         b += f'<line x1="{cx:.1f}" y1="{cy-r:.1f}" x2="{cx:.1f}" y2="{ty-2}" stroke="#2471a3" stroke-width="0.8" stroke-dasharray="2 2"/>\n'
         b += T(lx, ty - 5, lbl, 9.5, "middle", "#2471a3", "bold")
 b += T(388, 209, "< 49 均为素数", 10.2, "middle", "#c0392b")
-b += T(554, 209, "≥ 49 奇偶并存（17 素 / 3 合）", 10.2, "middle", "#2471a3")
+b += T(554, 209, "≥ 49 素数与半素数并存", 10.2, "middle", "#2471a3")
 
-# Panel (c)
-b += '<rect x="18" y="230" width="644" height="202" rx="8" fill="#fafafa" stroke="#d5dbdb" stroke-width="1"/>\n'
-b += T(28, 250, "(c) 沿 N/2 = 80 对折：真实素数分布（左）与反相关错位构型（右）", 11.5, weight="bold", fill="#222")
-b += '<line x1="340" y1="262" x2="340" y2="422" stroke="#d5dbdb" stroke-width="1.2" stroke-dasharray="4 3"/>\n'
-
-real_pairs = [(n, 160 - n, isprime(n), isprime(160 - n)) for n in pts_t5 if n < 80]
-zip_pairs = [(i % 2 == 0, i % 2 == 1) for i in range(10)]
+# Panel (c): a self-reflecting slice with enough room for zero overlap.
+# At N=160 the actual totals (9, 8) force at least 7 overlaps in 10 slots.
+def folded(N):
+    return [(isprime(n), isprime(N-n)) for n in range(1, N//2)
+            if math.gcd(n, N) == 1 and n % 6 == 5]
 
 
-def draw_fold(x_start, step, pairs, title, tcol, sub, is_zip):
-    xc = x_start + 4.5 * step
-    b_loc = T(xc, 272, title, 10.4, "middle", tcol, "bold")
-    yT, yM, yB = 302, 338, 374
-    bx = x_start - 16
-    bw = 9 * step + 32
-    b_loc += f'<rect x="{bx}" y="{yT-14}" width="{bw}" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>\n'
-    b_loc += f'<rect x="{bx}" y="{yB-14}" width="{bw}" height="28" rx="6" fill="#fef5e7" stroke="#e6cfa3" stroke-width="1"/>\n'
-    b_loc += f'<line x1="{bx-4}" y1="{yM}" x2="{bx+bw+4}" y2="{yM}" stroke="#d68910" stroke-width="1.2" stroke-dasharray="5 3"/>\n'
-    for i, item in enumerate(pairs):
-        cx = x_start + i * step
-        if not is_zip:
-            na, nb, pa, pb = item
-        else:
-            pa, pb = item
-        rr = pa and pb
-        if rr:
-            b_loc += f'<line x1="{cx}" y1="{yT+8}" x2="{cx}" y2="{yB-8}" stroke="#27ae60" stroke-width="3"/>\n'
-            b_loc += f'<circle cx="{cx}" cy="{yM}" r="6" fill="#27ae60"/>\n'
-            b_loc += T(cx, yM + 3.5, "✓", 9, "middle", "white", "bold")
-        else:
-            b_loc += f'<line x1="{cx}" y1="{yT+8}" x2="{cx}" y2="{yB-8}" stroke="#999" stroke-width="1.1" stroke-dasharray="3 2"/>\n'
-            sc = "#c0392b" if is_zip else "#888"
-            b_loc += f'<circle cx="{cx}" cy="{yM}" r="6" fill="white" stroke="{sc}" stroke-width="1.1"/>\n'
-            b_loc += T(cx, yM + 3.2, "×", 9, "middle", sc, "bold")
-        b_loc += f'<circle cx="{cx}" cy="{yT}" r="6.8" fill="{"#c0392b" if pb else "#2471a3"}" stroke="white" stroke-width="1.1"/>\n'
-        b_loc += f'<circle cx="{cx}" cy="{yB}" r="6.8" fill="{"#c0392b" if pa else "#2471a3"}" stroke="white" stroke-width="1.1"/>\n'
-        if not is_zip:
-            b_loc += T(cx, yT - 17, str(nb), 8.8, "middle", "#222" if pb else "#2471a3", "normal" if pb else "bold")
-            b_loc += T(cx, yB + 25, str(na), 8.8, "middle", "#222" if pa else "#2471a3", "normal" if pa else "bold")
-        else:
-            b_loc += T(cx, yT - 17, "素" if pb else "合", 8.8, "middle", "#c0392b" if pb else "#2471a3")
-            b_loc += T(cx, yB + 25, "素" if pa else "合", 8.8, "middle", "#c0392b" if pa else "#2471a3")
-    b_loc += T(xc, 419, sub, 9.6, "middle", "#555")
-    return b_loc
+def counts(pairs):
+    return tuple(pairs.count(pair) for pair in
+                 [(True, True), (True, False), (False, True), (False, False)])
 
 
-b += draw_fold(58, 27, real_pairs, "真实素数：7 对接触（Î ≈ 0）", "#27ae60", "绿线为接触对（11+149, 23+137, …, 71+89）", False)
-b += draw_fold(380, 27, zip_pairs, "反相关错位：单侧边际相同，接触 = 0（Î ≥ 1）", "#c0392b", "单侧边际计数与左图同构，纯余数筛法无法区分", True)
-b += T(20, 452, "注：局部同余仅确定 (a) 中的通道面积；单侧边际统计无法区分 (c) 的左右两种联合耦合。", 12, fill="#444")
-b += T(20, 472, "熵公设通过直接约束镜像联合分布，从而排除右图所示的反相关错位（拉链）构型。", 12, fill="#444")
+assert counts(folded(160)) == (7, 2, 1, 0)
+real_pairs = folded(1264)
+zip_pairs = [(left, not left) for left, _ in real_pairs]
+assert counts(real_pairs) == (26, 32, 20, 26)
+assert counts(zip_pairs) == (0, 58, 46, 0)
+
+b += '<rect x="18" y="230" width="644" height="202" rx="8" fill="#fafafa" stroke="#d5dbdb"/>\n'
+b += T(28, 250, "(c) 另取 N = 1264，t = 5。对折后有 104 个位置，小数侧 58 个标记，大数侧 46 个标记。", 11.5, weight="bold")
+colors = {(True, True): "#097364", (True, False): "#3670a4",
+          (False, True): "#d48336", (False, False): "#d4dce2"}
+for i, (color, label) in enumerate(zip(colors.values(), ("两侧均标记", "仅小数侧", "仅大数侧", "两侧均未标记"))):
+    x = 36 + i * 153
+    b += f'<rect x="{x}" y="264" width="10" height="10" fill="{color}"/>\n'
+    b += T(x+16, 273, label, 10.5)
+
+for j, (pairs, name) in enumerate(((real_pairs, "真实素数"), (zip_pairs, "人工重排"))):
+    y = 294 + j*70
+    both, left, right, neither = counts(pairs)
+    b += T(36, y, f"{name}（{both} 对重合）", 11, weight="bold", fill="#097364" if not j else "#9b4e21")
+    b += T(644, y, f"按图例计数    {both}  /  {left}  /  {right}  /  {neither}", 10, "end", "#444")
+    for i, pair in enumerate(pairs):
+        row, col = divmod(i, 52)
+        x = 36 + col*11.7
+        top = y + 8 + row*14
+        b += f'<rect x="{x:.1f}" y="{top}" width="10.4" height="12" fill="{colors[pair]}"/>\n'
+
+b += T(36, 418, "每格代表一对 (n, 1264 − n)，按 n 递增排列，从左至右，先上后下。", 10.4, fill="#444")
+b += T(20, 452, "注：(a) 忽略小素数本身。如 160 = 3 + 157 是例外。(b) 的 17 素、3 合指整条通道。", 11.5, fill="#444")
+b += T(20, 472, "(c) 仅移动大数侧标签，保留两侧总数。第二组是人工构造，不代表真实素数。", 11.5, fill="#444")
 svg("fig5-zipper.svg", 680, 484, b, y_shift=30)
 
 
@@ -354,7 +345,7 @@ b += T(bx + bw, by + 29, "阈值 1.0", 8.1, "end", "#c0392b", "bold")
 
 b += T(30, 282, "步骤 3（极小等价链，Lean 4 已证）：", 8.7, weight="bold", fill="#2c3e50")
 b += '<rect x="30" y="290" width="276" height="32" rx="5" fill="#eafaf1" stroke="#27ae60" stroke-width="1.2"/>\n'
-b += T(168, 310, "Î₁ < 1  ⇒  Î₁⁻ < 1  ⇒  ψ⁻(R/K₁) < 1  ⟺  r*(N) > 0", 9.1, "middle", "#1e8449", "bold")
+b += T(168, 310, "Î₁ < 1  ⇒  Î₁⁻ < 1  ⇒  ψ⁻(R/K₁) < 1  ⇔  r*(N) > 0", 9.1, "middle", "#1e8449", "bold")
 
 b += '<rect x="334" y="42" width="328" height="292" rx="7" fill="#fafbfc" stroke="#d5dbe0" stroke-width="1.2"/>\n'
 b += T(346, 62, "(b) 以公设为原点的四个放宽方向与反例", 11.2, weight="bold", fill="#2c3e50")
@@ -400,7 +391,7 @@ def pill(x, y, w, txt_s, col, bg):
 b += pill(cx + 10, 127, 94, "反例 B.1 稀疏删除", "#d35400", "#fdf2e9")
 b += pill(524, 246, 122, "反例 B.3/B.4 伪权重", "#c0392b", "#fdedec")
 b += pill(344, 246, 98, "反例 B.2 低次 t²+t", "#2471a3", "#eaf2f8")
-b += T(20, 356, "注：(a) 剥离上界与余数分片后，极小核与哥德巴赫逐点等价；", 12, fill="#444")
+b += T(20, 356, "注：(a) 单侧判据等价于存在两个不同素数之和。普通表示还包括 p + p。", 12, fill="#444")
 b += T(20, 376, "(b) 方向一受限于反例 B.1，方向二、三受限于 B.3–B.4；突破奇偶障碍需引入双线性结构。", 12, fill="#444")
 svg("fig6-slim-compass.svg", 680, 388, b, y_shift=30)
 
@@ -475,7 +466,7 @@ b += bx0(30, 250, 140, 40, "定理 B", "Hardy–Littlewood 公式", "#fff", "#99
 b += ar(74, 190, 90, 248)
 b += bx0(190, 250, 150, 40, "命题 E：三步极小化", "ψ⁻(R/K₁) < 1 ⇔ r*(N) > 0", "#fff", "#999", 10.3, 8.5)
 b += ar(74, 190, 250, 248)
-b += bx0(190, 328, 150, 44, "叶：哥德巴赫猜想", "Π₁ 陈述", "#fdecea", "#c0392b", 11.2, 9.2, "#c0392b")
+b += bx0(190, 328, 150, 44, "充分大偶数的表示", "全称结论另需有效起点与验证", "#fdecea", "#c0392b", 11.2, 9.2, "#c0392b")
 b += ar(265, 290, 265, 326)
 b += bx0(30, 328, 140, 44, "HL-AP（猜想）", "命题 D：⇒ 熵公设 E", "#f4f6f6", "#999", 10.3, 8.5)
 b += ar(100, 328, 60, 192, True)

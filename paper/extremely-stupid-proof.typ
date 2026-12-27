@@ -11,15 +11,15 @@
   date: [2026 年 12 月 27 日],
   msc: [11P32, 94A17, 11N36, 03F30],
   abstract-zh: [
-    二元哥德巴赫猜想断言每个大于 $2$ 的偶数均可表示为两个素数之和。本文#strong[不]宣称无条件证明该猜想，而是研究一个严格的条件命题，并在加乘耦合公设谱系与算术逻辑层级中刻画哥德巴赫猜想的位置。其出发点在于加法与乘法一阶理论的可判定性反差：Presburger 算术 $(NN, +)$ 与 Skolem 算术 $(NN, times)$ 各自可判定，而叠加后的 $(NN, +, times)$ 不可判定。由此我们提出一条信息论意义上的单向先验公设（#strong[局部–整体剩余熵公设]）：在模 $W = product_(p <= w) p$（$w(N) = max(1, floor(log_2 floor(log_2 N)))$）的约化余数分片下，反射对合 $n mapsto N - n$ 两侧素性示性变量的条件互信息经局部独立预测接触率 $K_w (N)$ 归一化后，随偶数 $N -> infinity$ 趋于 $0$。
+    二元哥德巴赫猜想断言每个大于 $2$ 的偶数均可表示为两个素数之和。传统算术将乘法定义为重复加法的“扁平视角”遮蔽了加乘关系的本质：Presburger 算术 $(NN, +)$ 与 Skolem 算术 $(NN, times)$ 各自可判定，而叠加后的 $(NN, +, times)$ 不可判定。本文提出#strong[局部–整体剩余熵公设]。在模 $W = product_(p <= w) p$（$w(N) = max(1, floor(log_2 floor(log_2 N)))$）的约化余数分片下，设反射 $n mapsto N - n$ 两侧素性变量的条件互信息经局部独立预测接触率 $K_w (N)$ 归一化后随偶数 $N -> infinity$ 趋于 $0$。则每个充分大的偶数均有哥德巴赫表示。对平移构型 $(n,n+2)$，若另假设相应归一化相对熵趋于零且预测计数趋于无穷，则孪生素数有无穷多对。两者共用同一信息论下界。本文#strong[不]宣称无条件证明哥德巴赫猜想。
 
-    本文的主要结果包含三部分：（1）#strong[条件推演与极小化]：借助数据处理不等式、凸函数 $psi(x) = x ln x - x + 1$ 及 Jensen 不等式，证得 $hat(I)_w (N) >= psi(R(N) / K_w (N))$（定理 A）；进而 $hat(I)_w (N) < 1$ 推出 $N$ 为两互素素数之和，$hat(I)_(w(N)) (N) -> 0$ 结合 Siegel–Walfisz 定理推出二元 Hardy–Littlewood 渐近公式（定理 B），而余数类上一致形式的 Hardy–Littlewood 猜想（HL-AP）反向推出熵公设（命题 D）。通过引入单侧接触亏损散度 $hat(I)_w^(-) (N)$ 与无分片空间 $w = 1$，我们严格剥离了多余的上界约束与余数分片，证明削弱至极小核心后与哥德巴赫猜想本身逐点等价（命题 E）。（2）#strong[四维放宽坐标系]：以熵公设为原点，将既有解析数论结果统一映射至四个放宽维度（平均化或增加自由变量、放宽目标集合、仅控制单侧边际分布、更换底层空间），并以稀疏删除集合、低次函数域反例及 Selberg 奇偶伪权重刻画各维度的障碍边界。（3）#strong[一般耦合公设族与形式化验证]：将镜像构型推广至任意 $k$ 分量算术构型 $cal(L) = (L_1, dots, L_k)$，证得广义存在性定理（定理 A\*）与 $2 times 2$ 相对熵链式分解，将孪生素数、$k$ 元组与 Bateman–Horn 猜想纳入同一 $Pi_3$ 公设树。核心定理 A、定理 A\*、定理 B（以引理 K 为显式前提）、命题 C 单片上界及命题 E 均已在 Lean 4.37.1（Mathlib v4.37.1）中通过形式化验证，不含 `sorry` 或自定义公理。
+    本文的主要结果包含三部分：（1）#strong[条件推演与极小化]：借助数据处理不等式、凸函数 $psi(x) = x ln x - x + 1$ 及 Jensen 不等式，证得 $hat(I)_w (N) >= psi(R(N) / K_w (N))$（定理 A）；进而 $hat(I)_w (N) < 1$ 推出 $N$ 为两互素素数之和，$hat(I)_(w(N)) (N) -> 0$ 结合 Siegel–Walfisz 定理推出二元 Hardy–Littlewood 渐近公式（定理 B），而余数类上一致形式的 Hardy–Littlewood 猜想（HL-AP）反向推出熵公设（命题 D）。通过引入单侧接触亏损散度 $hat(I)_w^(-) (N)$ 与无分片空间 $w = 1$，我们严格剥离了多余的上界约束与余数分片，证明单侧判据与存在两个不同素数的表示逐点等价（命题 E）。（2）#strong[四维放宽坐标系]：以熵公设为原点，将既有解析数论结果统一映射至四个放宽维度（平均化或增加自由变量、放宽目标集合、仅控制单侧边际分布、更换底层空间），并以稀疏删除集合、低次函数域反例及 Selberg 奇偶伪权重刻画各维度的障碍边界。（3）#strong[一般耦合公设族与形式化验证]：将镜像构型推广至任意 $k$ 分量算术构型 $cal(L) = (L_1, dots, L_k)$，证得广义存在性定理（定理 A\*）与 $2 times 2$ 相对熵链式分解，将孪生素数、$k$ 元组与 Bateman–Horn 猜想纳入同一 $Pi_3$ 公设树。核心定理 A、定理 A\*、定理 B（以引理 K 为显式前提）、命题 C 单片上界及命题 E 均已在 Lean 4.37.1（Mathlib v4.37.1）中通过形式化验证，不含 `sorry` 或自定义公理。
   ],
   keywords-zh: [哥德巴赫猜想；条件互信息；奇偶障碍；Hardy–Littlewood 猜想；加乘耦合；Lean 4 形式化],
   abstract-en: [
-    The binary Goldbach conjecture asserts that every even integer $N > 2$ is the sum of two primes. Rather than proving the conjecture unconditionally, we establish a rigorous conditional implication and locate Goldbach's conjecture within a hierarchy of additive–multiplicative coupling postulates and arithmetical quantifier complexity. Motivated by the decidability dichotomy between Presburger arithmetic $(NN, +)$, Skolem arithmetic $(NN, times)$, and the undecidable full structure $(NN, +, times)$, we formulate a one-way prior postulate—the #emph[local–global residual entropy postulate]—stating that on the reduced residue space $Omega_N = {1 <= n <= N - 1 : gcd(n, N) = 1}$ partitioned modulo $W = product_(p <= w) p$ with slowly growing resolution $w(N) = max(1, floor(log_2 floor(log_2 N)))$, the conditional mutual information $I([n "prime"]; [N-n "prime"] | n op("mod") W)$, normalized by the local-independence contact rate $K_w (N)$, vanishes as even $N -> infinity$.
+    The binary Goldbach conjecture asserts that every even integer $N > 2$ is the sum of two primes. Classical arithmetic's "flat" definition of multiplication as iterated addition obscures the essence of additive–multiplicative coupling: Presburger arithmetic $(NN, +)$ and Skolem arithmetic $(NN, times)$ are each decidable, whereas $(NN, +, times)$ is undecidable. We propose a #emph[local–global residual entropy postulate]. On $Omega_N = \{1 <= n <= N - 1 : gcd(n, N) = 1\}$ partitioned modulo $W = product_(p <= w) p$ ($w(N) = max(1, floor(log_2 floor(log_2 N)))$), assume that the conditional mutual information of the primality indicators for $n$ and $N-n$, divided by $K_w (N)$, vanishes as even $N -> infinity$. This yields Goldbach representations for all sufficiently large even integers. For $(n,n+2)$, a separate vanishing normalized divergence assumption and a divergent predicted count yield infinitely many twin primes. Both deductions use the same lower bound. We make no claim of an unconditional proof.
 
-    Our main results are threefold. First, using the data processing inequality, the strictly convex function $psi(x) = x ln x - x + 1$, and Jensen's inequality, we prove $hat(I)_w (N) >= psi(R(N)/K_w (N))$ (Theorem A): hence $hat(I)_w (N) < 1$ implies a Goldbach representation, $hat(I)_(w(N)) (N) -> 0$ together with the Siegel–Walfisz theorem implies the binary Hardy–Littlewood asymptotic formula (Theorem B), and a uniform Hardy–Littlewood conjecture in arithmetic progressions (HL-AP) implies the postulate (Proposition D). Introducing the one-sided deficiency divergence $hat(I)_w^(-) (N)$ and setting $w = 1$, we remove all redundant upper-bound and conditioning assumptions and show that the minimal core $psi^-(R(N)/K_1 (N)) < 1$ is logically equivalent to Goldbach's conjecture (Proposition E). Second, taking the postulate as the origin, we organize classical analytic results along four relaxation axes and delimit each axis via explicit counterexamples (sparse deletion sets, $t^2 + t$ in $FF_2 [t]$, and Selberg parity weights). Third, we generalize the mirror configuration to arbitrary $k$-tuple configurations $cal(L)$, proving Theorem A#super[\*] and a conditional KL chain decomposition, thereby embedding Goldbach, twin primes, $k$-tuples, and Bateman–Horn into a unified $Pi_3$ postulate tree. All core results—Theorems A, A#super[\*], B (conditional on Lemma K), the cellwise bound of Proposition C, and Proposition E—are machine-verified in Lean 4.37.1 with Mathlib v4.37.1 without `sorry` or custom axioms.
+    Our main results are threefold. First, using the data processing inequality, the strictly convex function $psi(x) = x ln x - x + 1$, and Jensen's inequality, we prove $hat(I)_w (N) >= psi(R(N)/K_w (N))$ (Theorem A): hence $hat(I)_w (N) < 1$ implies a Goldbach representation, $hat(I)_(w(N)) (N) -> 0$ together with the Siegel–Walfisz theorem implies the binary Hardy–Littlewood asymptotic formula (Theorem B), and a uniform Hardy–Littlewood conjecture in arithmetic progressions (HL-AP) implies the postulate (Proposition D). Introducing the one-sided deficiency divergence $hat(I)_w^(-) (N)$ and setting $w = 1$, we remove all redundant upper-bound and conditioning assumptions and show that the minimal core $psi^-(R(N)/K_1 (N)) < 1$ is equivalent to a representation by two distinct primes (Proposition E). Second, taking the postulate as the origin, we organize classical analytic results along four relaxation axes and delimit each axis via explicit counterexamples (sparse deletion sets, $t^2 + t$ in $FF_2 [t]$, and Selberg parity weights). Third, we generalize the mirror configuration to arbitrary $k$-tuple configurations $cal(L)$, proving Theorem A#super[\*] and a conditional KL chain decomposition, thereby embedding Goldbach, twin primes, $k$-tuples, and Bateman–Horn into a unified $Pi_3$ postulate tree. All core results—Theorems A, A#super[\*], B (conditional on Lemma K), the cellwise bound of Proposition C, and Proposition E—are machine-verified in Lean 4.37.1 with Mathlib v4.37.1 without `sorry` or custom axioms.
   ],
   keywords-en: [Goldbach conjecture, conditional mutual information, parity barrier, Hardy–Littlewood conjecture, additive–multiplicative coupling, Lean 4 formalization],
 )
@@ -46,7 +46,7 @@ $ frak(S)(N) = product_(p divides.not N) (1 - 1 / (p - 1)^2) product_(p divides 
 
 本文的理论动机源于加法结构与乘法结构之间的张力。在一阶模型论中，这一张力体现为清晰的可判定性二分：仅含加法的 Presburger 算术 $(NN, +)$ 是完备且可判定的（Presburger 1929 [46]）；仅含乘法的 Skolem 算术 $(NN, times)$ 同样可判定（Mostowski 1952 [47]）；然而一旦将两种运算叠加于同一论域，$(NN, +, times)$ 的一阶理论便不可判定，且不能被任何递归公理化系统完全刻画（Gödel 1931 [48]；Tarski、Mostowski 与 Robinson 1953 [49]）。值得注意的是，“$x$ 是素数”在 $(NN, times)$ 中可定义，而在 $(NN, +)$ 中不可定义（因 Presburger 可定义集均为最终周期集）。二元哥德巴赫猜想恰恰同时涉及两者：在加法拆分 $N = n + (N - n)$ 下询问两侧元素的乘法属性（素性）。
 
-若算术难题源于加法与乘法两种观测的叠加，则一个自然的启发式先验假设是：除局部同余所决定的平凡依赖外，两种结构之间不存在额外的全局耦合。以非正式语言表述，即如下#strong[简单版耦合公设]：
+从更本质的视角看，传统皮亚诺式算术把加法（$+1$ 递推）置于主角位置而将乘法定义为重复加法，这种“扁平视角”遮蔽了加乘关系的几何本质，使人难以看清既有算术公理究竟是否锁死了加法平移与乘法伸缩的相对位置。本文的核心观点是，扣除局部同余结构后，可以用同一信息论不等式研究反射与平移。#strong[两者所需的熵估计分别属于不同构型。] 镜像公设给出充分大偶数的表示，完整结论还需要有效起点与有限验证。平移公设结合预测计数增长则给出孪生素数的无穷性。以下是两种构型共用的直观原则。
 
 #postulate(num: "0", title: "简单版加乘耦合原则")[
   平移 $n mapsto n + h$ 与反射 $n mapsto N - n$ 不传递额外的乘法信息，模小素数的余数结构所能揭示的部分除外。
@@ -56,17 +56,17 @@ $ frak(S)(N) = product_(p divides.not N) (1 - 1 / (p - 1)^2) product_(p divides 
 
 == 主要贡献、命题边界与论文结构
 
-@fig:overview 概括了全文的逻辑骨架：左面板展示从一般加乘耦合公设族出发的公设树，熵公设 $E$ 为其镜像分支，而二元哥德巴赫猜想位于该分支极小化后的最底层叶子；右面板展示以熵公设为原点的四维放宽坐标系及其反例边界。
+@fig:overview 概括了全文的逻辑骨架：左面板展示从一般加乘耦合公设族出发的公设树，熵公设 $E$ 为其镜像分支，该分支可推出充分大偶数的哥德巴赫表示；右面板展示以熵公设为原点的四维放宽坐标系及其反例边界。
 
 #figure(
   image("figures/fig0-overview.svg", width: 98%),
-  caption: [全文结构总览。(a) 公设树：以一般加乘耦合公设族 $\{P_(cal(L))\}$ 为根节点，熵公设 $E$ 为镜像实例，二元哥德巴赫猜想为其极小推论；(b) 四维放宽坐标系：既有解析数论结果均相对于原点沿至少一个维度放松要求。],
+  caption: [全文结构总览。(a) 公设树：以一般加乘耦合公设族 $\{P_(cal(L))\}$ 为根节点，熵公设 $E$ 为镜像实例，有效公设结合有限验证推出二元哥德巴赫猜想；(b) 四维放宽坐标系：既有解析数论结果均相对于原点沿至少一个维度放松要求。],
 ) <fig:overview>
 
 本文的三条核心贡献如下：
 1. #strong[镜像剩余熵公设（第 @sec:entropy 节）：] 在剔除整除死区的约化样本空间 $Omega_N$ 上，以模 $W = product_(p <= w(N)) p$ 的条件互信息除以局部独立预测接触率 $K_w (N)$，定义归一化剩余信息量 $hat(I)_w (N)$，并区分渐近形式 $E$、弱形式 $E'$ 与有效形式 $E_("eff")$。
-2. #strong[条件推演与强度极小化（第 @sec:results 节）：] 证明定理 A、推论 A′/A″、定理 B、命题 C/D 与命题 E，完整刻画 $hat(I)_w (N) -> 0$ 与二元 Hardy–Littlewood 公式、HL-AP 猜想以及哥德巴赫猜想本身之间的蕴含关系与极小等价核。
-3. #strong[统一放宽坐标系与公设族扩展（第 @sec:compass–@sec:general 节）：] 建立以熵公设为原点的四维放宽图谱及二维投影（平均自由度 × 奇偶容忍度），利用三类反例检验每条坐标轴的障碍边界；进而将熵公设嵌入一般加乘耦合公设族 $P_(cal(L))$，建立广义存在性定理 A\* 并分析其算术量词层级。
+2. #strong[条件推演、精确分解与强度极小化（第 @sec:results 节）：] 证明定理 A、推论 A′/A″、定理 B、命题 C/C′ 与命题 E，给出命题 D 的证明梗概，区分 $hat(I)_w (N) -> 0$ 与总配对数渐近、跨余数轨道分配、HL-AP 猜想以及哥德巴赫表示之间的蕴含关系。
+3. #strong[统一放宽坐标系、无条件平均界与公设族扩展（第 @sec:compass–@sec:general 节）：] 建立以熵公设为原点的四维放宽图谱及二维投影（平均自由度 × 奇偶容忍度），利用三类反例检验每条坐标轴的障碍边界；借助 Salmensuu 定理 1.4 建立方向一上的无条件“几乎所有偶数”剩余熵渐近（命题 F）；进而将熵公设嵌入一般加乘耦合公设族 $P_(cal(L))$，建立广义存在性定理 A\* 并分析其算术量词层级。
 
 为严格区分已证定理、先验公设、文献猜想与哲学推测，@tab:scope 汇总了全文主要命题的逻辑状态与 Lean 4 形式化覆盖情况。
 
@@ -79,16 +79,18 @@ $ frak(S)(N) = product_(p divides.not N) (1 - 1 / (p - 1)^2) product_(p divides 
     [核心下界 $hat(I)_w (N) >= psi(R \/ K_w)$ 与定理 A；推论 A′、A″], [本文证明（对任意集合成立）], [`Basic.lean` 通过],
     [熵公设 $E$ ⇒ 二元 Hardy–Littlewood 公式（定理 B）], [本文证明（另用 Siegel–Walfisz）], [`Basic.lean`（引理 K 为前提）],
     [卡方夹逼上界（命题 C）], [本文证明], [`Basic.lean`（单片形式）],
+    [总量–分布精确分解与二元逆向充要条件（命题 C′）], [本文证明（含有限集 Pinsker）], [`Decomp.lean` 通过],
     [HL-AP 猜想 ⇒ 熵公设 $E$（命题 D）], [本文证明梗概（条件于猜想）], [未形式化],
     [公设三步极小化与等价核（命题 E）], [本文证明], [`Slim.lean` 通过],
+    [几乎所有偶数无条件熵渐近（命题 F）], [本文证明（依赖 [78, 79]）], [未形式化],
     [一般构型下界与存在性（定理 A\*）及 $2 times 2$ 链式分解], [本文证明], [`General.lean` 通过],
     [局部–整体剩余熵公设（$E, E', E_("eff")$）与耦合公设族 $P_(cal(L))$], [先验公设（未证明）], [仅作为定理前提],
     [四维放宽坐标系与一般公设树], [概念构造与文献梳理], [—],
-    [$N <= 3 times 10^7$ 处剩余信息较小；Ulam 螺旋二次多项式检验], [有限数值事实（非证明）], [脚本可复现],
+    [所选四个偶数的剩余信息与置换校准；Ulam 螺旋二次多项式检验], [有限数值事实（非证明）], [脚本可复现],
   ),
 ) <tab:scope>
 
-全文其余部分安排如下：第 @sec:geometry 节引入覆盖塔、反射对合、Liouville 奇偶性与余数通道内的反相关错位构型；第 @sec:entropy 节给出熵公设的严格定义及数值特征；第 @sec:results 节陈述主要定理、证明框架与公设极小化；第 @sec:compass 节建立四维放宽坐标系与三类反例检验；第 @sec:general 节将框架推广至一般加乘耦合公设族并讨论算术量词层级；第 @sec:discussion 节总结方法局限并致谢。后记围绕“提供新思考维度与数形结合的人机协同”及“离散可数性的低维投影”给出独立的方法论与哲学注记。全部详细证明、反例构造、分析数论文献评述、Lean 4 审计表、数值计算方法、多模型协作记录以及面向非数学专业读者的通俗导读（TL;DR）与核心概念释义分别列于附录 A–G（非数学背景读者可先行阅读 @app:tldr，再按需回看正文）。
+全文其余部分安排如下：第 @sec:geometry 节引入覆盖塔、反射对合、Liouville 奇偶性与余数通道内的反相关错位构型；第 @sec:entropy 节给出熵公设的严格定义及数值特征；第 @sec:results 节陈述主要定理、证明框架与公设极小化；第 @sec:compass 节建立四维放宽坐标系与三类反例检验；第 @sec:general 节将框架推广至一般加乘耦合公设族并讨论算术量词层级；第 @sec:discussion 节总结方法局限并致谢。后记围绕“提供新思考维度与数形结合的人机协同”及“离散可数性的低维投影”给出独立的方法论与哲学注记。全部详细证明、反例构造、分析数论文献评述、Lean 4 审计表、数值计算方法、多模型协作记录、面向非数学专业读者的通俗导读（TL;DR）与核心概念释义，以及将加乘独立或哥德巴赫猜想证为相对独立公设的三步模型论路线图分别列于附录 A–H（非数学背景读者可先行阅读 @app:tldr，再按需回看正文）。
 
 = 局部–整体几何动机与筛法奇偶障碍 <sec:geometry>
 
@@ -135,13 +137,13 @@ Selberg 发现的#strong[奇偶现象]（系统论述见 Friedlander 与 Iwaniec
 
 #figure(
   image("figures/fig5-zipper.svg", width: 98%),
-  caption: [模 $W = 6$ 余数通道、高度阈值与反相关错位（拉链）构型（$N = 160$）。(a) 局部同余通道面积可乘；(b) 通道 $t = 5$ 越过 $49 = 7^2$ 后素数与半素数共处同一同余类；(c) 沿 $N/2$ 对折后的真实素数分布（左）与保持单侧边际不变却使接触归零的反相关错位构型（右）。],
+  caption: [模 $W=6$ 的反射通道。(a)(b) 对 $N=160$，展示局部同余筛选与高度阈值。(c) 改取 $N=1264$，比较同一余数类中真实素数与固定两侧标记数的人工重排。],
 ) <fig:zipper>
 
 这一二维分解揭示了三个截然不同的层次：
-1. #strong[通道层（乘积面积可乘，无需公设）：] 对 $N = 160, W = 6$，通道 $t in \{0, 2, 3, 4\}$ 因被 $2$ 或 $3$ 整除构成死区，$t = 1$ 经反射映入死区 $t = 3$，仅 $t = 5$ 自反存活（@fig:zipper(a)）。当分辨率引入更高素数 $p = 7$ 时，该通道等分为 $7$ 条子通道并保留 $5$ 条，接触面积乘以 $5/7$。在这一层，“新增一层余数不产生额外关联”是有限乘积空间（中国剩余定理）上的平凡几何事实。
+1. #strong[通道层（乘积面积可乘，无需公设）：] 对 $N = 160, W = 6$，暂不计小素数本身（如 $160=3+157$），通道 $t in \{0, 2, 3, 4\}$ 因被 $2$ 或 $3$ 整除构成死区，$t = 1$ 经反射映入死区 $t = 3$，仅 $t = 5$ 自反存活（@fig:zipper(a)）。当分辨率引入更高素数 $p = 7$ 时，该通道等分为 $7$ 条子通道并保留 $5$ 条，接触面积乘以 $5/7$。在这一层，“新增一层余数不产生额外关联”是有限乘积空间（中国剩余定理）上的平凡几何事实。
 2. #strong[高度截断层（阿基米德与 $p$-adic 耦合）：] 素性并非纯粹的无穷余数条件（若要求 $n$ 对一切素数 $p$ 均满足 $n equiv.not 0 (op("mod") p)$，则连素数本身亦被筛除），而是将余数条件与高度绑定为“不被任何 $p <= sqrt(n)$ 整除”。因此，在通道 $t = 5$ 内，一旦越过阈值 $7^2 = 49$（@fig:zipper(b)），素数（$lambda = -1$）与半素数 $77 = 7 times 11, 119 = 7 times 17, 143 = 11 times 13$（$lambda = +1$）便混合居于同一通道中，在低分辨率余数投影下投下完全相同的影子。
-3. #strong[对折配对层（必须假设的耦合规则）：] 将通道 $t = 5$ 沿中线 $N/2 = 80$ 对折（@fig:zipper(c)）。真实素数分布产生 $7$ 对素–素接触（$hat(I) approx 0$）。然而，如果保持通道总点数以及上、下半轨各自的素数个数（单侧边际 $p_t, q_t$）完全不变，仅将素数与合数的位置交错排列成反相关错位（“拉链式”）构型，素–素接触数即骤降为 $0$（$hat(I) >= 1$）。
+3. #strong[对折配对层（固定边际）：] 对 $N=160$，将约化样本中 $t=5$ 的通道对折，$10$ 个位置的两侧分别有 $9$ 和 $8$ 个素数，至少重合 $9+8-10=7$ 对，无法在固定边际下消除全部接触。故 @fig:zipper(c) 改取 $N=1264$，仍有 $W=6$。按 $n<632$、$gcd(n,1264)=1$ 且 $n equiv 5 space (op("mod") 6)$ 枚举 $104$ 个位置。两侧分别有 $58$ 和 $46$ 个素数，重合 $26$ 对。保持小数侧不动，将大数侧标记移到小数侧未标记的全部位置，重合即为零。该片计入两个方向后，按 $(11,10,01,00)$ 排列的四格频数从 $(52,52,52,52)$ 变为 $(0,104,104,0)$，互信息从 $0$ 变为 $ln 2$。重排只作用于标签，展示相同边际下可能的联合分布。
 
 综上所述，可由对称性与已知分布定理控制的部分仅限于#emph[通道面积]与#emph[单侧边际比例]（$p_t, q_t$）；真正无法由现有工具排除、因而必须写入公设的，仅仅是反射对折下的#strong[联合配对规则]（$a_t$ 是否与 $b_t = p_t q_t$ 相容）。关于该二维图像与陈景润定理及纯筛法极限的详尽比较见附录 B.4。
 
@@ -225,9 +227,9 @@ $psi$ 在 $[0, infinity)$ 上严格凸，在 $x = 1$ 处取得唯一零点 $psi(
 ) <fig:psi>
 
 #theorem(num: "A", title: "信息下界与存在性")[
-  设 $N >= 6$ 为偶数，$w >= 1$。则有
+  设 $N >= 6$ 为偶数，取 $w >= 1$ 且 $K_w (N)>0$。则有
   $ hat(I)_w (N) >= psi((R(N)) / (K_w (N))). $ <eq:thmA>
-  特别地，若 $hat(I)_w (N) < 1$（蕴含 $K_w (N) > 0$），则 $N$ 可表示为两个不整除 $N$ 的素数之和 $N = p + q$；且满足此条件的有序表示数至少为
+  特别地，若 $hat(I)_w (N) < 1$，则 $N$ 可表示为两个不整除 $N$ 的素数之和 $N = p + q$；且满足此条件的有序表示数至少为
   $ r^*(N) >= x(hat(I)_w (N)) dot K_w (N) phi(N), $
   其中 $x(eta)$ 为方程 $psi(x) = eta$ 在 $[0, 1]$ 内的唯一解。
 ]
@@ -267,7 +269,21 @@ $psi$ 在 $[0, infinity)$ 上严格凸，在 $x = 1$ 处取得唯一零点 $psi(
   其中边界片（$p_t in \{0, 1\}$ 或 $q_t in \{0, 1\}$）恒有 $a_t = b_t$，其对互信息的贡献为 $0$。
 ]
 
-命题 C（证明见附录 A.6）表明：$hat(I)_w (N) -> 0$ 大致等价于各余数分片上的比值 $a_t \/ b_t$ 在加权均方意义下趋于 $1$。在反方向上，考虑公认的猜想 HL-AP（Hardy–Littlewood 猜想在小模数算术级数上的一致形式）：对任意固定 $A > 0$，对所有模数 $q <= (ln N)^A$ 及满足 $gcd(t(N - t), q) = 1$ 的余数 $t$，一致地有
+在二元镜像情形下，可进一步将 $hat(I)_w (N)$ 精确拆解为“总配对数误差”与“跨余数轨道分配误差”之和，并给出逆向充要条件。记 $s = R \/ K$；当 $R, K > 0$ 时，定义实际与预测配对在各余数分片上的归一化分布
+$ nu_t = (P(t) a_t) / R, quad mu_t = (P(t) b_t) / K. $
+
+#proposition(num: "C′", title: "总量项与分布项的精确分解及二元逆向充要条件")[
+  设 $N >= 6$ 为偶数，$w >= 1$，且 $K = K_w (N) > 0, R = R(N) > 0$。则有精确分解
+  $ hat(I)_w (N) = psi(s) + underbrace(s D(nu || mu), J_w (N)) + U_w (N), $ <eq:decomp-Cprime>
+  其中 $U_w (N) >= 0$ 为其余三格 $(1, 0), (0, 1), (0, 0)$ 的归一化非负贡献。此外，若所有非空分片均满足 $p_t, q_t <= 1\/2$，则
+  $ 0 <= U_w (N) <= 6 (|s - 1| + sqrt(2 D(nu || mu))). $
+  由此，在缓慢增长模数 $w(N)$ 下（由引理 K 知各非空片边际最终不超过 $1\/2$），有二元充要等价：
+  $ hat(I)_(w(N)) (N) -> 0 quad <==> quad s -> 1 space "且" space D(nu || mu) -> 0. $
+]
+
+#strong[直观对照（为何总量准确不足以保证 $hat(I) -> 0$）.] 在一般抽象 $2 times 2$ 分片概率表中，取两片等权（$P(1) = P(2) = 1\/2$），两片边际均为 $p_t = q_t = u in (0, 1\/2)$，实际接触率分别为 $a_1 = 2 u^2, a_2 = 0$。此时 $R = K = u^2$（$s = 1, psi(s) = 0$），总配对数完全精确；但预测轨道比例为 $mu = (1\/2, 1\/2)$、实际轨道比例为 $nu = (1, 0)$，故分布项 $J = ln 2$，而余项 $U = O(u) -> 0$，导致 $hat(I) -> ln 2$。该例表明归一化镜像熵严格分离了总量偏差 $psi(s)$ 与轨道分配偏差 $J$，也说明二元 $2 times 2$ 表的单自由度逆向控制不能直接搬至第 6.3 节的高维（$k >= 3$）情形。命题 C′ 的完整证明见附录 A.6，并已在 Lean 4（`GoldbachEntropy/Decomp.lean`）中以初等方法（含无微积分有限分布 Pinsker 不等式）完整验证。
+
+命题 C 给出两个不同方向的估计。令 $mu_t = P(t)b_t \/ K$，略去 $b_t=0$ 的片。若 $hat(I)_w (N) -> 0$，则 $a_t \/ b_t$ 在 $mu$ 下依概率趋于 $1$，因为对每个固定的正偏差，$psi$ 在相应偏差区间上有严格正下界。反之，命题 C 上界中的加权平方误差趋零足以推出熵公设。为得到这一估计，考虑猜想 HL-AP（Hardy–Littlewood 猜想在小模数算术级数上的一致形式）：对任意固定 $A > 0$，对所有模数 $q <= (ln N)^A$ 及满足 $gcd(t(N - t), q) = 1$ 的余数 $t$，一致地有
 $ \#\{n <= N - 1 : n equiv t space (op("mod") q), space n "与" N - n "皆为素数"\} = (1 + o(1)) N / (q (ln N)^2) product_(p divides q) (p / (p - 1))^2 product_(p divides.not q) beta_p (N), $
 其中 $beta_p (N) = (1 - nu_p \/ p)(1 - 1 \/ p)^(-2)$（$p divides N$ 时 $nu_p = 1$，否则 $nu_p = 2$）。
 
@@ -279,7 +295,7 @@ $ \#\{n <= N - 1 : n equiv t space (op("mod") q), space n "与" N - n "皆为素
 #align(center)[#block(above: 0.7em, below: 0.7em)[
   HL-AP（猜想） $==>$ 熵公设 $E$ $==>$ 二元 Hardy–Littlewood 公式 $==>$ 充分大偶数的哥德巴赫猜想.
 ]]
-由此可见，渐近熵公设 $E$ 本质上是 Hardy–Littlewood 猜想在信息论语言下的重新表述，其证明难度与经典猜想处于同一量级。
+这里区分了分片计数与总量计数。以上蕴含链尚不能将熵公设 $E$ 与其中任一计数猜想等同。
 
 == 单侧亏损散度与公设的三步极小化 <sec:slim>
 
@@ -287,7 +303,7 @@ $ \#\{n <= N - 1 : n equiv t space (op("mod") q), space n "与" N - n "皆为素
 $ d_(-)(a || b) = d(a || b) dot bb(1)[a < b], quad psi^(-)(x) = psi(x) dot bb(1)[x < 1], $
 其中 $d(a || b)$ 为二元相对熵；并记归一化单侧亏损为 $hat(I)_w^(-) (N) = (sum_t P(t) d_(-)(a_t || b_t)) \/ K_w (N)$。我们执行三步削弱：
 1. #strong[取消过密惩罚：] 仅在接触低于预测（$a_t < b_t$）时计入亏损，正相关（$a_t >= b_t$）归零。这自动消除前述 $e approx 2.718$ 的上界要求，且在真实素数 $N = 10, w = 1$ 处即呈严格削弱：$hat(I)_1^(-) (10) = 0 < 1 < 4 ln 2 = hat(I)_1 (10)$。
-2. #strong[取消余数分片（退回 $w = 1$）：] 对一切整数 $N >= 3$，取 $N - 1$ 的任一素因子 $p$，则 $p$ 与 $N - p$ 均落入 $Omega_N$，故无条件有 $K_1 (N) > 0$，无需借助 Siegel–Walfisz 定理或显式假设 $K_w (N) > 0$。且若 $a \/ b >= 0.66$（低于 $C_2 approx 0.66016$）且 $b <= 0.1$，单侧亏损上界 $d_(-)(a || b) \/ b <= (1 - a \/ b)^2 \/ (1 - b) < 1 \/ 7$（精确值 $psi(C_2) approx 0.0657$），即不按余数分片在启发式下仅消耗不到 $7%$ 的预算。
+2. #strong[取消余数分片（退回 $w = 1$）：] 对一切整数 $N >= 3$，取 $N - 1$ 的任一素因子 $p$，则 $p$ 与 $N - p$ 均落入 $Omega_N$，故无条件有 $K_1 (N) > 0$，无需借助 Siegel–Walfisz 定理或显式假设 $K_w (N) > 0$。且若 $0.66 <= a \/ b <= 1$（低于 $C_2 approx 0.66016$）且 $0 < b <= 0.1$，单侧亏损上界 $d_(-)(a || b) \/ b <= (1 - a \/ b)^2 \/ (1 - b) < 1 \/ 7$（精确值 $psi(C_2) approx 0.0657$），即不按余数分片在启发式下仅消耗不到 $7%$ 的预算。
 3. #strong[压至凸下界本身：] 以 $psi^(-)(R(N) \/ K_1 (N)) < 1$ 替代 $hat(I)_1^(-) (N) < 1$。
 
 #proposition(num: "E", title: "公设的三步极小化")[
@@ -295,15 +311,17 @@ $ d_(-)(a || b) = d(a || b) dot bb(1)[a < b], quad psi^(-)(x) = psi(x) dot bb(1)
   $ hat(I)_1 (N) < 1 quad ==> quad hat(I)_1^(-) (N) < 1 quad ==> quad psi^(-)((R(N)) / (K_1 (N))) < 1 quad <==> quad r^*(N) > 0. $
 ]
 
-证明见附录 A.10，并已在 Lean 4（`GoldbachEntropy/Slim.lean`）中完整通过机械验证（含 $N = 10$ 的严格削弱见证 `witness_N10` 与 $1 \/ 7$ 预算余量界 `unconditioned_headroom`）。需说明一处细微逻辑关系：对于一般集合，$hat(I)_(w(N)) (N) < 1$ 并不逻辑蕴含 $hat(I)_1 (N) < 1$（二者的条件变量与分母归一化不同），故第二步是替换为一条更简明的公设而非 $E'$ 的推论；然而弱熵公设 $E'$ 依然直接推出最小核心，因为对任意分辨率 $w$ 恒有 $hat(I)_w >= hat(I)_w^(-) >= psi^(-)(R \/ K_w)$，而 $psi^(-)(R \/ K_w) < 1 <==> r^*(N) > 0$。
+证明见附录 A.10，并已在 Lean 4（`GoldbachEntropy/Slim.lean`）中完整通过机械验证（含 $N = 10$ 的严格削弱见证 `witness_N10` 与 $1 \/ 7$ 预算余量界 `unconditioned_headroom`）。需说明一处细微逻辑关系：对于一般集合，$hat(I)_(w(N)) (N) < 1$ 并不逻辑蕴含 $hat(I)_1 (N) < 1$（二者的条件变量与分母归一化不同），故第二步是替换为一条更简明的公设而非 $E'$ 的推论；然而弱熵公设 $E'$ 依然直接推出最小核心，因为对任意满足 $K_w > 0$ 的分辨率 $w$ 均有 $hat(I)_w >= hat(I)_w^(-) >= psi^(-)(R \/ K_w)$，而 $psi^(-)(R \/ K_w) < 1 <==> r^*(N) > 0$。
 
-这一命题精确揭示了某种“难度守恒”：剥离掉渐近公式、上界常数与余数分片这些#emph[第二层冗余]之后，涉及素性奇偶障碍的#emph[第一层核心]丝毫未减——削至极限，所余恰为二元哥德巴赫猜想本身。
+命题 E 的等价对象是约化计数的正性。若 $p+q=N$ 且 $p,q$ 为素数，则 $gcd(p,N)=gcd(p,q)$，所以约化样本恰好排除了 $p=q$。对每个偶数 $N>=4$，普通表示数满足
+$ r(N)>0 quad <==> quad psi^(-)(R(N) \/ K_1(N)) < 1 quad "或" quad N\/2 "为素数". $
+例如 $6=3+3$ 而 $r^*(6)=0$。此判据改写了存在性问题，尚需独立的算术估计来验证它。
 
 = 以熵公设为原点的放宽坐标系与反例边界 <sec:compass>
 
 == 四个放宽维度与既有文献谱系
 
-将熵公设（及其极小等价核）置于坐标系原点，它同时施加三项刚性要求：对每个偶数 $N$ 逐点成立、两侧均要求为真素数（$lambda = -1$）、以及反射耦合 $n mapsto N - n$ 无额外偏移。如 @fig:compass 与 @tab:compass 所示，解析数论中众多已知定理与猜想均可统一解释为从原点出发、沿四个维度之一放松了某项要求。
+将镜像熵公设置于坐标系原点，它同时施加三项刚性要求：对每个偶数 $N$ 逐点成立、两侧均要求为真素数（$lambda = -1$）、以及反射耦合 $n mapsto N - n$ 无额外偏移。如 @fig:compass 与 @tab:compass 所示，解析数论中众多已知定理与猜想均可统一解释为从原点出发、沿四个维度之一放松了某项要求。
 
 #figure(
   image("figures/fig6-slim-compass.svg", width: 96%),
@@ -315,12 +333,23 @@ $ d_(-)(a || b) = d(a || b) dot bb(1)[a < b], quad psi^(-)(x) = psi(x) dot bb(1)
   booktabs-table(
     columns: (1.0fr, 1.25fr, 1.95fr, 1.25fr),
     header: ([放宽维度], [放松了原点的哪项要求], [代表性结果或猜想], [反例检验（附录 B）]),
-    [方向一：平均化或增维], [放弃逐点 $N$，换取共享预算], [几乎所有偶数 [6, 29–32]；三素数定理 [3, 4]；Tao (2016) 对数平均两点 Chowla [12]；Green–Tao (2008) [14]], [稀疏删除集合（B.1）挡住此类松弛],
+    [方向一：平均化或增维], [放弃逐点 $N$，换取共享预算], [几乎所有偶数 [6, 29–32]（熵版本见命题 F [78, 79]）；三素数定理 [3, 4]；Tao (2016) [12]；Green–Tao (2008) [14]], [稀疏删除集合（B.1）挡住此类松弛],
     [方向二：放宽目标对象], [允许合数或改用粗化性质], [奇异级数与上界筛法；陈景润“$1 + 2$”及其加强 [5, 39, 40, 44]；Liouville 颜色 $lambda$], [Selberg 伪权重与错位构型（B.3–B.4）挡住前两类],
     [方向三：仅控单侧边际], [不约束联合 $a_t$，仅控制单侧 $p_t, q_t$], [Siegel–Walfisz → Bombieri–Vinogradov ($theta = 1\/2$) [8] → GRH（显式常数）→ Elliott–Halberstam ($theta = 1$)], [Selberg 伪权重（B.3–B.4）同样挡住此方向],
     [方向四：更换底层空间], [离开整数一维切片，转入多项式环或高维形式], [奇特征函数域 $FF_q [t]$（$q$ 足够大）[17, 18]；$x^2 + y^4, x^3 + 2 y^3$ [10, 11]（双线性估计突破奇偶障碍）], [低次反例 $t^2 + t in FF_2 [t]$（B.2）刻画低处失败],
   ),
 ) <tab:compass>
+
+沿方向一（允许零密度例外集），渐近熵公设 $E$ 的无条件量化版本实际上已经成立——借助 Salmensuu（2022）[78, 定理 1.4] 在算术级数哥德巴赫问题上的平均误差界与 Siegel–Walfisz 定理 [79, 推论 11.19]，不仅能推出“几乎所有偶数有表示”，还能同时控制总量项 $psi(s)$ 与跨轨道分布项 $J_w (N)$：
+
+#proposition(num: "F", title: "几乎所有偶数上的无条件剩余熵渐近")[
+  沿用 $w = w(N) = max(1, floor(log_2 floor(log_2 N)))$、$W = product_(p <= w) p$，记 $L = ln X$、$epsilon = (ln L) \/ L$，并设
+  $ rho_w (N) = product_(p > w, p divides.not N) (1 - 1 / (p - 1)^2). $
+  则对任意固定 $A > 0$，在区间 $[X, 2X]$ 内除至多 $O_A (X \/ L^A)$ 个例外偶数外，其余偶数一致地满足
+  $ hat(I)_(w(N)) (N) = psi(rho_(w(N)) (N)) + O(epsilon / w(N)) = O(1 / w(N)^2), quad J_(w(N)) (N) = O(epsilon^2). $
+]
+
+命题 F 的完整五步证明见附录 A.12。值得留意的是，误差项 $epsilon \/ w(N) = O(1 \/ L) = o(1 \/ w(N)^2)$ 远小于首项 $psi(rho_w (N)) approx (1 - rho_w (N))^2 \/ 2$；故对几乎所有偶数，真实剩余熵由截断奇异级数的尾部偏差 $psi(rho_w)$ 主导，而分布项 $J_w$ 更被压至 $O(epsilon^2)$。当然，该例外集虽密度为零仍可能包含无穷多个偶数，因此并未证得逐点公设 $E$（见附录 H.4）。
 
 == 三类阻塞反例的边界检验
 
@@ -373,21 +402,21 @@ $ D(P_(xi eta | tau) || Q_(xi | tau) times.o Q_(eta | tau) | tau) = I(xi; eta | 
   特别地，若 $hat(I)_(cal(L)) < 1$，则必存在 $n in S$ 使得 $L_1 (n), dots, L_k (n)$ 全部同时为素数。此外，沿任意序列若 $K_(cal(L)) > 0$ 且 $hat(I)_(cal(L)) -> 0$，则 $R_(cal(L)) \/ K_(cal(L)) -> 1$。
 ]
 
-完整证明见附录 A.11，且全部核心陈述（`dBin_le_klDiv`、`ihat_gen_ge_psi`、`ratio_tendsto_one_gen`、`theoremA_star_psi`、`theoremA_star`）均已在 Lean 4（`GoldbachEntropy/General.lean`）中通过验证。如 @tab:family 所示，众多经典数论猜想统一表现为同一公设树上的不同分支（线性构型的 $K_(cal(L))$ 渐近由 Siegel–Walfisz 计算，非线性多项式的单分量预测本身亦属猜想）。
+完整证明见附录 A.11，且全部核心陈述（`dBin_le_klDiv`、`ihat_gen_ge_psi`、`ratio_tendsto_one_gen`、`theoremA_star_psi`、`theoremA_star`）均已在 Lean 4（`GoldbachEntropy/General.lean`）中通过验证。对 @tab:family 的每一行须分别假设相应的熵公设，并另行估计预测计数 $|S| K_(cal(L))$。例如对 $(n,n+2)$，实测配对数 $X R_(cal(L))$ 与预测配对数 $X K_(cal(L))$ 渐近等价，故后者趋于无穷即可推出孪生素数无穷多。要得到特定的渐近公式，还须证明预测计数具有该主项。若用经验边际构造 $Q$，须单独处理边际为 $0$ 或 $1$ 的片，不能直接套用全支撑结论。镜像二元情形见命题 C 与附录 A.7。
 
 #figure(
-  caption: [一般加乘耦合公设族 $P_(cal(L))$ 的典型实例。],
+  caption: [一般加乘耦合公设族 $P_(cal(L))$ 的典型实例。各行均需相应的预测计数渐近式。],
   booktabs-table(
     columns: (1.2fr, 1.0fr, 2.1fr, 0.85fr),
     header: ([构型 $cal(L)$], [对应分支], [$hat(I)_(cal(L)) -> 0$ 蕴含的结论], [现状]),
-    [$(n, N - n)$], [熵公设 $E$], [哥德巴赫猜想及二元 Hardy–Littlewood 公式], [猜想],
+    [$(n, N - n)$], [熵公设 $E$], [充分大偶数的表示及二元 Hardy–Littlewood 公式], [猜想],
     [$(n, n + 2)$], [孪生素数], [孪生素数无穷多且满足 Hardy–Littlewood 渐近], [猜想],
     [$(n + h_1, dots, n + h_k)$], [$k$ 元组], [每个容许 $k$ 元组无穷多并符合奇异级数密度], [猜想],
     [$(f_1 (n), dots, f_k (n))$], [Bateman–Horn], [多项式同时取素数公式 [52] 及 Ulam 螺旋斜线], [猜想],
   ),
 ) <tab:family>
 
-== 历史脉络与信息论–概率论形式的对偶
+== 历史脉络与归一化相对熵的逆向条件
 
 “加法与乘法近似独立”并非本文首创，而是一条拥有长期研究历史且已在各种弱化意义下得到部分证实的思想主线：
 - #strong[概率数论中的统计独立性：] Kac（1959）[53] 系统阐述了不同素数整除事件的近似独立性；Erdős–Kac 定理（1940）[54] 在均值意义下严格证明了不同素因子个数 $omega(n)$ 的正态分布律。
@@ -395,7 +424,20 @@ $ D(P_(xi eta | tau) || Q_(xi | tau) times.o Q_(eta | tau) | tau) = I(xi; eta | 
 - #strong[和积现象：] Erdős–Szemerédi（1983）[55] 猜想任意有限整数集 $A$ 满足 $max(|A + A|, |A dot A|) >= |A|^(2 - o(1))$；目前无条件证明仍仅达 $4/3$ 略上方（如 Solymosi 2009 [56]）。
 - #strong[信息论在素数分布中的应用：] Kontoyiannis（2007）[34] 等用熵重构了 Chebyshev 型经典估计，但未将加乘剩余信息提炼为条件公设。
 
-在表述形式上，耦合公设亦可等价写为#strong[概率论形式]：素数在低复杂度检验下与余数修正随机模型不可区分（即 Hardy–Littlewood $k$ 元组与 Bateman–Horn 猜想 [52] 的定量表述）。二者通过经典不等式相互转化：一方面，Pinsker 不等式 [50] 由相对熵趋零推出总变差趋零，而在素数密度 $(ln N)^(-2)$ 尺度下所需的相对误差控制由定理 A 与命题 C 的下界提供（$hat(I) -> 0$ 推出 $a_t \/ b_t$ 依测度趋于 $1$）；另一方面，虽一般意义下总变差不能反向控制相对熵，但因参考模型 $Q$ 在每片上具有全支撑，命题 C 的 $chi^2$ 上界发挥了“反向 Pinsker”作用，使算术级数上一致的相对误差控制（如 HL-AP）足以反向推出 $hat(I) -> 0$。
+#strong[正向结论与逆向条件.] 记 $P_t,Q_t$ 为第 $t$ 片的实际分布与全支撑参考分布，$K = K_(cal(L)) > 0$，$R = R_(cal(L))$。定理 A\* 将全体分量同时为 $1$ 的事件从联合分布中单独取出，给出 $hat(I)_(cal(L)) -> 0 ==> R \/ K -> 1$。由 Pinsker 不等式 [50] 亦可得联合分布与参考模型（取相同分片权重）的总变差趋于零。仅凭总变差趋零，尚不能控制稀有事件的相对误差。
+
+反向需要控制整个联合分布在 $K$ 尺度下的误差。由 $ln z <= z - 1$ 得 $D(P_t || Q_t) <= chi^2(P_t || Q_t)$。因此一个充分条件是
+$ C := sum_t P(t) sum_(x in \{0,1\}^k) (P_t(x) - Q_t(x))^2 / Q_t(x) = o(K). $
+若 $rho = max_(t,x) |P_t(x) \/ Q_t(x) - 1| -> 0$（只计正权片），由下面的展开还可得 $hat(I)_(cal(L)) = (1\/2 + O(rho)) C \/ K$。在此前提下，上述加权平方误差条件也是必要的。镜像二元情形有额外结构：参考边际取实际边际时，四格偏差由 $a_t - b_t$ 唯一确定，命题 D 结合命题 C 的上界及坏片估计作逆推（附录 A.7）。一般构型不能仅凭全支撑与 $rho -> 0$ 得出同样结论。
+
+#strong[三变量反例.] 只取一片，设 $Q$ 为三个独立伯努利变量的联合分布，参数均为 $u$，$u -> 0^+$。设 $h = u^(5/2)$，令 $P=Q+Delta$，其中
+$ Delta_("110") = Delta_("000") = h, quad Delta_("100") = Delta_("010") = -h, $
+其余四格保持不变。改动限于第三位为 $0$ 的子表，各行、各列增量和为零。故三个一维边际均保持不变，且 $R=P("111")=Q("111")=u^3=K$。当 $0<u<1\/2$ 时，改动四格中最小的参考概率为 $Q("110")=u^2(1-u)$，故 $rho = sqrt(u) \/ (1-u) -> 0$，$u$ 充分小时 $P$ 也有全支撑。
+
+记 $v_x=Delta_x \/ Q(x)$。对 $|v_x| <= rho < 1\/2$，有 $(1+v_x) ln(1+v_x) = v_x + v_x^2\/2 + O(|v_x|^3)$。乘以 $Q(x)$ 后求和，一阶项因 $sum_x Delta_x = 0$ 消去，三阶余项总量为 $O(rho C)$。用自然对数并代入四格概率得
+$ C = h^2 (1/(u^2 (1-u)) + 2/(u (1-u)^2) + 1/(1-u)^3) = u^3/(1-u)^3, $
+$ (D(P || Q))/K = (1/2 + O(rho)) C/K -> 1/2. $
+计数完全准确时，前两位仍有 $P("110")+P("111")=u^2+h$，其相关性不体现在 $R$ 中。对于这个反例，定理 A\* 只给出 $hat(I)_(cal(L)) >= psi(1)=0$，与上述极限相容。把 $h$ 换成 $c u^(5/2)$（固定 $c>0$），极限即为 $c^2\/2$。这是对一般概率分布逆推的反例，未涉及真实素数是否满足相应公设。取整数 $m>=2$、$u=1\/m^2$、$c=1$ 时，两分布可由 $m^6$ 个等权样本精确实现，见 `paper/check_kl_converse.py`。
 
 == 多项式构型与 Ulam 螺旋的局部因子检验
 
@@ -403,6 +445,7 @@ Stein、Ulam 与 Wells（1964）[51] 将正整数排列为方形螺旋后观察�
 $ C_f = product_p (1 - (omega_f (p)) / p) / (1 - 1 / p). $
 @tab:ulam 列出了纯 Python 标准库脚本 `paper/ulam_check.py` 对三个典型二次多项式在 $1 <= n <= 10^6$ 范围内的计算结果（其中 $C_f$ 截断计算至素数 $p <= 2 times 10^6$）。
 
+#block(breakable: false)[
 #figure(
   caption: [三个二次多项式在 $1 <= n <= 10^6$ 上素数计数的 Hardy–Littlewood 猜想 F 检验（局部因子乘积截断至 $p <= 2 times 10^6$）。],
   booktabs-table(
@@ -414,6 +457,7 @@ $ C_f = product_p (1 - (omega_f (p)) / p) / (1 - 1 / p). $
     [$n^2 + 1$], [$1.3727$], [$54\,110$], [$53\,969$], [$1.0026$], [$39\,315$],
   ),
 ) <tab:ulam>
+]
 
 著名的欧拉多项式 $n^2 + n + 41$ 的素数密度高于朴素预测达 $6.64$ 倍，但扣除局部因子 $C_f$ 后与猜想 F 预测的比值仅为 $1.0001$。这一现象印证了耦合公设在多项式构型上的直观含义：一旦剔除尺度密度与局部同余两类规律，目前在有限范围内尚未观察到额外剩余结构（尽管连 $n^2 + 1$ 是否有无穷多个素数仍属开放猜想）。
 
@@ -426,17 +470,17 @@ $ C_f = product_p (1 - (omega_f (p)) / p) / (1 - 1 / p). $
 
 由此必须澄清一个常见的逻辑陷阱：#strong[不能声称“哥德巴赫猜想不可证，因而只是公设”。] 原因在于哥德巴赫猜想是 $Pi_1$ 陈述；若它在标准自然数模型 $NN$ 上为假，则必存在具体的有限反例 $N_0$，可在 PA 乃至更弱的 Robinson 算术 $Q$ 中通过有限计算加以否证。故由逆否命题，#emph[只要哥德巴赫猜想独立于 PA，它在标准整数上就必然为真]。换言之，证明其独立于 PA 本身即（在更强元理论中）证明了该猜想。相比之下，熵公设 $E$ 作为 $Pi_3$ 陈述不受此 $Pi_1$ 陷阱约束——即便它独立于 PA，在标准整数上仍可能为假。
 
-在此意义下，#strong[欧几里得平行公设的类比]须严格分层理解：在标准整数 $NN$（二阶皮亚诺公理的唯一模型）上不存在“自由选择”，每个 $Pi_1$ 陈述非真即假；然而在#emph[一阶 PA 的非标准模型]层面，若哥德巴赫猜想果真独立于 PA，则满足与不满足它的整数模型同时存在（后者的反例必落于非标准“无穷大”偶数上，且按 Tennenbaum 定理其加法与乘法皆不可计算），此时将熵公设作为额外公理加入算术系统，确与平行公设在多种合法几何世界中挑选欧氏平面相类似。
+在此意义下，#strong[欧几里得平行公设的类比]须严格分层理解：在标准整数 $NN$（二阶皮亚诺公理的唯一模型）上不存在“自由选择”，每个 $Pi_1$ 陈述非真即假；然而在#emph[一阶 PA 的非标准模型]层面，若哥德巴赫猜想果真独立于 PA，则满足与不满足它的整数模型同时存在（后者的反例必落于非标准“无穷大”偶数上，且按 Tennenbaum 定理其加法与乘法皆不可计算），此时将哥德巴赫猜想作为额外公理加入算术系统，确与平行公设在多种合法几何世界中挑选欧氏平面相类似。关于沿这一方向将加乘独立（或哥德巴赫猜想）严格证为相对独立公设的三步模型论路线及三条现实切口，详见 @app:roadmap。
 
 = 结语与讨论 <sec:discussion>
 
 本文从一条直观的加乘耦合先验公设出发，通过简短且完全初等的信息论推演，建立了二元哥德巴赫猜想、Hardy–Littlewood 渐近公式与局部–整体剩余信息量之间的精确联系。本文的主要学术价值可概括为四点：
 1. 以可计算的归一化条件互信息 $hat(I)_w (N)$ 精确刻画了“扣除局部同余后镜像两侧近似独立”的直观；
-2. 定量标定了假设强度——$< 1$ 足以推出存在性，$-> 0$ 推出 Hardy–Littlewood 公式，HL-AP 反向推出公设，而三步极小化剥离后剩余的最小核心恰好等价于哥德巴赫猜想本身；
+2. 定量标定了假设强度——$< 1$ 足以推出存在性，$-> 0$ 推出 Hardy–Littlewood 公式，HL-AP 反向推出公设，单侧判据等价于 $r^*(N)>0$，普通表示还须计入对角项；
 3. 构造了以熵公设为原点的四维放宽坐标系及三类反例，阐明了纯筛法、Bombieri–Vinogradov、GRH、三素数圆法与函数域结果的共同位置与障碍边界；
 4. 将熵公设推广为涵盖孪生素数、$k$ 元组与 Bateman–Horn 的一般 $Pi_3$ 耦合公设树，明确哥德巴赫的派生位置并厘清 $Pi_1$ 独立性陷阱。
 
-#strong[局限说明.] 熵公设 $E$ 与一般耦合公设族 $P_(cal(L))$ 均未得到证明，有限数值计算（$N <= 3 times 10^7$ 及 $n <= 10^6$ 的二次多项式表）不构成渐近证据；命题 D 的证明仅给出梗概，未对一致性误差与坏片细节作逐行展开；第 @sec:general 节对一般构型 $cal(L)$ 的渐近公式推论仅限于可应用 Siegel–Walfisz 定理的线性构型；文献综述受限于 2026 年 12 月的检索范围，文中引用的数篇 2026 年预印本均未经同行评审并已逐一标明。最后，数学推导、代码与 Lean 形式化主要借助大语言模型完成，虽核心定理经机器验证无误，但非形式化叙述与文献评述仍可能存在疏漏，敬请读者指正。
+#strong[局限说明.] 熵公设 $E$ 与一般耦合公设族 $P_(cal(L))$ 均未得到证明，有限数值计算（$N <= 30\,030\,000$ 及 $n <= 10^6$ 的二次多项式表）不构成渐近证据；命题 D 的证明仅给出梗概，未对一致性误差与坏片细节作逐行展开；第 @sec:general 节对一般构型 $cal(L)$ 的渐近公式推论均以各自的预测计数估计为前提；文献综述受限于 2026 年 12 月的检索范围，文中引用的数篇 2026 年预印本均未经同行评审并已逐一标明。最后，数学推导、代码与 Lean 形式化主要借助大语言模型完成，虽核心定理经机器验证无误，但非形式化叙述与文献评述仍可能存在疏漏，敬请读者指正。
 
 #strong[代码与形式化仓库.] 本文源码、Lean 4 形式化证明（`lean/`）、数值计算与绘图脚本（`paper/`）及原始讨论记录（`discussions/`）均公开于 GitHub 仓库：#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]。
 
@@ -558,12 +602,22 @@ $ psi(x) = x ln x - x + 1 quad (x >= 0), quad psi(0) = 1. $
   最后因 $r(N) - r^*(N) in \{0, 1\}$ 而 $frak(S)(N) N \/ (ln N)^2 -> infinity$，$r(N)$ 具有相同渐近主项。
 ]
 
-== 命题 C 的证明
+== 命题 C 与命题 C′ 的证明
 
 #proof[
-  左端两个不等号即定理 A 证明的第二、三步。对右端，考虑满足 $0 < p_t, q_t < 1$ 的分片，应用 A.1 的 $chi^2$ 上界。记 $delta = a_t - b_t$，则 $2 times 2$ 表四格偏差依次为 $delta, -delta, -delta, delta$，故
+  #strong[命题 C.] 左端两个不等号即定理 A 证明的第二、三步。对右端，考虑满足 $0 < p_t, q_t < 1$ 的分片，应用 A.1 的 $chi^2$ 上界。记 $delta = a_t - b_t$，则 $2 times 2$ 表四格偏差依次为 $delta, -delta, -delta, delta$，故
   $ chi_t^2 = delta^2 (1 / (p_t q_t) + 1 / (p_t (1 - q_t)) + 1 / ((1 - p_t) q_t) + 1 / ((1 - p_t)(1 - q_t))) = (delta^2) / (p_t (1 - p_t) q_t (1 - q_t)) = ((a_t - b_t)^2) / (b_t (1 - p_t)(1 - q_t)). $
   若 $p_t in \{0, 1\}$ 或 $q_t in \{0, 1\}$，则 $xi$ 或 $eta$ 在该片内为常数，必有 $a_t = b_t$ 且 $D_t = 0$（例如 $N = 8, w = 3, t = 3$ 片仅含 $\{3\}$，直接代入 $chi^2$ 会导致 $0 \/ 0$，须予排除）。按 $P(t) \/ K$ 加权求和即得命题 C。
+
+  #strong[命题 C′.] 记 $g(x, y) = x ln(x \/ y) - x + y$（约定 $0 ln 0 = 0$，故 $g(0, y) = y$）。每片的相对熵 $D_t$ 恰为四格的 $g$ 之和，拆出 $(1, 1)$ 格得 $D_t = g(a_t, b_t) + U_t$，其中 $U_t >= 0$ 为其余三格之和。当 $R, K > 0$ 时，由 $nu_t = P(t) a_t \/ R$、$mu_t = P(t) b_t \/ K$ 与 $s = R \/ K$，在 $P(t) a_t > 0$（必有 $b_t > 0$）的分片上展开 $ln(a_t \/ b_t) = ln(nu_t \/ mu_t) + ln s$，按 $P(t) \/ K$ 加权求和得
+  $ 1 / K sum_t P(t) g(a_t, b_t) = s sum_t nu_t ln(nu_t / mu_t) + s ln s - s + 1 = psi(s) + s D(nu || mu), $
+  从而精确确立式 @eq:decomp-Cprime：$hat(I)_w (N) = psi(s) + J_w (N) + U_w (N)$（其中 $U_w (N) = (1 \/ K) sum_t P(t) U_t >= 0$）。
+
+  进一步假设所有非空分片均满足 $p_t, q_t <= 1\/2$。令 $delta_t = a_t - b_t$，其余三格偏差依次为 $-delta_t, -delta_t, delta_t$。由 $0 <= a_t <= min(p_t, q_t)$ 及 $0 <= b_t = p_t q_t <= min(p_t, q_t)$，有 $|delta_t| <= min(p_t, q_t) <= 1\/2$。因此其余三格的参考概率满足：
+  $ p_t (1 - q_t) >= p_t / 2 >= |delta_t| / 2, quad (1 - p_t) q_t >= q_t / 2 >= |delta_t| / 2, quad (1 - p_t)(1 - q_t) >= 1 / 4 >= |delta_t| / 2. $
+  对参考概率为正的格子应用 $g(x, y) <= (x - y)^2 \/ y$（由 $ln z <= z - 1$ 立得；参考概率为零时因边际相同必有 $delta_t = 0$，该格贡献为 $0$），每格贡献不超过 $2 |delta_t|$，故 $0 <= U_t <= 6 |a_t - b_t|$。加权求和并利用 $P(t) (a_t - b_t) \/ K = s nu_t - mu_t$、三角不等式与 Pinsker 不等式 [50]，得到
+  $ 0 <= U_w (N) <= 6 sum_t |s nu_t - mu_t| <= 6 (|s - 1| + sum_t |nu_t - mu_t|) <= 6 (|s - 1| + sqrt(2 D(nu || mu))). $
+  由此配合 $psi(s) >= 0, J_w (N) = s D(nu || mu) >= 0$：若 $hat(I)_(w(N)) (N) -> 0$，则由 $0 <= psi(s) <= hat(I)$ 得 $s -> 1$，再由 $s D(nu || mu) <= hat(I)$ 得 $D(nu || mu) -> 0$；反之，若 $s -> 1$ 且 $D(nu || mu) -> 0$，则 $psi(s), J_w, U_w$ 皆趋于 $0$，从而 $hat(I)_(w(N)) (N) -> 0$。上述全部结果（含无微积分初等 Pinsker 证明 `pinsker_finset`：由核不等式 $3(x - y)^2 <= (2 x + 4 y) g(x, y)$ 结合 Cauchy–Schwarz 证得）均已在 `GoldbachEntropy/Decomp.lean` 中完成 Lean 4 形式化验证。
 ]
 
 == 命题 D 的证明梗概（条件于 HL-AP）
@@ -608,7 +662,7 @@ $ psi(x) = x ln x - x + 1 quad (x >= 0), quad psi(0) = 1. $
 
   对 $0 <= a <= 1, 0 < b < 1$，当 $a < b$ 时由 $chi^2$ 上界得 $d(a || b) <= (a - b)^2 \/ b + (b - a)^2 \/ (1 - b) = (a - b)^2 \/ (b(1 - b))$，除以 $b$ 得 $d_(-)(a || b) \/ b <= (1 - a \/ b)^2 \/ (1 - b)$（$a >= b$ 时左端为 $0$）。若 $0.66 <= a \/ b <= 1$ 且 $0 < b <= 0.1$，则上式不超过 $(0.34)^2 \/ 0.9 = 0.1156 \/ 0.9 < 1 \/ 7$。
 
-  #strong[(c) 与哥德巴赫的双向等价.] 由 (a)(b) 得 $hat(I)_1 (N) < 1 ==> hat(I)_1^(-) (N) < 1 ==> psi^(-)(R \/ K_1) < 1$。对任意 $x >= 0$：$x = 0$ 时 $psi^(-)(0) = 1$；$0 < x < 1$ 时 $ln x < 0$ 故 $psi^(-)(x) = x ln x - x + 1 < 1$；$x >= 1$ 时 $psi^(-)(x) = 0 < 1$。故 $psi^(-)(R \/ K_1) < 1 <==> R \/ K_1 > 0 <==> R > 0 <==> r^*(N) > 0$。
+  #strong[(c) 与约化表示存在性的双向等价.] 由 (a)(b) 得 $hat(I)_1 (N) < 1 ==> hat(I)_1^(-) (N) < 1 ==> psi^(-)(R \/ K_1) < 1$。对任意 $x >= 0$：$x = 0$ 时 $psi^(-)(0) = 1$；$0 < x < 1$ 时 $ln x < 0$ 故 $psi^(-)(x) = x ln x - x + 1 < 1$；$x >= 1$ 时 $psi^(-)(x) = 0 < 1$。故 $psi^(-)(R \/ K_1) < 1 <==> R \/ K_1 > 0 <==> R > 0 <==> r^*(N) > 0$。
 ]
 
 == 定理 A\* 的证明（一般 $k$ 分量构型） <app:Astar>
@@ -617,6 +671,36 @@ $ psi(x) = x ln x - x + 1 quad (x >= 0), quad psi(0) = 1. $
   沿用第 @sec:general 节记号。固定构型 $cal(L) = (L_1, dots, L_k)$、非空有限样本集 $S$、分辨率 $W >= 1$ 与正边缘独立参考模型 $Q$。对每一非空分片 $t$，记 $b_t = Q(xi_1 = dots = xi_k = 1 | t) in (0, 1)$ 与 $a_t = P(xi_1 = dots = xi_k = 1 | t) in [0, 1]$，则 $K_(cal(L)) = sum_t P(t) b_t$，$R_(cal(L)) = sum_t P(t) a_t$。
 
   将状态空间 $\{0, 1\}^k$ 的 $2^k$ 个状态按事件 $E = \{xi_1 = dots = xi_k = 1\}$ 及其补集 $E^c$ 合并为两格。由数据处理不等式（在 Lean 中 `dBin_le_klDiv` 直接由基本不等式 `key` 在 $E$ 与 $E^c$ 上分别求和证得），有 $D(P_(xi | t) || Q(dot | t)) >= d(a_t || b_t)$。再由引理 1 得 $d(a_t || b_t) >= b_t psi(a_t \/ b_t)$；对一般分布若出现边界情形 $b_t = 0$（则 $a_t > 0$ 时 $D = +infinity$，$a_t = 0$ 时贡献为 $0$）或 $b_t = 1$（则 $a_t < 1$ 时 $D = +infinity$，$a_t = 1$ 时 $psi(1) = 0$），不等式仍成立。其余步骤与定理 A 第三步完全相同：应用 Jensen 不等式得 $D(P || Q | tau) >= K_(cal(L)) psi(R_(cal(L)) \/ K_(cal(L)))$，除以 $K_(cal(L)) > 0$ 即得 $hat(I)_(cal(L)) >= psi(R_(cal(L)) \/ K_(cal(L)))$。若 $hat(I)_(cal(L)) < 1$，则 $R_(cal(L)) > 0$，故必存在 $n in S$ 使得所有 $L_i (n)$ 同时为素数。若沿序列 $K_(cal(L)) > 0$ 且 $hat(I)_(cal(L)) -> 0$，则由 $psi$ 的连续性与唯一零点 $x = 1$ 即得 $R_(cal(L)) \/ K_(cal(L)) -> 1$。
+]
+
+== 命题 F 的证明（几乎所有偶数上的无条件熵渐近） <app:almostall>
+
+#proof[
+  设 $X$ 充分大，使区间 $[X, 2 X]$ 内恒有 $w(N) >= 3$ 与 $W(N) >= 6$。记 $L = ln X$、$epsilon = (ln L) \/ L$，并设 $A > 0$ 固定。证明依托 Salmensuu（2022）[78, 定理 1.4] 与 Siegel–Walfisz 定理 [79, 推论 11.19] 分五步完成。
+
+  #strong[第一步：从模数均值取出慢增模数 $W(N)$.] 对正整数 $d$ 及既约余数代表 $a, b in \{1, dots, d - 1\}$（$gcd(a b, d) = 1$），记 $F = d n + a + b$，并以 $frak(S)_d (F)$ 表示仅保留 $p divides.not d$ 的局部因子乘积：
+  $ frak(S)_d (F) = product_(p divides.not d \ p divides.not F) (1 - 1 / (p - 1)^2) product_(p divides.not d \ p divides F) (1 + 1 / (p - 1)). $
+  定义误差项
+  $ E_d (a, b, n) = sum_(i + j = n \ i, j >= 1) Lambda(d i + a) Lambda(d j + b) - (d^2) / (phi(d)^2) frak(S)_d (F) n. $
+  取 $Y = ceil(2 X)$、$Z = ceil(2 L^3)$。对任一固定 $B > 0$，当 $X$ 充分大时 $Z <= sqrt(Z Y) \/ (ln Y)^(2 C(B))$ 对定理要求的常数 $C(B)$ 成立，Salmensuu [78, 定理 1.4] 给出
+  $ sum_(d <= Z) max_a sum_b sum_(n <= Y) |E_d (a, b, n)| <<_B Y^2 Z^2 (ln Y)^(-B). $
+  将 $max_a$ 放宽为 $sum_a$ 至多再乘 $Z$，故满足 $|E_d (a, b, n)| > X \/ L^5$ 的四元组 $(d, a, b, n)$ 个数为 $O_B (X L^(14 - B))$。每个四元组仅指定唯一一个整数 $F = d n + a + b$；取 $B = A + 16$ 并剔除这些例外偶数（共至多 $O_A (X \/ L^A)$ 个），因 $W(N) <= (ln N)^3 <= Z$，其余全部偶数 $N in [X, 2 X]$ 在模数 $d = W(N)$ 下的所有既约余数对均同时满足 $|E_d (a, b, n)| <= X \/ L^5$。
+
+  #strong[第二步：去对数权与端点校准.] 固定上述非例外偶数 $N$，置 $d = W(N)$。对好片（$gcd(t(N - t), d) = 1$），取代表元 $1 <= a, b < d$ 并令 $n = (N - a - b) \/ d asymp N \/ d$。主项 $(d^2 \/ phi(d)^2) frak(S)_d (N) n$ 至少为常数乘 $X \/ L^3$（因 $frak(S)_d (N)$ 在偶数上具一致正下界）。端点项 $i = 0$ 或 $j = 0$（对应加数 $< d$）的加权贡献仅 $O(L ln L)$；指数 $>= 2$ 的素数幂加权代价为 $O(sqrt(X) L^3)$；任一加数 $< X \/ L^9$ 的双端加权与无权贡献分别为 $O(X \/ L^7)$ 与 $O(X \/ L^9)$；约化样本至多另排除一个对角表示 $p = q = N \/ 2$。其余素数对的权重 $(ln p)(ln q)$ 一致为 $(ln N)^2 (1 + O(epsilon))$。由此得好片实际配对数
+  $ c_t = |Omega_(N,t)| a_t = (N d) / (phi(d)^2 (ln N)^2) frak(S)_d (N) (1 + O(epsilon)). $
+
+  #strong[第三步：独立预测值与单侧边际界.] 令 $M$ 为整除 $N$ 且大于 $w$ 的不同素数之积，$f = phi(M) \/ M$。由容斥原理（同引理 K），对一切非空片一致有 $m_t = |Omega_(N,t)| = (N f \/ d) + O(2^(omega(N))) = (N f \/ d)(1 + O(1 \/ L))$（其中 $2^(omega(N)) = N^(o(1))$ 且 $M \/ phi(M) << ln L$）。对好片，分别应用 Siegel–Walfisz 定理 [79, 推论 11.19] 与分部求和计数两侧素数（剔除整除 $N$ 的素数仅差 $O(omega(N))$ 项），得
+  $ p_t, q_t = d / (phi(d) f ln N) (1 + O(1 / L)), quad e_t = m_t b_t = (N d) / (phi(d)^2 f (ln N)^2) (1 + O(1 / L)). $
+  因 $d \/ (phi(d) f) = d M \/ phi(d M) << ln L$，两侧边际皆为 $O(epsilon)$；坏片中不与 $d$ 互素的一侧至多含一个素数，边际 $<= 1 \/ m_t$（此步无需排除例外偶数，同时验证了命题 C′ 的边际前提）。在好片上，$f$ 恰抵消 $frak(S)_d (N)$ 中 $p > w, p divides N$ 的全部因子，故
+  $ x_t = a_t / b_t = c_t / e_t = f frak(S)_d (N) (1 + O(epsilon)) = rho_w (N) + O(epsilon). $
+
+  #strong[第四步：合并好片与坏片.] 好片个数为 $product_(p divides d, p divides N)(p - 1) product_(p divides d, p divides.not N)(p - 2)$，由引理 K 知 $K >> L^(-2)$。在好片上，$0 <= 1 - rho_w (N) <= sum_(m >= w) m^(-2) = O(1 \/ w)$ 且 $epsilon << 1 \/ w$，由中值定理（$|psi'(x)| = |ln x| = O(1 \/ w)$）得 $psi(x_t) = psi(rho_w (N)) + O(epsilon \/ w)$；其余三格应用 $g(u, v) <= (u - v)^2 \/ v$ 得
+  $ U_t <= b_t (x_t - 1)^2 (q_t / (1 - q_t) + p_t / (1 - p_t) + (p_t q_t) / ((1 - p_t)(1 - q_t))) = O(b_t epsilon / w^2). $
+  在坏片上，至少一侧边际不超过 $1 \/ m_t$，故 $a_t, b_t <= 1 \/ m_t$ 且单片互信息不超过该侧二元熵 $<= (1 + ln m_t) \/ m_t$。所有坏片加权除以 $K$ 后的总贡献为 $O(d L^3 \/ phi(N)) = o(epsilon \/ w)$。合并两类分片即得
+  $ hat(I)_(w(N)) (N) = psi(rho_(w(N)) (N)) + O(epsilon / w(N)) = O(1 / w(N)^2), $
+  其中最后一步利用了 $psi(1 - z) = O(z^2)$ 与 $epsilon \/ w = O(1 \/ L) = o(1 \/ w^2)$。
+
+  #strong[第五步：分布项 $J$ 的单独估计.] 汇总好片比值与坏片界得 $s = R \/ K = rho_w (N) + O(epsilon) -> 1$。利用恒等式 $J_(w(N)) (N) = (1 \/ K) sum_t P(t) g(a_t, s b_t)$：好片上 $g(a_t, s b_t) <= b_t (x_t - s)^2 \/ s = O(b_t epsilon^2)$；坏片若 $b_t > 0$ 则 $b_t >= 1 \/ m_t^2$，故 $g(a_t, s b_t) = O((1 + ln m_t) \/ m_t)$。加权除以 $K$ 得 $J_(w(N)) (N) = O(epsilon^2)$。
 ]
 
 = 反例构造与纯筛法边界分析 <app:counterexamples>
@@ -722,24 +806,39 @@ Green 与 Tao（2008）[14] 证明素数含任意长等差数列的方法论与�
 
 在更广泛的算术几何文献中，Bost 与 Connes（1995）[20] 构造了在逆温度 $beta = 1$ 处发生对称性自发破缺的量子统计系统；Connes 与 Consani（2014）[21] 提出“算术位点”以试图不预先依赖素数重建算术舞台；Borger（2009）[22] 则通过 $lambda$-环刻画“一元域” $FF_1$。本文仅借用其几何直观，不依赖这些框架中的具体定理。
 
+== 算术张量几何（ATG）前沿预印本与哥德巴赫奇偶分水岭
+
+2026 年 11 月至 12 月，围绕 Strassen（1988）[71] 的张量渐近谱理论，OpenAI 数学仓库与 Levent Alpöge 等相继公布了一批未经同行评审的前沿手稿与 Lean 形式化代码（统称“欧几里得张量几何”与“算术张量几何”［Arithmetic Tensor Geometry, ATG］[72]；关于两套公理与证明结构的独立学术梳理见 Eto [73] 与 Feng [74]），宣称将矩阵乘法复杂度下界推广至一系列丢番图与谱问题（包括 `abc` 猜想、Vojta 猜想、Beal 猜想、Schanuel 猜想及 Dedekind $zeta$ 函数的扩展黎曼猜想 ERH。注：截至本文写作时，其中部分 Lean 导出文件虽经独立编译复核，但顶层形式化题面对齐与完整同行评审尚未完成，故本文不将其视作已确立定理）。
+
+从方法论结构看，ATG 与本文框架存在三处深层呼应：（1）#strong[脱离 $+1$ 扁平递推]：不沿一维整数轴作逐点归纳，而是将算术对象嵌入平面布点张量 $(T; y)$，沿张量幂 $T^(times.o N)$ 做渐近放大以消去 $o(N)$ 边界误差；（2）#strong[单调信息代价下界]：以平面站点凸包半周长（mean width）对跨站点共享索引定价，其“单脚局部线性映射不增价格”（张量限制单调性）与本文定理 A 依赖的数据处理不等式构成结构类比；（3）#strong[阿代尔局部–整体对账]：将经典大小–整除乘积公式推广为跨所有素数位 $v$ 与无穷位的张量比较不等式 $sum_v n_v Gamma_v (T) <= lambda h(T)$，以全局对数高度约束实数微扰 $L$ 与高次幂整除跳变 $G$（$Y = Z + G + L$）所能换取的局部降秩收益。
+
+然而，上述手稿并未解决二元哥德巴赫猜想或孪生素数猜想，本文的四维放宽坐标系与奇偶分析恰好揭示了横亘其间的两道结构分水岭：
+1. #strong[单侧零点界穿不透双侧奇偶墙：] 如第 @sec:compass 节及附录 C.2（@tab:grh-cmp）所示，即便 ERH/GRH 最终获证，其提供给筛法的仍是 $theta = 1\/2$ 水平的单侧余数分布控制，无法排除镜像两侧“素数对半素数”的拉链式反相关错位；
+2. #strong[高次素数幂降秩与无平方因子 $plus.minus 1$ 奇偶盲区：] `abc` 与 Beal 等乘法刚性问题的反例天生携带高次素数幂因子 $p^m$（大 $m$），在张量 $T_m = op("diag")(1, p^m)$ 中模 $p^m$ 引发剧烈秩坍缩，从而冲破全局高度预算；相反，二元哥德巴赫中的素数 $p$ 与半素数 $q_1 q_2$ 均为无平方因子数（$v_p <= 1$），二者仅相差 Liouville 奇偶符号 $lambda = plus.minus 1$。Eto（2026）[73, 定理 II] 对正方形四顶点张量的分析恰好揭示了这一盲区的微观原型：将完全独立的系数矩阵 $C_1 = mat(1, 1; 1, 1)$（展平秩 $1$）与含单个负号耦合的矩阵 $C_(-1) = mat(-1, 1; 1, 1)$（展平秩 $2$，对应四量子比特簇态）置于正方形对角线上，因二者模 $2$ 同余，满足 ATG 几何公理的一切泛函（preflats/flats）对两者给出完全相同的价格 $4 ln 2$，无法分辨该 $-1$ 奇偶耦合。因此，若欲将张量定价几何推进至二元哥德巴赫猜想，核心挑战正在于构造能穿透小模同余表象、对无平方因子数双线性拆分敏感的新型张量构型或谱泛函。
+
 = Lean 4 形式化验证审计 <app:lean>
 
-开源仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）中的 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,257 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 22 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
+开源仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）中的 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,259 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 26 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
 
 各模块形式化范围如下（完整定理名对照表见 `lean/README.md`）：
 - #strong[`GoldbachEntropy/Basic.lean`：] 检查了核心不等式 `lower_bound_c`、`lower_bound_psi`、`ihat_ge_psi` 与 `no_contact`；数论实例定理 A（`theoremA`，定性存在性，正文利用逆函数 $x(hat(I))$ 给出的定量表示数下界未单独展开）；推论 A′ 与 A″（`goldbach_eventually`、`goldbach_of_effective`）；定理 B 第一步（`ratio_of_entropy`）、`R_mul_card` 与条件于引理 K 的 `theoremB`（结论表述为 $r^*(N)$，距 $r(N)$ 的 $0$ 或 $1$ 差值未展开）；以及命题 C 的单片 $chi^2$ 上界（`D2_le_chi2`，求和形式未单独展开）。
-- #strong[`GoldbachEntropy/Slim.lean`（命题 E）：] 完整检查了单侧散度削弱 `ihatMinus_le_ihat`、`theoremA_slim1`、严格削弱见证 `witness_N10`（$hat(I)_1^(-) (10) = 0 < 1 < hat(I)_1 (10)$）、无条件正性 `K_N_one_pos`（$N >= 3$）、无分片定理 `theoremA_slim2`、$1 \/ 7$ 预算余量界 `unconditioned_headroom`、削弱链 `slim_hierarchy` 与双向等价 `minimal_core_iff_goldbach`。
+- #strong[`GoldbachEntropy/Slim.lean`（命题 E）：] 完整检查了单侧散度削弱 `ihatMinus_le_ihat`、`theoremA_slim1`、严格削弱见证 `witness_N10`（$hat(I)_1^(-) (10) = 0 < 1 < hat(I)_1 (10)$）、无条件正性 `K_N_one_pos`（$N >= 3$）、无分片定理 `theoremA_slim2`、$1 \/ 7$ 预算余量界 `unconditioned_headroom`、削弱链 `slim_hierarchy` 与约化表示的双向等价 `minimal_core_iff_goldbach`。
 - #strong[`GoldbachEntropy/General.lean`（定理 A\* 与链式分解）：] 完整检查了有限空间两格合并数据处理不等式 `dBin_le_klDiv`、一般分片下界 `ihat_gen_ge_psi` 与渐近比值稳定性 `ratio_tendsto_one_gen`、任意 $k$ 分量构型上的定量下界 `theoremA_star_psi` 与存在性定理 `theoremA_star`，以及单片 $2 times 2$ 相对熵链式分解 `kl_chain_decomp_2x2`。
+- #strong[`GoldbachEntropy/Decomp.lean`（命题 C′）：] 完整检查了初等（无微积分）有限离散分布 Pinsker 不等式 `pinsker_finset`、总量项与分布项精确分解 `ihat_eq_psi_add_J_add_U`、余项上界 `Uval_le_six_pinsker` 以及二元渐近充要条件 `ihat_tendsto_zero_iff`。
 
-#strong[作为显式前提、未在 Lean 内证成的外部输入：] 引理 K（依赖 Siegel–Walfisz 定理，Mathlib 尚无）以及 $4 times 10^(18)$ 以内的计算验证 [7]。
+#strong[作为显式前提、未在 Lean 内证成的外部输入：] 引理 K（依赖 Siegel–Walfisz 定理 [79]，Mathlib 尚无）以及 $4 times 10^(18)$ 以内的计算验证 [7]。
 
-#strong[未形式化部分：] 命题 D（HL-AP $==>$ 熵公设）、稀疏删除集合构造（附录 A.8）、$hat(I)_(w(N)) (N) < 1$ 的可判定性（附录 A.9）与数值表。
+#strong[未形式化部分：] 命题 D（HL-AP $==>$ 熵公设）、命题 F（几乎所有偶数无条件熵渐近，依赖 Salmensuu 定理 1.4 [78] 与 Siegel–Walfisz 定理 [79]）、稀疏删除集合构造（附录 A.8）、$hat(I)_(w(N)) (N) < 1$ 的可判定性（附录 A.9）与数值表。
 
 #strong[与正文记号的细微差异：] Lean 中样本空间取 `0 ≤ n < N` 且 `gcd(N, n) = 1`（$N >= 2$ 时与正文一致）；正文中 $K = 0$ 时约定 $hat(I) = +infinity$，而 Lean 中除以 $0$ 返回 $0$，故相关公设与定理显式要求 $0 < K$；`Real.log 0 = 0` 与正文 $0 ln 0 = 0$ 约定完全一致。
 
 = 数值表与可复现计算方法 <app:numerical>
 
-@tab:empirical-full 报告了分辨率 $w in \{1, 3, 5, 7, 11, 13\}$ 下四个代表性偶数的归一化剩余信息量 $hat(I)_w (N)$（由脚本 `paper/compute_info.py` 精确计算，依赖 `numpy`）。同时，实际与预测接触率之比 $R \/ K$ 在 $N = 10^6$ 与 $N = 10^7$ 处均从 $w = 1$ 时的约 $0.70$ 单调上升至 $w = 13$ 时的约 $0.98$。
+#[
+#set par(spacing: 0.55em)
+#show figure: set block(above: 0.55em, below: 0.55em)
+#set list(spacing: 0.25em)
+@tab:empirical-full 报告了分辨率 $w in \{1, 3, 5, 7, 11, 13\}$ 下四个代表性偶数的归一化剩余信息量 $hat(I)_w (N)$（由脚本 `paper/compute_info.py` 精确计算；若环境未安装 `numpy`，自动回退至纯 Python 标准库实现）。同时，实际与预测接触率之比 $R \/ K$ 在 $N = 10^6$ 与 $N = 10^7$ 处均从 $w = 1$ 时的约 $0.70$ 单调上升至 $w = 13$ 时的约 $0.98$。
 
 #figure(
   caption: [四个偶数在分辨率 $w = 1$ 至 $13$ 下的归一化剩余信息量 $hat(I)_w (N)$（公设在 $w(N) = 4, W = 6$ 处取值与 $w = 3$ 列相同）。],
@@ -754,15 +853,52 @@ Green 与 Tao（2008）[14] 证明素数含任意长等差数列的方法论与�
   ),
 ) <tab:empirical-full>
 
-该表清晰展示了典型的偏差–方差权衡：随 $w$ 初步增大，局部余数结构被逐步剥离，$hat(I)_w (N)$ 迅速下降（$N = 30\,030\,000 = 2 dot 3 dot 5 dot 7 dot 11 dot 13 dot 10^5$ 事先剔除了全部小素数死区，故起始值即极小）；然当 $w$ 过大导致分片数接近接触点总数 $r^*(N)$ 时，有限样本涨落使剩余信息量显著反弹。启发式估计为
+该表清晰展示了典型的偏差–方差权衡：随 $w$ 初步增大，局部余数结构被逐步剥离，$hat(I)_w (N)$ 迅速下降（$N = 30\,030\,000 = 2 dot 3 dot 5 dot 7 dot 11 dot 13 dot 10^3$ 事先剔除了全部小素数死区，故起始值即极小）；然当 $w$ 过大导致分片数接近接触点总数 $r^*(N)$ 时，有限样本涨落使剩余信息量显著反弹。启发式估计为
 $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可能的片数") / (2 r^*(N)), $
 其中 $rho_w = product_(p > w, p divides.not N) (1 - (p - 1)^(-2))$，$macron(p)$ 为片内典型素数密度。例如 $N = 10^7, w = 13$ 时，有接触可能的片数为 $1\,980$，第二项为 $1\,980 \/ (2 times 77\,614) approx 0.0128$，第一项约 $0.0005$，合计与实测值 $0.0124$ 高度吻合。
 
+按命题 C′ 的精确分解 $hat(I)_w (N) = psi(s) + J_w (N) + U_w (N)$，@tab:decomp-w6 拆解了主表四个偶数在 $W = 6$（$w = 3$）处的总量项、分布项与余项。由于当 $3 divides N$ 时反射将模 $6$ 的 $1, 5$ 两类互换，强制实际与预测配对严格平分（$J_6 = 0$）；而当 $3 divides.not N$ 时满足 $gcd(t(N - t), 6) = 1$ 的好片仅有一条，其余分片仅在加数为 $3$ 时才可能配对，故 $W = 6$ 尚不足以检验多条可行反射轨道之间的分配。
+
+#block(breakable: false)[
+#figure(
+  caption: [四个代表性偶数在 $W = 6$（$w = 3$）处的命题 C′ 精确分解（各列独立四舍五入）。],
+  booktabs-table(
+    columns: (1.15fr, 0.95fr, 0.95fr, 0.9fr, 0.95fr, 0.8fr),
+    align: (right, right, right, right, right, right),
+    header: ([$N$], [$hat(I)_6$], [$psi(s)$], [$J_6$], [$U_6$], [$J_6 \/ hat(I)_6$]),
+    [$1\,000\,000$], [$0.004418$], [$0.002204$], [$0.000048$], [$0.002166$], [$1.08%$],
+    [$1\,000\,002$], [$0.011090$], [$0.006612$], [$0.000000$], [$0.004478$], [$0.00%$],
+    [$10\,000\,000$], [$0.003596$], [$0.002047$], [$0.000006$], [$0.001543$], [$0.16%$],
+    [$30\,030\,000$], [$0.000425$], [$0.000196$], [$0.000000$], [$0.000229$], [$0.00%$],
+  ),
+) <tab:decomp-w6>
+]
+
+为分离多轨道分配偏差与细分造成的有限样本稀疏效应，@tab:decomp-moduli 固定 $N = 10^6$、将模数提高至 $W = 30\,030$，并与保持各分片单侧边际 $(m_t, l_t, r_t)$ 及反射对称性 $c_(t') = c_t$ 的精确随机置换零模型（200 次独立抽样，`seed = 42`）对照。随 $W$ 增大，总量项 $psi(s)$ 从 $0.002204$ 单调降至 $0.000190$；实测分布项 $J_w$ 在 $W = 2\,310$ 与 $30\,030$ 处分别达 $0.003314$ 与 $0.033598$，均落在零模型期望值 $0.2$ 个标准差以内。这定量证实了大模数处 $J_w$ 的反弹完全来自样本稀疏涨落，未观察到超出局部独立模型的跨轨道偏置。
+
+#block(breakable: false)[
+#figure(
+  caption: [$N = 10^6$ 变模数分解与反射对称固定边际随机置换基线校准（200 次抽样，`seed = 42`）。],
+  booktabs-table(
+    columns: (0.75fr, 0.85fr, 0.85fr, 0.85fr, 0.85fr, 0.72fr, 1.55fr),
+    align: (right, right, right, right, right, right, right),
+    header: ([$W$], [$hat(I)_w$], [$psi(s)$], [$J_w$], [$U_w$], [$J_w \/ hat(I)_w$], [$bb(E)_("null")[J_w] plus.minus "SD"$]),
+    [$6$], [$0.004418$], [$0.002204$], [$0.000048$], [$0.002166$], [$1.08%$], [$0.000064 plus.minus 0.000018$],
+    [$210$], [$0.002123$], [$0.000794$], [$0.000160$], [$0.001169$], [$7.54%$], [$0.000407 plus.minus 0.000162$],
+    [$2\,310$], [$0.009150$], [$0.000374$], [$0.003314$], [$0.005463$], [$36.21%$], [$0.003235 plus.minus 0.000439$],
+    [$30\,030$], [$0.093538$], [$0.000190$], [$0.033598$], [$0.059750$], [$35.92%$], [$0.033894 plus.minus 0.001646$],
+  ),
+) <tab:decomp-moduli>
+]
+
 #strong[复现指令：]
 - 计算 @tab:empirical-full：`python3 paper/compute_info.py 1000000 1000002 10000000 30030000`
+- 计算命题 C′ 分解与多模数随机置换基线校准：`python3 paper/compute_info.py --diagnose`
 - 计算 @tab:ulam（Ulam 螺旋二次多项式检验，纯 Python 标准库）：`python3 paper/ulam_check.py`
+- 核查第 6.3 节三变量反例（精确有理数与高精度自然对数）：`python3 paper/check_kl_converse.py`
 - 重新生成图 1–8：`python3 paper/figures/make_figures.py`
 - 编译本文 PDF（需 Noto Serif/Sans CJK SC 字体）：`typst compile paper/extremely-stupid-proof.typ`
+]
 
 = 方法说明与多模型协作记录 <app:collab>
 
@@ -771,7 +907,7 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 - #strong[后续收敛讨论（part 2 与总结文档）：] 与多个模型共同将上述直觉推进至阿代尔视角、局部–整体原理、奇偶障碍、接触面与条件互信息、余数通道与反相关错位模型、GRH 与纯筛法界限、公设三步极小化与四维放宽坐标系。
 - #strong[作者贡献与模型分工：] 空间思考框架、以收敛刻画整数、“数是一种幻觉”与“可数性投影”的哲学母题、整数熵公设及其与平行公设的类比、论文标题与研究定位来自作者；将直觉形式化为精确数学定义、完成并审校定理 A/A\*/B 与命题 C/D/E 的证明及反例边界、编写数值脚本与 SVG 示意图、检索核实文献、执行 Lean 4 形式化证明及论文排版由各模型协作完成。
 
-文中标为已发表定理的引用均经过检索核实作者、标题、年份、出处与页码。正文中引用的近期预印本（[38]–[40]、[43]、[44]）均已对照 arXiv 原文核实并明确标示预印本身份；讨论记录 part 1 中提及的其余未核实预印本均未采用。
+文中标为已发表定理的引用均经过检索核实作者、标题、年份、出处与页码。正文中引用的近期预印本（[38]–[40]、[43]、[44]、[72]–[74]）均已对照 arXiv 或 GitHub 原文核实并明确标示预印本身份；讨论记录 part 1 中提及的其余未核实预印本均未采用。
 
 = 面向非数学专业读者的通俗导读与核心概念释义 <app:tldr>
 
@@ -781,7 +917,7 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 
 == 全文通俗导读（TL;DR）：我们究竟做了什么，又为什么要这样做
 
-#strong[一句话定位。] #strong[本文没有无条件证明哥德巴赫猜想。] 我们所做的，是提出一条显式的“局部–整体剩余熵公设”，用机器可验证的形式化证明阐明“只要承认它，哥德巴赫猜想就只需三步推演”，再通过三步“瘦身”确认其极小核心恰与哥德巴赫等价；更重要的是，我们以它为原点，把过去百年间高度专业化的数论名作重新排列在同一张#strong[可视化的放宽坐标系]上。
+#strong[一句话定位。] #strong[本文没有无条件证明哥德巴赫猜想。] 我们所做的，是提出一条显式的“局部–整体剩余熵公设”，用机器可验证的形式化证明阐明它如何推出充分大偶数的哥德巴赫表示，再把单侧判据精确地改写为两个不同素数的配对问题；更重要的是，我们以它为原点，把过去百年间高度专业化的数论名作重新排列在同一张#strong[可视化的放宽坐标系]上。
 
 #strong[核心目标与“数形结合”的人机协同。] 本文希望贡献的核心价值，在于提供一个#strong[新的思考维度]——这恰恰是当前 AI 最不擅长自发提出的东西。模型擅长在既有专业框架内演算，却很难自己跳出常规定义去重新选定观察坐标；而一旦选定了合适的新坐标，散落于各篇艰深论文中的定理便能互相照亮，露出彼此共享的边界、新问题与新思路。正如华罗庚先生所说：“#strong[数缺形时少直觉，形少数时难入微。]”[66] 在过去，一名研究者往往必须同时掌握这两种思维；初学者更是经常需要等待前辈向他展示概念背后的“形”，才能真正跨过抽象符号的门槛——就像《爱与数学》[67] 中，数学家叶夫根尼·彼得罗夫（Evgeny Evgenievich Petrov）在科洛姆纳抛开枯燥公理，用正方形桌面的对称性与夸克“八重道”图形（“形”）让十六岁的爱德华·弗伦克尔（Edward Frenkel）瞬间读懂抽象的对称群 $upright("SU")(3)$。今天，AI 第一次得以在#strong[两个方向上同时]辅助研究者：一边借助 Lean 4 形式化证明与数值脚本把“数”推向滴水不漏的“入微”精度，一边借助空间图景与统一坐标系把“形”直观地呈现出来，帮助跨领域研究者进入陌生领域，并将可能有价值的观点以符合学术规范的方式表达出来。
 
@@ -794,13 +930,13 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
    有些配对失败完全是“明面规则”导致的——比如偶数不能当大素数；若 $3$ 不整除 $N$，则 $n$ 和 $N - n$ 中不能有任何一个是 $3$ 的倍数。把所有小素数（$p <= w(N)$）的余数过滤规则全部算清、扣干净之后，本文提出的熵公设 $E$ 用日常语言说只有一句话：#emph[左边是不是素数，和它镜面对面的搭档是不是素数，在渐近意义下不再残留任何暗中串通的统计信息（归一化条件互信息趋于 $0$）。] 需要特别注意：这是施加于整数集的一条单向先验公设，而非声称“剩余信息为 $0$ 就是整数的唯一定义”。
 
 3. #strong[为什么自嘲“极其愚蠢”，又如何把公设“瘦身”到底？（第 4 节：定理 A–E）]
-   之所以叫“极其愚蠢的条件证明”，是因为一旦承认这条公设，推出哥德巴赫猜想几乎不需要任何高深技巧：假设某个大偶数 $N$ 连一对“素数+素数”搭档都没有，那就意味着“只要左边是素数，右边必不是素数”——镜子两边必须达成极端默契的回避。信息论硬算表明，这种完美回避至少要消耗整整 $1$ 个单位的归一化信息量；而公设要求它趋近于 $0$（远小于 $1$），立刻产生矛盾！更进一步，我们用 Lean 4 证明了可以把这条公设连续做三步“瘦身”（命题 E）：取消双向罚分、允许有限分辨率、把阈值从 $0$ 放宽到严格小于 $1$——瘦身到底后的最小核心，在逻辑上竟#emph[不多不少、恰好双向等价于哥德巴赫猜想本身]。
+   之所以叫“极其愚蠢的条件证明”，是因为一旦承认这条公设，推出哥德巴赫猜想几乎不需要任何高深技巧：假设某个大偶数 $N$ 连一对“素数+素数”搭档都没有，那就意味着“只要左边是素数，右边必不是素数”——镜子两边必须达成极端默契的回避。信息论硬算表明，这种完美回避至少要消耗整整 $1$ 个单位的归一化信息量；而公设要求它趋近于 $0$（远小于 $1$），立刻产生矛盾！命题 E 保留了“两个不同素数”的限制。若只要求两个素数相加，还要允许 $N=2p$ 时的 $p+p$。
 
 4. #strong[百年数论名作如何在同一张地图上重排？（第 5 节：四维放宽坐标系与三堵反例墙）]
    既然原点（逐点、不平均、精确区分素数的零剩余信息）至今无人能直接证明，过去百年的大师们实际上是在沿着四个坐标轴分别“退让一步”：① #strong[增加平均自由度]（例如对许多偶数取平均，或像三素数定理那样多加一个素数作缓冲）；② #strong[放宽奇偶容忍度]（例如陈景润 `1+2` 允许右边是“素数或两个素数的乘积”，绕开筛法分不清奇数个还是偶数个素因数的障碍）；③ #strong[加强解析输入]（如广义黎曼猜想 GRH，但文中阐明即便 `GRH + 任何纯筛法` 依然翻不过奇偶墙）；④ #strong[切换到带额外几何对称性的空间]（如有限域多项式环 $FF_q [t]$）。附录 B 构造的三个反例则像三面护栏，说明少了哪一项放宽就会撞墙。
 
 5. #strong[一棵公设之树与一个逻辑陷阱（第 6 节：定理 A\* 与 $Pi_1$ 陷阱）]
-   只要把“镜面对折 $n <-> N - n$”换成“平移 $n <-> n + 2$”或二次多项式模板，完全相同的证明机器（定理 A\*）立刻给出孪生素数猜想与 Ulam 螺旋素数富集线，形成一棵“加乘耦合公设树”，哥德巴赫只是其中一片叶子。正如后记所进一步探讨的，若从几何投影视角把“零剩余熵”看作以 $+1$ 步进做一维离散计数时的投影特征（须严格区别于集合论中抽离了运算结构的纯基数“可数集”），那么哥德巴赫猜想与孪生素数猜想都只是这一底层性质在不同对称构型下的延伸表现。同时文末提醒读者避开一个常见的类比误区：不能把哥德巴赫像欧氏几何平行公设那样理解为“万一不可证就当公设”——因为它是 $Pi_1$ 陈述，一旦在算术公理里不可证伪（包含不可判定），它在标准自然数上就已经自动为真了。
+   把“镜面对折 $n <-> N - n$”换成“平移 $n <-> n + 2$”或二次多项式模板，仍然可以使用定理 A\*。但每个构型都有自己的熵公设，还要检验预测计数的增长。例如，若只知道每个充分长的前缀中都有一对孪生素数，可能反复数到的是同一对。同时文末提醒读者避开一个常见的类比误区：不能把哥德巴赫像欧氏几何平行公设那样理解为“万一不可证就当公设”——因为它是 $Pi_1$ 陈述，一旦在算术公理里不可证伪（包含不可判定），它在标准自然数上就已经自动为真了。
 
 == 核心数学专业概念的科普释义
 
@@ -832,6 +968,73 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 - #strong[算术量词层级（$Pi_1, Sigma_2, Pi_3$）与“$Pi_1$ 独立性陷阱”：] 按“对所有（$forall$）”和“存在（$exists$）”交替的层数给命题分级。哥德巴赫猜想形如“对所有偶数 $N > 2$，在有限范围 $(1, N)$ 内能查到一对素数之和为 $N$”，内层检查有限步必停，外层只有一层 $forall$，属于最底层的 $Pi_1$ 命题。若它为假，就一定存在某个具体的反例偶数 $N_0$，计算机有限步就能算出来并证伪；反过来说，#emph[一旦它无法在 PA 中被证伪（含不可判定情形），就意味着现实世界里不存在任何反例偶数，它在标准自然数上已经自动为真]。本文的熵公设包含极限（“对任意精度 $epsilon$，存在阈值 $N_0$，对所有 $N >= N_0$……”），属于更高层的 $Pi_3$ 命题，因此不掉入这个短路陷阱。
 - #strong[非标准模型与平行公设类比的边界：] 为什么欧氏几何的平行公设可以分叉出双曲几何，而 $Pi_1$ 算术命题不能简单照搬？因为一阶逻辑下的 PA 除了我们熟悉的普通自然数 $0, 1, 2, dots$（标准模型）外，还存在带有“无穷大幽灵整数”的非标准模型；不可判定的 $Pi_1$ 命题只能在幽灵整数上失效，在普通自然数上依然成立。
 - #strong[Lean 4 形式化验证（无 `sorry`、无自定义公理）：] Lean 4 是一种交互式定理证明软件，相当于绝不放过任何跳步、笔误或偷换前提的“终极逻辑裁判”。“无 `sorry`”表示全部证明步骤均已完整写出、没有用占位符跳过；“无自定义公理”表示没有往系统里暗塞任何未经证明的数论假设——待探讨的熵公设全部明明白白地写在定理的“如果（前提）”一栏中，任何人都可以在本地一键复核。
+
+= 将加乘独立或哥德巴赫猜想证为相对独立公设的元数学路线图 <app:roadmap>
+
+#remark(title: "性质与边界说明")[
+  本附录梳理将“加乘剩余独立”或二元哥德巴赫猜想相对于给定形式公理体系证为独立公设的元数学路线图，并进一步从广义步进、无穷维素数坐标空间与“零密度例外集对空集”的视角厘清定理、假命题与相对独立公设之间的精确边界。本附录作为第 @sec:general 节算术量词层级分析的方法论延伸，不宣称已完成其中任何独立性证明。
+]
+
+== 核心问题与模型论独立性的三步路线
+
+记 $G$ 表示每个大于 $2$ 的偶数都是两个素数之和，$G_("ev")$ 表示充分大的偶数均有表示，$E$ 表示第 @sec:entropy 节的渐近熵公设。三者的否定具有不同的量词结构。
+
+在一阶逻辑中，由完备性定理，句子 $P$ 独立于理论 $T$ 当且仅当 $T+P$ 与 $T+not P$ 分别有模型。正反两侧须针对同一句子，不能在中途更换目标。
+
+1. #strong[明确基础公理底座 $T$：] “公设”与“独立性”永远是相对于给定公理体系而言的。对自然数算术，基础底座 $T$ 由弱到强通常分为三档：
+   - #emph[弱算术公理系统]：例如仅含基本有序环法则与无量词（开放公式）归纳的 `IOpen`，或有界公式归纳的 $I Delta_0$（不含高阶解析工具）；
+   - #emph[一阶皮亚诺算术 `PA`]：标准自然数的一阶递归公理化；
+   - #emph[集合论总底座 `ZFC`]：现代数学的常规形式化基础。
+
+2. #strong[按目标选择反例模型.] 固定 $T$ 与 $P$，若能构造满足 $T$ 和 $not P$ 的模型，就得到 $T$ 不能证明 $P$。对三个目标，反例模型的要求分别如下。
+   - 对 $G$，一个大于 $2$ 且没有两素数表示的偶数 $N^*$ 即可。
+   - 对 $G_("ev")$，每个内部界之外都须有反例。即便 $N^*$ 是非标准数，模型内仍有比它大的数，故单一反例并不足够。
+   - 对 $E$，先固定熵比较的算术编码（见附录 A.9），再要求模型内部满足
+     $ exists epsilon in QQ_(>0), quad forall B, quad exists N >= B, quad 2 divides N and N>=4 and hat(I)_(w(N))(N) >= epsilon. $
+
+3. #strong[区分不可证与独立.] 若 $T$ 包含 Robinson 算术 $Q$，任何标准有限的哥德巴赫反例都能在 $T$ 中核验。因此若 $T+G$ 有模型，$G$ 就在标准自然数中为真。若此时还存在 $T+not G$ 的模型，其中的反例必为非标准数。仅构造后一种模型既不能排除标准反例，也不能推出独立性。渐近公设 $E$ 没有上述有限反例论证。
+
+== 推进独立性或重构公理底座的三条现实切口
+
+
+1. #strong[切口一：开放归纳的不可证方向.] Shepherdson [68] 构造的开放归纳模型只有标准的正不可约元 [77, 引言与注 3.7]。在其非负部分中以大于 $1$ 的不可约元定义素数。取任一正的非标准整数 $H$，则 $2H$ 不可能是两个素数之和，因为两个标准整数之和仍是标准整数。对任一内部界 $B$ 可取 $2(H+B)$，故反例无界。这说明 `IOpen` 既不能证明 $G$，也不能证明 $G_("ev")$。这个模型中素数本身有界，尚未实现保留良好素数边际的错位构型。该结论不直接推广到 $I Delta_0$ 或 `PA`，也没有给出 $G$ 的独立性。
+2. #strong[切口二：以渐近熵公设 $E$ 为独立性靶标.] Paris 与 Harrington [69] 的加强版有限 Ramsey 定理给出了独立于 `PA` 的组合命题。对本文的 $E$，首先须在所选理论中明确有限分布、对数逼近与比较的编码。随后可研究在保持给定边际估计时，能否使归一化信息量在模型内部无界多个偶数上偏离零。量词复杂度本身不能决定独立性。
+3. #strong[切口三：跳出以 $+1$ 为主角的扁平公理，考察新的几何或跨尺度假设.] 后记与附录 C.1 提及阿代尔空间 [19, 65]、双曲仿射群 $a x + b$ [62, 63] 与一元域 $FF_1$ 纲领 [21, 22]（包括附录 C.8 评述的基于 Strassen 渐近谱与阿代尔定价的算术张量几何前沿探索 [71–73]）。若据此提出附加假设，或借鉴 Tao [12] 的熵递减方法沿覆盖塔分辨率步进建立跨尺度条件熵耗散假设，仍须说明假设在给定算术理论中的表述，以及它如何约束镜像配对。（关于广义步进如何统摄函数空间模型及无穷维素数坐标图景的展开见下文 @sec:prime-coord 节。）
+
+== 广义步进、无穷维素数坐标图景与“补空洞锁相” <sec:prime-coord>
+
+#strong[多维广义步进统摄函数空间，以及累计素数自信息与双边相位.] 将一维的横向步进 $n mapsto n + 1$ 扩展为同时横跨水平位置、纵向覆盖塔分辨率 $w$（及更高局部坐标）的多维广义步进后，广义算术对象沿纵向尺度轴展开的跨尺度投影轨迹 $w mapsto f(w)$ 天然构成函数空间中的一个截面。因此，“以广义步进取代 $+1$ 作为第一性操作”在几何上自然统摄了非标准模型中的函数空间构造路线：普通整数只是这些截面在单一分辨率上的投影点，而函数本身则可视作信息熵沿尺度轴变化的离散或分片表达。另一方面，若为每个素数 $P_k$ 赋予其对数自信息权重 $w_k = ln P_k$，其累计和恰好给出 Chebyshev 第一函数
+$ theta.alt(x) = sum_(p <= x) ln p tilde x $
+（与素数定理等价）。这说明单侧累计的素数自信息在宏观上能够重新恢复 $NN$ 的线性 $+1$ 尺度；但单侧粗粒化熵增 $Delta H$ 会丢失位置相位信息——正如附录 B.3 的拉链错位重排所示，它可以在严格保持单侧素数密度与全部小模边际的同时彻底抹消接触数——因此，单侧熵步进必须与衡量跨镜面相位的双边条件互信息 $hat(I)_w (N)$ 配对使用。
+
+#strong[无穷维正交素数坐标空间与“补空洞零自由度锁相”.] 依据算术基本定理与 Harald Bohr 的无穷多变量对应思想 [75]，每个正整数 $n = product_(k >= 1) P_k^(e_k)$ 均可唯一地双射到无穷维非负整数格点向量 $bold(e) = (e_1, e_2, dots) in NN^(plus.o infinity)$：单位元 $1$ 位于原点 $bold(0)$（第 $0$ 层），素数 $P_1 = 2, P_2 = 3, P_3 = 5, dots$ 是互相正交的单位基向量（构成 $ell^1$ 第 $1$ 球面 $norm(bold(e))_1 = Omega(n) = 1$），半素数 $p q$ 构成第 $2$ 球面（$norm(bold(e))_1 = 2$），Liouville 奇偶函数 $lambda(n) = (-1)^(norm(bold(e))_1)$ 恰好是该无穷维格点上的黑白棋盘着色，而对数高度 $H(bold(e)) = sum_(k >= 1) e_k ln P_k = ln n$ 是一个线性泛函。由此须纠正一个常见直觉上的因果倒置：素数间隙 $(P_(k - 1), P_k)$ 内的合数并非事后对 $P_k - P_(k - 1)$ 的切分，而是由#emph[此前] $k - 1$ 根素数坐标轴生成的格点在一维对数投影 $exp(H(bold(e)))$ 下事先铺满的位置；反过来，每一根新素数坐标轴的权重 $w_k = ln P_k$ 都由 $+1$ 格点上首个未被覆盖的空洞#strong[零自由度锁相]生成。作为对照，Beurling 广义素数系统 [76] 允许自由指定坐标轴权重 $tilde(w)_k$，虽仍保留唯一分解与宏观密度 $N(x) tilde c x$，却丧失了 $+1$ 补空洞锁相刚性，因而可能破坏奇偶平衡乃至制造反相关。在此空间中，二元哥德巴赫猜想可几何地改写为：在补空洞锁相权重向量 $bold(w) = (ln 2, ln 3, ln 5, dots)$ 下，对每个偶数 $N >= 4$，指数对折超曲面
+$ cal(S)_N : quad exp(bold(e) dot bold(w)) + exp(bold(f) dot bold(w)) = N $
+必定至少命中第 $1$ 球面上的一对单位基向量（即 $norm(bold(e))_1 = norm(bold(f))_1 = 1$）。
+
+#strong[“不发生集体闪避反相共振”落回自然数空间的两种具体表现.] 将上述无穷维几何条件投影回标准自然数轴 $NN$，它恰好对应两种彼此等价的具体现象：
+1. #emph[空间位置表现（以 $0$ 为锚点的筛网拒绝围绕 $N\/2$ 全局拉链错齿）]：$NN$ 上的素数与半素数是由以原点 $0$ 为锚点、周期分别为 $2, 3, 5, dots$ 的埃拉托斯特尼筛法定位的，与远处任意指定的中点 $N\/2$ 并无预设相位锁定。所谓“集体闪避”，就是存在某个充分大偶数 $N$，使得 $(1, N\/2)$ 内约 $N \/ (2 ln N)$ 个素数经 $N\/2$ 镜面对折后，百分之百无一例外地落在合数 $N - p$（尤其是与素数共享全部小模同余影子的第 $2$ 球面半素数）之上，围绕 $N\/2$ 拼成一条零缺陷的拉链错齿构型。
+2. #emph[频域波动表现（傅里叶余弧杂波拒绝在 $N$ 处相干反相抵消主项）]：在圆法积分 $sum_(p + q = N) (ln p)(ln q) = integral_0^1 S(alpha)^2 e^(-2 pi i N alpha) dif alpha$ 中，有理数附近的主弧给出正的预测主项 $frak(S)(N) N$（对应无权计数约 $frak(S)(N) N \/ (ln N)^2$）。所谓“集体闪避反相共振”，等价于无理数附近余弧上的高频素数杂波在相位 $e^(-2 pi i N alpha)$ 处发生精密相干聚焦，恰产生幅值为 $-frak(S)(N) N$ 的负尖峰，将正主项精确抵消归零。
+
+== 零密度例外集与空集之隔：定理、假命题与独立公设的三分判据 <sec:trichotomy>
+
+#strong[无条件“零密度例外集”定理与启发式“零概率”的逻辑缺口.] 记哥德巴赫例外偶数集为 $cal(E) = \{N >= 4 : 2 divides N, r(N) = 0\}$。Chudakov、van der Corput 与 Estermann（1937–1938）[29–31] 以及 Montgomery 与 Vaughan（1975）[6] 依托 Parseval 的 $L^2$ 总能量预算，已无条件证明存在常数 $delta > 0$ 使 $|cal(E) inter [1, X]| = O(X^(1 - delta))$，从而例外偶数的渐近密度严格为零：$lim_(X -> infinity) |cal(E) inter [1, X]| \/ (X \/ 2) = 0$（本文命题 F 进一步基于 Salmensuu 定理 [78] 无条件证明，除密度为零的例外集外，完整归一化剩余熵本身亦满足 $hat(I)_(w(N)) (N) -> 0$）。与此同时，在 Cramér–Granville 局部修正随机模型 [23] 下，单个大偶数 $N$ 所有容许余数轨道同时落空的启发式概率约为 $exp(-frak(S)(N) N \/ (2 (ln N)^2))$；结合 $4 times 10^(18)$ 以内的数值验证 [7]，对其余全部偶数求和仍远低于 $10^(-4 times 10^(14))$。然而，对于确定性的离散序列而言，#strong[渐近密度为零（测度为零）并不蕴含集合为空（$cal(E) = emptyset$）]——正如完全平方数或 $2$ 的幂集密度同样为零却含有无穷多个元素。由于缺乏逐点 $L^infinity$ 估计，全局 $L^2$ 能量上限在逻辑上仍留有一条零测度漏洞：余弧杂波能量可能像针状脉冲一样高度聚焦于某个极稀疏的无穷偶数子序列上，附录 A.8 与 B.1 构造的稀疏删除集合正是这一漏洞的人工见证。
+
+#strong[从“零密度”坍缩到“空集”的保结构刚性条件.] 能否把问题归结为“找到一个与自然数集一一映射的集合，使其中上述零概率事件等于空集”？必须强调，仅保持可数基数 $aleph_0$ 的集合论双射 $Phi : NN -> X$ 远不足以完成证明，因为裸双射会彻底抹除加法对折与素因数分解结构。要将零密度例外集真正压坍为 $cal(E) = emptyset$，所需的是一种#strong[保结构（同时忠实传递加法与乘法）的几何嵌入]，使目标空间具备某种#emph[抗尖峰刚性]——例如紧性、谱隙，或某种单调正曲率／能量惩罚机制，迫使任何单点处的完全反相抵消都必须付出无穷大能量代价。
+
+#strong[例外集判据的三分表：严辨“假命题”与“相对独立公设”.] 最后必须纠正一种常见混淆：在标准自然数上证明 $cal(E)(NN) != emptyset$ 绝#emph[不]意味着哥德巴赫猜想是一条公设。只要存在一个标准有限反例 $N_0 in NN$，有限计算便能在 $Q$ 与 `PA` 内直接证出 $not G$；此时若强行将 $G$ 设为公设，公理系统 $T + G$ 将立刻陷入矛盾并触发爆炸原理。@tab:trichotomy 概括了三种结局的精确元数学身份。
+
+#block(breakable: false)[
+#figure(
+  caption: [基于例外偶数集 $cal(E)$ 的哥德巴赫命题三分判据（对比定理、假命题与相对独立公设）。],
+  booktabs-table(
+    columns: (1.45fr, 0.95fr, 2.0fr),
+    header: ([例外集判定结果], [元数学身份], [对公理系统与标准模型的影响]),
+    [标准自然数上证出 $cal(E)(NN) = emptyset$], [#strong[定理（真命题）]], [补空洞锁相已彻底排除反相共振，无需额外公设],
+    [标准自然数上证出 $cal(E)(NN) != emptyset$（存在有限反例 $N_0 in NN$）], [#strong[假命题（被证伪，不可作公设）]], [有限计算即可在 $Q \/ upright("PA")$ 内证出 $not G$；强行设为公设将致系统矛盾爆炸],
+    [给定一致公理 $T$，同时存在 $cal(E)(cal(M)_1) = emptyset$ 与 $cal(E)(cal(M)_2) != emptyset$ 的合法模型], [#strong[相对于 $T$ 的独立公设]], [若 $T supset.eq Q$，反例必位于非标准层 $M_2 without NN$，标准层仍有 $cal(E)(NN) = emptyset$（对 $Pi_3$ 公设 $E$ 则无此坍缩）],
+  ),
+) <tab:trichotomy>
+]
 
 #heading(level: 1, numbering: none)[参考文献]
 
@@ -902,3 +1105,15 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 #bib-item(65)[A. Connes. Trace formula in noncommutative geometry and the zeros of the Riemann zeta function. #emph[Selecta Mathematica (N.S.)] 5 (1999), 29–106. arXiv:math/9811068.]
 #bib-item(66)[L.-K. Hua (华罗庚). #emph[谈谈与蜂房结构有关的数学问题] (On Mathematical Problems Related to the Honeycomb Structure). Science Press (科学出版社), Beijing, 1964.]
 #bib-item(67)[E. Frenkel. #emph[Love and Math: The Heart of Hidden Reality]. Basic Books, New York, 2013 (Chinese transl. by X. Hu, #emph[爱与数学：隐藏在现实核心中的美], CITIC Press, Beijing, 2016).]
+#bib-item(68)[J. C. Shepherdson. A non-standard model for a free variable fragment of number theory. #emph[Bulletin de l'Académie Polonaise des Sciences, Série des Sciences Mathématiques, Astronomiques et Physiques] 12 (1964), 79–86.]
+#bib-item(69)[J. Paris, L. Harrington. A mathematical incompleteness in Peano Arithmetic. In J. Barwise (ed.), #emph[Handbook of Mathematical Logic], North-Holland, Amsterdam, 1977, 1133–1142.]
+#bib-item(70)[R. Kaye. #emph[Models of Peano Arithmetic]. Oxford Logic Guides 15, Clarendon Press / Oxford University Press, Oxford, 1991.]
+#bib-item(71)[V. Strassen. The asymptotic spectrum of tensors. #emph[Journal für die reine und angewandte Mathematik] 384 (1988), 102–152.]
+#bib-item(72)[OpenAI. Euclidean geometry in the asymptotic spectrum of tensors (2026-11-24); Arithmetic tensor geometry, and Adelic comparison for tensors and Hodge filtrations (2026-12-11/12). Unrefereed preprints in #link("https://github.com/openai/math")[github.com/openai/math] (2026).]
+#bib-item(73)[T. Eto. The integers we thought we knew: Arithmetic tensor geometry through the proofs of Alpöge and OpenAI. arXiv:2612.39031 (preprint, 2026).]
+#bib-item(74)[P. Feng. Arithmetic tensor geometry and the cost of sharing information. arXiv:2612.21913 (preprint, 2026).]
+#bib-item(75)[H. Bohr. Über die Bedeutung der Potenzreihen unendlich vieler Variabeln in der Theorie der Dirichletschen Reihen $sum a_n \/ n^s$. #emph[Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-Physikalische Klasse] (1913), 441–488.]
+#bib-item(76)[A. Beurling. Analyse de la loi asymptotique de la distribution des nombres premiers généralisés. I. #emph[Acta Mathematica] 68 (1937), 255–291.]
+#bib-item(77)[D. Biljakovic, M. Kochetov, S. Kuhlmann. #link("https://www.math.uni-konstanz.de/~kuhlmann/downloads/EXP_INT8.pdf")[Primes and irreducibles in truncation integer parts of real closed fields]. In #emph[Logic, Algebra and Arithmetic], Lecture Notes in Logic 26 (2006), 42–64.]
+#bib-item(78)[J. Salmensuu. The Goldbach conjecture with summands in arithmetic progressions. #emph[The Quarterly Journal of Mathematics] 73 (2022), no. 4, 1375–1401. arXiv:2106.00778.]
+#bib-item(79)[H. L. Montgomery, R. C. Vaughan. #emph[Multiplicative Number Theory I. Classical Theory]. Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, Cambridge, 2007.]

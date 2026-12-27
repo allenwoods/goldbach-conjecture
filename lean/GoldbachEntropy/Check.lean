@@ -1,6 +1,7 @@
 import GoldbachEntropy.Basic
 import GoldbachEntropy.Slim
 import GoldbachEntropy.General
+import GoldbachEntropy.Decomp
 
 /-! 打印主要定理依赖的公理。期望只出现 Lean/Mathlib 的标准公理
     `propext`、`Classical.choice`、`Quot.sound`，没有 `sorryAx`，也没有自定义 axiom。 -/
@@ -31,3 +32,9 @@ import GoldbachEntropy.General
 #print axioms GoldbachEntropy.theoremA_star_psi
 #print axioms GoldbachEntropy.theoremA_star
 #print axioms GoldbachEntropy.kl_chain_decomp_2x2
+
+-- 命题 C′ 精确分解、有限 Pinsker 不等式与二元充要条件（Decomp.lean）
+#print axioms GoldbachEntropy.pinsker_finset
+#print axioms GoldbachEntropy.ihat_eq_psi_add_J_add_U
+#print axioms GoldbachEntropy.Uval_le_six_pinsker
+#print axioms GoldbachEntropy.ihat_tendsto_zero_iff
