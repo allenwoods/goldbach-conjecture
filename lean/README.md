@@ -13,12 +13,12 @@
 | `lower_bound_c` | 附录 A.3 | 对一切 c > 0，R·log c + K − c·K ≤ I |
 | `lower_bound_psi`、`ihat_ge_psi` | 定理 A 的不等式 | K·ψ(R/K) ≤ I，即 Î ≥ ψ(R/K) |
 | `no_contact` | 定理 A | 没有接触点时 I ≥ K |
-| `theoremA` | 定理 A | K > 0 且 Î < 1 ⇒ N = p + q，p、q 是与 N 互素的素数（定性存在性；6.2 节的逆函数定量下界未展开） |
-| `EntropyPostulate`、`WeakEntropyPostulate` | 5.2 节 | 熵公设作为 Lean 命题，只作为假设使用 |
+| `theoremA` | 定理 A | K > 0 且 Î < 1 ⇒ N = p + q，p、q 是与 N 互素的素数（定性存在性；正文 4.1 节的逆函数定量下界未展开） |
+| `EntropyPostulate`、`WeakEntropyPostulate` | 正文 3.2 节 | 熵公设作为 Lean 命题，只作为假设使用 |
 | `goldbach_eventually` | 推论 A′ | 熵公设 ⇒ 足够大的偶数都是两素数之和 |
 | `goldbach_of_effective` | 推论 A″ | 有效熵公设 + 计算验证（作为前提）⇒ 完整的哥德巴赫猜想 |
 | `ratio_of_entropy` | 定理 B 第一步 | 熵公设 ⇒ R/K → 1 |
-| `R_mul_card` | 5.2 节 | R·φ(N) = r*(N) |
+| `R_mul_card` | 正文 3.2 节 | R·φ(N) = r*(N) |
 | `theoremB` | 定理 B | 熵公设 + 引理 K（作为前提）⇒ r*(N) ~ S(N)·N/(log N)² |
 | `D2_le_chi2` | 命题 C 上界 | 0 < p, q < 1 时每一片的相对熵 ≤ χ² 表达式（单片形式） |
 
@@ -26,14 +26,14 @@
 
 | Lean 名称 | 论文中的位置 | 内容 |
 |---|---|---|
-| `ihatMinus_le_ihat` | 9.7 节 / A.10 第一步 | 单侧版本 `Î⁻_W(N) ≤ Î_W(N)`（不强于原双侧互信息） |
-| `theoremA_slim1` | 9.7 节 / A.10 第一步 | `W > 0`、`K > 0` 且 `Î⁻_W(N) < 1` ⇒ `N = p + q`（互素素数对） |
-| `witness_N10` | 9.7 节 / A.10 第一步 | `Î₁⁻(10) = 0 < 1 < Î₁(10)`（真实素数上的严格削弱见证） |
-| `K_N_one_pos` | 9.7 节 / A.10 第二步 | 对一切 `N ≥ 3`，不按余数分片（`w = 1`）时 `0 < K₁(N)` 自动成立 |
-| `theoremA_slim2` | 9.7 节 / A.10 第二步 | `N ≥ 3` 且 `Î₁⁻(N) < 1` ⇒ `N = p + q`（无需 `K > 0` 前提与 Siegel–Walfisz） |
-| `unconditioned_headroom` | 9.7 节 / A.10 第二步 | `33/50 ≤ a/b ≤ 1` 且 `0 < b ≤ 1/10` 时，`dMinus a b / b < 1/7` |
-| `slim_hierarchy` | 9.7 节 / A.10 第三步 | `Î₁ < 1 ⇒ Î₁⁻ < 1 ⇒ ψ⁻(R/K₁) < 1` |
-| `minimal_core_iff_goldbach` | 9.7 节 / A.10 第三步 | `ψ⁻(R/K₁) < 1 ↔ ∃ 互素素数 p + q = N`（与哥德巴赫双向等价） |
+| `ihatMinus_le_ihat` | 正文 4.4 节 / A.10 第一步 | 单侧版本 `Î⁻_W(N) ≤ Î_W(N)`（不强于原双侧互信息） |
+| `theoremA_slim1` | 正文 4.4 节 / A.10 第一步 | `W > 0`、`K > 0` 且 `Î⁻_W(N) < 1` ⇒ `N = p + q`（互素素数对） |
+| `witness_N10` | 正文 4.4 节 / A.10 第一步 | `Î₁⁻(10) = 0 < 1 < Î₁(10)`（真实素数上的严格削弱见证） |
+| `K_N_one_pos` | 正文 4.4 节 / A.10 第二步 | 对一切 `N ≥ 3`，不按余数分片（`w = 1`）时 `0 < K₁(N)` 自动成立 |
+| `theoremA_slim2` | 正文 4.4 节 / A.10 第二步 | `N ≥ 3` 且 `Î₁⁻(N) < 1` ⇒ `N = p + q`（无需 `K > 0` 前提与 Siegel–Walfisz） |
+| `unconditioned_headroom` | 正文 4.4 节 / A.10 第二步 | `33/50 ≤ a/b ≤ 1` 且 `0 < b ≤ 1/10` 时，`dMinus a b / b < 1/7` |
+| `slim_hierarchy` | 正文 4.4 节 / A.10 第三步 | `Î₁ < 1 ⇒ Î₁⁻ < 1 ⇒ ψ⁻(R/K₁) < 1` |
+| `minimal_core_iff_goldbach` | 正文 4.4 节 / A.10 第三步 | `ψ⁻(R/K₁) < 1 ↔ ∃ 互素素数 p + q = N`（与哥德巴赫双向等价） |
 
 ## 作为前提写出、没有在 Lean 中检查的
 

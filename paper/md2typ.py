@@ -25,6 +25,7 @@ DM = [
     (r'\sum_t \omega_t\,\psi', r'sum_t omega_t psi(a_t \/ b_t) >= psi(sum_t omega_t a_t \/ b_t) = psi(1/K sum_t P(t) a_t) = psi(R \/ K).'),
     (r'K_w(N)\,\varphi(N) =', r'K_w (N) phi(N) = (1+o(1)) frak(S)_w (N) N/(ln N)^2, \ frak(S)_w (N) = product_(p <= w\ p divides.not N) (1 - 1/(p-1)^2) product_(p divides N) p/(p-1),'),
     (r'\chi^2_t = \delta^2', r'chi_t^2 &= delta^2 (1/(p_t q_t) + 1/(p_t (1-q_t)) + 1/((1-p_t) q_t) + 1/((1-p_t)(1-q_t))) \ &= delta^2/(p_t (1-p_t) q_t (1-q_t)) = (a_t-b_t)^2/(b_t (1-p_t)(1-q_t)).'),
+    (r'D(P_{\xi\eta}', r'D(P_(xi eta) || Q_xi ⊗ Q_eta) = I(xi; eta) + D(P_xi || Q_xi) + D(P_eta || Q_eta).'),
     (r'\hat I_1(N) < 1 \;\Longrightarrow\;', r'hat(I)_1 (N) < 1 quad ==> quad hat(I)_1^(-) (N) < 1 quad ==> quad psi^(-) ((R(N))/(K_1 (N))) < 1 quad <==> quad r^* (N) > 0 .'),
 ]
 CHAIN = '#align(center)[HL-AP（猜想） $==>$ 熵公设 E $==>$ 二元 Hardy–Littlewood 渐近公式 $==>$ 足够大的偶数的哥德巴赫]'
@@ -136,9 +137,9 @@ def convert(block_lines):
             out.append(m.group(1) + dmath(m.group(2)))
             i += 1
             continue
-        m = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)', s)
+        m = re.match(r'^!\[([^\]]*)\]\(([^)]+)\)(\{width=([0-9]+%)\})?', s)
         if m:
-            out.append(f'#figure(image("{m.group(2)}", width: 100%))')
+            out.append(f'#figure(image("{m.group(2)}", width: {m.group(4) or "100%"}))')
             i += 1
             continue
         if s == '---':
@@ -190,7 +191,7 @@ preamble = r'''#set document(title: "An Extremely Stupid Proof of the Goldbach C
   #v(0.8em)
   #text(size: 11pt)[林懿伦（与 Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini 协作完成）]
   #v(0.2em)
-  #text(size: 9.5pt, fill: luma(90))[2026 年 12 月 26 日 · 初稿]
+  #text(size: 9.5pt, fill: luma(90))[2026 年 12 月 27 日 · 第二稿]
 ]
 #v(0.6em)
 '''

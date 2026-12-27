@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="700" height="470" viewBox="0 0 700 470" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <rect width="700" height="470" fill="white"/>
-<text x="20" y="28" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 7　两条放宽轴：能拿来平均的自由度 × 对颜色的容忍（本文的整理）</text>
+<text x="20" y="28" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 8　两条放宽轴：能拿来平均的自由度 × 对颜色的容忍（本文的整理）</text>
 <defs><marker id="ax7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#333"/></marker></defs>
 <line x1="110" y1="380" x2="670" y2="380" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>
 <line x1="110" y1="380" x2="110" y2="60" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>
@@ -19,7 +19,7 @@
 <text x="622.5" y="342.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">三素数</text>
 <text x="622.5" y="360.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">多一个变量 r</text>
 <rect x="118" y="230" width="190" height="54" rx="7" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
-<text x="213.0" y="254.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">1 + 1.745928 / 1 + 1.9</text>
+<text x="213.0" y="254.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">1 + 1.70 / 1 + 1.9（预印本）</text>
 <text x="213.0" y="272.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">另一边可为 rq，r ≤ q^(a-1)</text>
 <rect x="118" y="142" width="190" height="54" rx="7" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
 <text x="213.0" y="166.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">1 + 1.99681（GRH 下）</text>
