@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="639" height="310" viewBox="0 0 639 310" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <rect width="639" height="310" fill="white"/>
-<text x="20" y="28" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 2　镜子与接触点（以 N = 50 为例）</text>
+<text x="20" y="28" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 3　镜子与接触点（以 N = 50 为例）</text>
 <text x="20" y="52" font-size="13" text-anchor="start" fill="#222" font-weight="normal">上排：n 是素数的位置；下排：镜子另一侧 N - n 是素数的位置</text>
 <rect x="35.5" y="98" width="9" height="24" fill="#f5d7d3"/>
 <rect x="35.5" y="178" width="9" height="24" fill="#d6e4f0"/>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="699" height="270" viewBox="0 0 699 270" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <rect width="699" height="270" fill="white"/>
-<text x="20" y="28" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 3　给每个点上色：奇偶障碍长什么样</text>
+<text x="20" y="28" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 4　给每个点上色：奇偶障碍长什么样</text>
 <text x="20" y="60" font-size="13" text-anchor="start" fill="#222" font-weight="normal">上排：真实的数，按素因子个数的奇偶上色（红 = 奇数个，蓝 = 偶数个）；素数全是红色</text>
 <circle cx="51" cy="90" r="5" fill="#c0392b"/>
 <circle cx="62" cy="90" r="5" fill="#c0392b"/>

@@ -26,7 +26,7 @@ def ring(y,k,label,col):
         s+=f'<ellipse cx="{cx}" cy="{y-dy}" rx="110" ry="18" fill="none" stroke="{col}" stroke-width="2"/>\n'
     s+=T(cx+130,y-3*(k-1)-0,label,13)
     return s
-b+=T(20,30,"图 1　圆的覆盖塔：不先定义整数，整数和素数自己冒出来",16,weight="bold")
+b+=T(20,30,"图 2　圆的覆盖塔：不先定义整数，整数和素数自己冒出来",16,weight="bold")
 b+=ring(400,1,"底层：一个圆（不需要数）","#333")
 b+=ring(320,2,"绕 2 圈盖住它（不可分解 → “素数” 2）","#c0392b")
 b+=ring(240,3,"绕 3 圈盖住它（不可分解 → “素数” 3）","#c0392b")
@@ -48,7 +48,7 @@ svg("fig1-tower.svg",640,490,b)
 
 # ---------- fig2: mirror & contact ----------
 N=50; x0=40; dx=11; W=x0*2+dx*(N-1)
-b=T(20,28,f"图 2　镜子与接触点（以 N = {N} 为例）",16,weight="bold")
+b=T(20,28,f"图 3　镜子与接触点（以 N = {N} 为例）",16,weight="bold")
 yA,yB=110,190
 b+=T(20,yA-58,"上排：n 是素数的位置；下排：镜子另一侧 N − n 是素数的位置",13)
 # thickened bands: coprime to 30
@@ -80,7 +80,7 @@ b+=T(20,yB+100,"浅色底的上下重叠 = 不上色的接触面，它只用局�
 svg("fig2-mirror.svg",W+20,yB+120,b)
 
 # ---------- fig3: colours ----------
-b=T(20,28,"图 3　给每个点上色：奇偶障碍长什么样",16,weight="bold")
+b=T(20,28,"图 4　给每个点上色：奇偶障碍长什么样",16,weight="bold")
 y1,y2=90,170
 b+=T(20,y1-30,"上排：真实的数，按素因子个数的奇偶上色（红 = 奇数个，蓝 = 偶数个）；素数全是红色",13)
 for n in range(2,N):
@@ -101,7 +101,7 @@ svg("fig3-colour.svg",W+80,y2+100,b)
 # ---------- fig4: phi curve ----------
 Wd,Ht=640,380; ox,oy=70,320; sx,sy=200,220
 def P(x,y): return (ox+x*sx, oy-y*sy)
-b=T(20,28,"图 4　为什么“信息量小于 1”就够了",16,weight="bold")
+b=T(20,28,"图 6　为什么“信息量小于 1”就够了",16,weight="bold")
 b+=f'<line x1="{ox}" y1="{oy}" x2="{ox+2.6*sx}" y2="{oy}" stroke="#333"/>\n<line x1="{ox}" y1="{oy}" x2="{ox}" y2="{oy-1.2*sy}" stroke="#333"/>\n'
 pts=[]
 for i in range(0,261):
@@ -239,7 +239,7 @@ b='<defs>\n'
 for mid,col in [("ag","#27ae60"),("ar","#c0392b"),("am","#7f8c8d")]:
     b+=f'<marker id="{mid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="{col}"/></marker>\n'
 b+='</defs>\n'
-b+=T(20,27,"图 6　把公设削弱到最小，以及四个放宽方向",15.5,weight="bold")
+b+=T(20,27,"图 7　把公设削弱到最小，以及四个放宽方向",15.5,weight="bold")
 
 # Left panel (a): Three-step weakening
 b+='<rect x="18" y="42" width="302" height="292" rx="7" fill="#fafbfc" stroke="#d5dbe0" stroke-width="1.2"/>\n'
@@ -344,19 +344,19 @@ b+=T(382,227,"双线性估计",7.8,"middle","#2471a3","bold")
 def pill(x,y,w,txt_s,col,bg):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="19" rx="9.5" fill="{bg}" stroke="{col}" stroke-width="1"/>\n'
             +T(x+w/2,y+12.8,txt_s,7.8,"middle",col,"bold"))
-b+=pill(cx+10,127,92,"反例 8.1 稀疏删除","#d35400","#fdf2e9")
-b+=pill(526,246,118,"反例 8.3/8.4 假权重","#c0392b","#fdedec")
-b+=pill(344,246,98,"反例 8.2 低次 t²+t","#2471a3","#eaf2f8")
+b+=pill(cx+10,127,92,"反例 B.1 稀疏删除","#d35400","#fdf2e9")
+b+=pill(526,246,118,"反例 B.3/B.4 假权重","#c0392b","#fdedec")
+b+=pill(344,246,98,"反例 B.2 低次 t²+t","#2471a3","#eaf2f8")
 
 b+=T(20,358,"读法：(a) 去掉多余的上界和余数分片后，最弱版本与哥德巴赫本身等价；",12.5)
-b+=T(20,378,"(b) 方向一被 8.1 排除，方向二、三被 8.3–8.4 排除；跨过奇偶障碍需要方向四里的双线性估计。",12.5)
+b+=T(20,378,"(b) 方向一被反例 B.1 排除，方向二、三被 B.3–B.4 排除；跨过奇偶障碍需要方向四里的双线性估计。",12.5)
 svg("fig6-slim-compass.svg",680,390,b)
 print("ok")
 
 # ---------- fig7: two axes (averaging freedom x colour tolerance) ----------
 Wd,Ht=700,470
 ox,oy=110,380   # origin
-b=T(20,28,"图 7　两条放宽轴：能拿来平均的自由度 × 对颜色的容忍（本文的整理）",16,weight="bold")
+b=T(20,28,"图 8　两条放宽轴：能拿来平均的自由度 × 对颜色的容忍（本文的整理）",16,weight="bold")
 b+='<defs><marker id="ax7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#333"/></marker></defs>\n'
 b+=f'<line x1="{ox}" y1="{oy}" x2="{Wd-30}" y2="{oy}" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>\n'
 b+=f'<line x1="{ox}" y1="{oy}" x2="{ox}" y2="60" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>\n'
@@ -374,7 +374,7 @@ b+=box(ox+180,oy-62,120,54,"Linnik 型","p + q + K 个 2 的幂","#e8f6f3","#16a
 b+=box(ox+315,oy-62,125,54,"几乎所有 N","对 N 平均；MRT 短区间","#e8f6f3","#16a085")
 b+=box(ox+455,oy-62,115,54,"三素数","多一个变量 r","#e8f6f3","#16a085")
 # vertical axis results
-b+=box(ox+8,oy-150,190,54,"1 + 1.745928 / 1 + 1.9","另一边可为 rq，r ≤ q^(a−1)","#fef5e7","#d68910")
+b+=box(ox+8,oy-150,190,54,"1 + 1.70 / 1 + 1.9（预印本）","另一边可为 rq，r ≤ q^(a−1)","#fef5e7","#d68910")
 b+=box(ox+8,oy-238,190,54,"1 + 1.99681（GRH 下）","公众号文章，未经同行评审","#fef5e7","#d68910")
 b+=box(ox+8,oy-318,190,54,"陈景润 1 + 2","另一边：素数或两素数之积","#fef5e7","#d68910")
 # arrows hint
@@ -383,3 +383,54 @@ b+=T(ox+250,oy-180,"能“看见颜色”又不需要平均的估计，",12,fill
 b+=T(ox+250,oy-160,"正是熵公设直接假设的东西。",12,fill="#555")
 b+=T(20,Ht-12,"注：纵轴上越往下越接近哥德巴赫（a 越小，另一边的两个素因子越悬殊；a = 1 就是哥德巴赫），但只要 a > 1，另一边仍然允许蓝色的数。",11,fill="#555")
 svg("fig7-two-axes.svg",Wd,Ht,b)
+
+# ---------- fig0: overview (postulate tree + coordinate system) ----------
+Wd,Ht=780,450
+b=T(20,28,"图 1　全文总图：公设树（左）与以公设为原点的坐标系（右）",16,weight="bold")
+b+='<defs><marker id="a0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#555"/></marker></defs>\n'
+def bx0(x,y,w,h,l1,l2,fill,stroke,s1=11.5,s2=9.6,c1="#222"):
+    s=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>\n'
+    if l2:
+        s+=T(x+w/2,y+h/2-3,l1,s1,"middle",c1,"bold")+T(x+w/2,y+h/2+12,l2,s2,"middle","#444")
+    else:
+        s+=T(x+w/2,y+h/2+4,l1,s1,"middle",c1,"bold")
+    return s
+def ar(x1,y1,x2,y2,dash=False):
+    d=' stroke-dasharray="4 3"' if dash else ''
+    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#555" stroke-width="1.3"{d} marker-end="url(#a0)"/>\n'
+# panel (a)
+b+='<rect x="14" y="42" width="410" height="372" rx="7" fill="#fafbfc" stroke="#d5dbe0"/>\n'
+b+=T(26,62,"(a) 公设树：哥德巴赫是派生的，不是本源的",11.5,weight="bold",fill="#2c3e50")
+b+=bx0(44,74,350,44,"根：耦合公设族（简单版）","平移和镜像不携带乘法信息，余数可见的部分除外","#fef9e7","#b7950b")
+b+=T(410,132,"Π₃ 模式",9.5,"end","#7d6608")
+xs=[30,128,226,324]; labs=[("熵公设 E","镜像 n ↔ N−n"),("孪生","(n, n+2)"),("k 元组","(n+h₁,…,n+h_k)"),("Bateman–Horn","多项式；Ulam 螺旋")]
+for i,(x,(l1,l2)) in enumerate(zip(xs,labs)):
+    hl=(i==0)
+    b+=ar(219,118,x+44,146)
+    b+=bx0(x,148,88,42,l1,l2,"#fdedec" if hl else "#fff","#c0392b" if hl else "#999",10.5,8.2,"#c0392b" if hl else "#222")
+b+=T(410,228,"各枝都是 Π₃；定理 A* 对每一枝都成立",9.2,"end",fill="#555")
+b+=bx0(30,250,140,40,"定理 B","Hardy–Littlewood 渐近公式","#fff","#999",10.5,8.6)
+b+=ar(74,190,90,248)
+b+=bx0(190,250,150,40,"命题 E：削到最弱","ψ⁻(R/K) < 1 ⇔ r*(N) > 0","#fff","#999",10.5,8.6)
+b+=ar(74,190,250,248)
+b+=bx0(190,328,150,44,"叶：哥德巴赫猜想","Π₁ 陈述","#fdecea","#c0392b",11.5,9.4,"#c0392b")
+b+=ar(265,290,265,326)
+b+=bx0(30,328,140,44,"HL-AP（猜想）","命题 D：推出熵公设 E","#f4f6f6","#999",10.5,8.6)
+b+=ar(100,328,60,192,True)
+b+=T(26,400,"定理 A：E′ ⇒ 足够大的偶数都是两素数之和（对任何集合成立）",9.4,fill="#555")
+# panel (b)
+X0=440
+b+=f'<rect x="{X0}" y="42" width="326" height="372" rx="7" fill="#fafbfc" stroke="#d5dbe0"/>\n'
+b+=T(X0+12,62,"(b) 坐标系：已知结果各放宽一条要求",11.5,weight="bold",fill="#2c3e50")
+cx,cy=X0+163,232
+b+=bx0(cx-62,cy-26,124,52,"原点：熵公设","每个 N · 真素数 · 镜像","#fdedec","#c0392b",11,8.8,"#c0392b")
+b+=ar(cx,cy-26,cx,138); b+=ar(cx,cy+26,cx,322); b+=ar(cx+62,cy,X0+254,cy); b+=ar(cx-62,cy,X0+72,cy)
+b+=bx0(cx-120,82,240,54,"方向一：取平均 / 多加变量","几乎所有 N · 三素数 · Tao(2016)","#fff","#27ae60",10.5,8.8,"#1e8449")
+b+=bx0(cx-120,322,240,52,"方向三：只控制单侧分布","SW → BV → GRH → EH","#fff","#27ae60",10.5,8.8,"#1e8449")
+b+=bx0(X0+256,cy-34,64,68,"方向二","","#fff","#27ae60",10,8,"#1e8449")
+b+=T(X0+288,cy+14,"陈氏 1+2",8.2,"middle","#444")
+b+=bx0(X0+6,cy-34,64,68,"方向四","","#fff","#27ae60",10,8,"#1e8449")
+b+=T(X0+38,cy+14,"函数域等",8.2,"middle","#444")
+b+=T(X0+163,394,"反例检验：稀疏删除集合挡住方向一；",9.2,"middle","#555")
+b+=T(X0+163,408,"Selberg 假权重挡住方向二、三；t²+t 挡住方向四的低处",9.2,"middle","#555")
+svg("fig0-overview.svg",Wd,Ht,b)
