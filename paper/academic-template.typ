@@ -353,8 +353,8 @@
 // Bibliography helper with hanging indent
 #let bib-item(n, body) = block(
   width: 100%,
-  above: 0.34em,
-  below: 0.34em,
+  above: 0.26em,
+  below: 0.26em,
   breakable: false,
 )[
   #set par(first-line-indent: 0em, hanging-indent: 2.3em, leading: 0.68em, justify: true)
