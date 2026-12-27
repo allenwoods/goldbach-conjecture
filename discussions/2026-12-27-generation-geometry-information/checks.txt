@@ -1,0 +1,6 @@
+Fourier coefficients and reflection: 96 even targets, 19 mod-5 differences OK
+Truncated singular sums: 250 even targets, all cutoffs 1..120 OK
+N         K     min(T)   mean(b)      C2
+10000     4     310      0.035932750  7/64
+100000    7     1754     0.006278279  99/2401
+1000000   14    11460    0.005153038  211/19208
