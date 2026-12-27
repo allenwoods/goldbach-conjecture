@@ -23,8 +23,8 @@
 
 ### 论文与非数学专业导读
 
-- **[PDF 成稿](paper/extremely-stupid-proof.pdf)**（43 页，含中英文摘要、MSC 2020 `11P32, 94A17, 11N36, 03F30`、三线表、编号公式、8 幅示意图、独立分页后记与附录 A–H 及 79 条核实文献）
-  - **推荐入口（非数学专业 / 跨领域读者）**：可直接从 **附录 G（PDF 第 36–38 页）** 开始阅读，其中包含全文通俗导读（TL;DR）及 15 个核心概念的科普释义；将加乘独立或哥德巴赫猜想证为相对独立公设的三步模型论路线图、广义步进与无穷维素数坐标图景及“零密度例外集对空集”三分判据见 **附录 H（PDF 第 39–41 页）**。
+- **[PDF 成稿](paper/extremely-stupid-proof.pdf)**（47 页，含中英文摘要、MSC 2020 `11P32, 94A17, 11N36, 03F30`、三线表、编号公式、8 幅示意图、独立分页后记与附录 A–I 及 83 条核实文献；这套结合覆盖塔投影、反射对合与 KL/Rényi 剩余散度的统一框架简称为**剩余熵几何** / *Residual Entropy Geometry*）
+  - **推荐入口（非数学专业 / 跨领域读者）**：可直接从 **附录 G（PDF 第 36–38 页）** 开始阅读，其中包含全文通俗导读（TL;DR）及 15 个核心概念的科普释义；将加乘独立或哥德巴赫猜想证为相对独立公设的三步模型论路线图、广义步进与无穷维素数坐标图景及“零密度例外集对空集”三分判据见 **附录 H（PDF 第 39–41 页）**；汇集 PR #6–#8 与推广版多轨道 Siegel 零点双抵消、二次稀疏序列无条件全熵渐近（含 $N = 2m^2$ 与素数平方邻域）的 **《剩余熵几何框架的潜力》** 见 **附录 I（PDF 第 42–45 页）**。
 - **[论文主文件](paper/extremely-stupid-proof.typ)**（基于自包含模板 [paper/academic-template.typ](paper/academic-template.typ)）
 - 编译命令（需 Noto Serif CJK SC 与 Noto Sans CJK SC 字体）：
   ```bash
@@ -33,12 +33,13 @@
 
 ### Lean 4 形式化验证
 
-见 [Lean 4 形式化说明](lean/README.md)（**Lean 4.37.1 + Mathlib v4.37.1**，`lake build` 通过，**零 `sorry`、零自定义公理**；`Check.lean` 打印审计的 26 条核心定理仅依赖 `[propext, Classical.choice, Quot.sound]`）：
+见 [Lean 4 形式化说明](lean/README.md)（**Lean 4.37.1 + Mathlib v4.37.1**，`lake build` 通过，**零 `sorry`、零自定义公理**；`Check.lean` 打印审计的 40 条核心定理仅依赖 `[propext, Classical.choice, Quot.sound]`）：
 
 - `lean/GoldbachEntropy/Basic.lean`：核心下界、定理 A、推论 A′/A″、定理 B（以引理 K 为显式前提）与命题 C 单片 $\chi^2$ 上界。
 - `lean/GoldbachEntropy/Slim.lean`：命题 E（公设的三步极小化、$N = 10$ 严格削弱见证及最小核心与约化表示存在性的双向等价）。
 - `lean/GoldbachEntropy/General.lean`：一般 $k$ 分量构型上的定理 A\*（两格数据处理不等式、相对熵下界、存在性、渐近稳定性）与单片 $2 \times 2$ 相对熵链式分解。
 - `lean/GoldbachEntropy/Decomp.lean`：命题 C′（初等无微积分有限分布 Pinsker 不等式、总量–分布精确分解 $\hat{I} = \psi(s) + J + U$、余项上界与二元渐近充要条件）。
+- `lean/GoldbachEntropy/MultiOrbit.lean`：附录 I（14 条核心定理：CRT 单位群切片分解、反射相位与实二次特征无关性、零均值双/三项精确抵消、理想与经验参照 KL 桥接、模 5 与多轨道夹逼、初等 Hölder–Rényi 碰撞熵转移、无进位数字和唯一性、反射奇投影–Bhattacharyya 恒等式、素数坐标扩维相对熵与异常传播矛盾）。
 
 ```bash
 cd lean
@@ -49,6 +50,7 @@ lake build
 ### 数值计算与绘图脚本
 
 - `python3 paper/check_kl_converse.py`（纯 Python 标准库）复核第 6.3 节的三变量反例。固定边际、保持三者同时发生的概率不变，所有格的相对误差趋零，归一化相对熵仍可趋于 $1/2$。
+- `python3 paper/check_multiorbit.py`（纯 Python 标准库）复核附录 I 的 $W \mid N$ 双/三项抵消（14,896 组）、任意偶数 $1 \times 1$ 常性与奇异级数分组恒等式（37,680 + 150 组）、三重表出与截断奇异级数正下界、牛顿幂和无进位碰撞概率以及 $N = 2m^2$ 与 $10^6 + 2p^2$ 两类二次稀疏族数值统计。
 - `paper/compute_info.py`（可选 `numpy`，无 `numpy` 时自动回退至纯 Python 标准库）：计算指定偶数 $N$ 与分辨率 $w$ 下的归一化剩余信息量 $\hat{I}_w(N)$ 及其命题 C′ 精确分解（$\psi(s), J, U$）；`--diagnose` 模式额外运行 $N = 10^6$ 变模数分解与反射对称固定边际随机置换基线校准。
   ```bash
   python3 paper/compute_info.py 1000000 1000002 10000000 30030000
@@ -83,8 +85,8 @@ This repository collects the paper, Lean 4 formal proofs, reproducible numerical
 
 ### Paper & Non-Specialist Guide
 
-- **[PDF Paper](paper/extremely-stupid-proof.pdf)** (43 pages; bilingual abstracts, MSC 2020 `11P32, 94A17, 11N36, 03F30`, booktabs tables, numbered equations, 8 vector figures, independently paginated Postscript and Appendices A–H, and 79 verified references; written in Chinese with an English abstract and bilingual title/subtitle).
-  - **Recommended entry point for non-specialists**: Start with **Appendix G (pp. 36–38)** for a plain-language TL;DR and conceptual glossary covering 15 core mathematical terms. For the three-step model-theoretic independence roadmap, generalized stepping / infinite-dimensional prime coordinate picture, and the density-zero vs. empty-set trichotomy, see **Appendix H (pp. 39–41)**.
+- **[PDF Paper](paper/extremely-stupid-proof.pdf)** (47 pages; bilingual abstracts, MSC 2020 `11P32, 94A17, 11N36, 03F30`, booktabs tables, numbered equations, 8 vector figures, independently paginated Postscript and Appendices A–I, and 83 verified references; written in Chinese with an English abstract and bilingual title/subtitle; the unified framework combining covering-tower projection, reflection involution, and KL/Rényi residual divergence is abbreviated as **Residual Entropy Geometry** / *剩余熵几何*).
+  - **Recommended entry point for non-specialists**: Start with **Appendix G (pp. 36–38)** for a plain-language TL;DR and conceptual glossary covering 15 core mathematical terms. For the three-step model-theoretic independence roadmap, generalized stepping / infinite-dimensional prime coordinate picture, and the density-zero vs. empty-set trichotomy, see **Appendix H (pp. 39–41)**. For **Appendix I (pp. 42–45)** (*Potential of the Residual Entropy Geometry Framework*), synthesizing PRs #6–#8 together with generalized multi-orbit Siegel-zero double cancellation and unconditional full-entropy convergence on sparse quadratic families ($N = 2m^2$ and prime-square neighborhoods $N_0 + 2p^2$), see pp. 42–45.
 - **[Main Typst Source](paper/extremely-stupid-proof.typ)** (using the self-contained template [paper/academic-template.typ](paper/academic-template.typ))
 - Build command (requires Noto Serif CJK SC and Noto Sans CJK SC fonts):
   ```bash
@@ -93,12 +95,13 @@ This repository collects the paper, Lean 4 formal proofs, reproducible numerical
 
 ### Lean 4 Formal Verification
 
-See [lean/README.md](lean/README.md) (**Lean 4.37.1 + Mathlib v4.37.1**; `lake build` succeeds with **no `sorry` and no custom axioms**—all 26 audited theorems in `Check.lean` depend only on `[propext, Classical.choice, Quot.sound]`):
+See [lean/README.md](lean/README.md) (**Lean 4.37.1 + Mathlib v4.37.1**; `lake build` succeeds with **no `sorry` and no custom axioms**—all 40 audited theorems in `Check.lean` depend only on `[propext, Classical.choice, Quot.sound]`):
 
 - `lean/GoldbachEntropy/Basic.lean`: Core inequalities, Theorem A, Corollaries A′/A″, Theorem B (conditional on Lemma K), and the cellwise $\chi^2$ bound of Proposition C.
 - `lean/GoldbachEntropy/Slim.lean`: Proposition E (three-step minimization, the $N = 10$ strict-weakening witness, and equivalence of the minimal core to a representation by distinct primes).
 - `lean/GoldbachEntropy/General.lean`: Theorem A\* for arbitrary $k$-tuple configurations (two-cell DPI, relative-entropy lower bound, existence, asymptotic stability) and the cellwise $2 \times 2$ KL chain decomposition.
 - `lean/GoldbachEntropy/Decomp.lean`: Proposition C′ (elementary calculus-free finite Pinsker inequality, exact decomposition $\hat{I} = \psi(s) + J + U$, remainder bound, and asymptotic binary converse).
+- `lean/GoldbachEntropy/MultiOrbit.lean`: Appendix I (14 core theorems: CRT unit-slice factorization, reflection phase and quadratic-character invariance, zero-mean double/triple cancellation, ideal-vs-empirical KL bridge, mod-5 and multi-orbit sandwiches, elementary Hölder–Rényi collision-entropy transfer, no-carry base-$b$ digit uniqueness, reflection odd-projection–Bhattacharyya identity, prime-coordinate expansion KL, and anomaly-propagation contradiction).
 
 ```bash
 cd lean
@@ -109,6 +112,7 @@ lake build
 ### Reproducible Scripts & Figures
 
 - `python3 paper/check_kl_converse.py` (standard library) checks the three-variable example in §6.3. The marginals and triple count are exact, yet the normalized divergence can approach $1/2$ even as all relative cell errors vanish.
+- `python3 paper/check_multiorbit.py` (standard library) verifies Appendix I's $W \mid N$ double/triple cancellation (14,896 checks), arbitrary-even $1 \times 1$ constancy and grouped singular-series identities (37,680 + 150 checks), three-representation identity and truncated singular-series lower bound, base-$hp$ Newton power-sum no-carry collision probabilities, and sparse quadratic family diagnostics ($N = 2m^2$ and $10^6 + 2p^2$).
 - `paper/compute_info.py` (uses `numpy` if available, with automatic pure-Python stdlib fallback): Computes normalized residual information $\hat{I}_w(N)$ and its exact Proposition C′ decomposition ($\psi(s), J, U$); `--diagnose` runs the multi-modulus decomposition at $N = 10^6$ calibrated against a reflection-symmetric margin-preserving random permutation baseline.
   ```bash
   python3 paper/compute_info.py 1000000 1000002 10000000 30030000
