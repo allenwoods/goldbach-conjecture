@@ -74,6 +74,18 @@
 | `primeCoord_expansion_kl` | 附录 I.1 | 素数坐标扩维相对熵代价 `D(P_{k,s} ‖ P_{k+1,s}) = −log(1 − q)` |
 | `anomaly_propagation_contradiction` | 附录 I.5 | 邻域平均反三角不等式与 Markov 异常传播矛盾 |
 
+## 已检查的格林对偶、缺额转移与奇偶切换停机族（`GoldbachEntropy/Grimm.lean`，附录 I.6）
+
+| Lean 名称 | 论文中的位置 | 内容 |
+|---|---|---|
+| `grimm_three_consecutive` | 附录 I.6 | 标准自然数上三项格林句 `D₃`（对照 Shepherdson `IOpen` 模型中的失败） |
+| `grimm_fiber_entropy_sandwich` | 命题 I.3 | 条件解码熵双侧夹逼 `2d / |X| ≤ H₂(U \| f(U)) ≤ (d + 1) log₂(d + 1) / |X|` |
+| `grimm_zero_deficiency_of_entropy_lt` | 命题 I.3 | 离散跳变阈值：`H₂(U \| f(U)) < 2 / |X|` ⇒ 亏空归零且赋值单射 |
+| `deficiency_transfer_bound` | 命题 I.3 | 跨空间标签变换匹配损耗界 `|M_A| ≤ |M_B| + s + t` |
+| `no_linear_bound_add_by_mul` | 附录 I.6 | `d_+(1, p) = p − 1` 与 `d_×(1, p) = 1` 无线性互控上界 |
+| `halting_sumset_all_even_of_none` | 附录 I.6 | 未停机情形（`h = none`）下 `A_e + A_e` 覆盖全部偶数 `≥ 4` |
+| `halting_sumset_exact_missing` | 附录 I.6 | 停机情形（`h = some h₀`）下 `A_e + A_e` 精确遗漏 `{4h₀ − 2, 4h₀}` |
+
 ## 作为前提写出、没有在 Lean 中检查的
 
 - **引理 K**（附录 A.4）：预测接触率的渐近公式，证明需要 Siegel–Walfisz 定理，Mathlib 中没有。`theoremB` 把它作为假设 `hLemmaK`。
@@ -82,7 +94,7 @@
 
 ## 没有形式化的
 
-命题 D（HL-AP ⇒ 熵公设）、命题 F（依赖 Salmensuu 定理 1.4 与 Siegel–Walfisz 定理的几乎所有偶数无条件熵渐近）、稀疏删除集合（附录 A.8）、Î(N) < 1 的可判定性（附录 A.9）、附录 I 的解析主/次弧积分与数值表。
+命题 D（HL-AP ⇒ 熵公设）、命题 F（依赖 Salmensuu 定理 1.4 与 Siegel–Walfisz 定理的几乎所有偶数无条件熵渐近）、稀疏删除集合（附录 A.8）、Î(N) < 1 的可判定性（附录 A.9）、附录 I 的解析主/次弧积分与数值表、Ramachandra–Shorey–Tijdeman 定理（附录 I.6）与 Cook–Reckhow 形式系统下的有限截断证明长度跨空间转换界。
 
 ## 与论文定义的细微差别
 

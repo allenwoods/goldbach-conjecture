@@ -3,6 +3,7 @@ import GoldbachEntropy.Slim
 import GoldbachEntropy.General
 import GoldbachEntropy.Decomp
 import GoldbachEntropy.MultiOrbit
+import GoldbachEntropy.Grimm
 
 /-! 打印主要定理依赖的公理。期望只出现 Lean/Mathlib 的标准公理
     `propext`、`Classical.choice`、`Quot.sound`，没有 `sorryAx`，也没有自定义 axiom。 -/
@@ -55,3 +56,12 @@ import GoldbachEntropy.MultiOrbit
 #print axioms GoldbachEntropy.reflection_bhattacharyya_id
 #print axioms GoldbachEntropy.primeCoord_expansion_kl
 #print axioms GoldbachEntropy.anomaly_propagation_contradiction
+
+-- 附录 I.6 格林对偶、解码熵夹逼、缺额转移与奇偶切换停机族（Grimm.lean）
+#print axioms GoldbachEntropy.grimm_three_consecutive
+#print axioms GoldbachEntropy.grimm_fiber_entropy_sandwich
+#print axioms GoldbachEntropy.grimm_zero_deficiency_of_entropy_lt
+#print axioms GoldbachEntropy.deficiency_transfer_bound
+#print axioms GoldbachEntropy.no_linear_bound_add_by_mul
+#print axioms GoldbachEntropy.halting_sumset_all_even_of_none
+#print axioms GoldbachEntropy.halting_sumset_exact_missing

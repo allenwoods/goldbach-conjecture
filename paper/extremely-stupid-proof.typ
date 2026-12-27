@@ -818,20 +818,26 @@ Green 与 Tao（2008）[14] 证明素数含任意长等差数列的方法论与�
 
 = Lean 4 形式化验证审计 <app:lean>
 
-开源仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）中的 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,261 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 40 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`（其中 `baseEval_eq_iff` 仅需 `propext`）。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
+#[
+#set text(size: 9.7pt)
+#set par(spacing: 0.45em, leading: 0.60em)
+#set list(spacing: 0.22em)
+开源仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）中的 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,263 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 47 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`（其中 `baseEval_eq_iff` 仅需 `propext`）。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
 
 各模块形式化范围如下（完整定理名对照表见 `lean/README.md`）：
 - #strong[`GoldbachEntropy/Basic.lean`：] 检查了核心不等式 `lower_bound_c`、`lower_bound_psi`、`ihat_ge_psi` 与 `no_contact`；数论实例定理 A（`theoremA`，定性存在性，正文利用逆函数 $x(hat(I))$ 给出的定量表示数下界未单独展开）；推论 A′ 与 A″（`goldbach_eventually`、`goldbach_of_effective`）；定理 B 第一步（`ratio_of_entropy`）、`R_mul_card` 与条件于引理 K 的 `theoremB`（结论表述为 $r^*(N)$，距 $r(N)$ 的 $0$ 或 $1$ 差值未展开）；以及命题 C 的单片 $chi^2$ 上界（`D2_le_chi2`，求和形式未单独展开）。
 - #strong[`GoldbachEntropy/Slim.lean`（命题 E）：] 完整检查了单侧散度削弱 `ihatMinus_le_ihat`、`theoremA_slim1`、严格削弱见证 `witness_N10`（$hat(I)_1^(-) (10) = 0 < 1 < hat(I)_1 (10)$）、无条件正性 `K_N_one_pos`（$N >= 3$）、无分片定理 `theoremA_slim2`、$1 \/ 7$ 预算余量界 `unconditioned_headroom`、削弱链 `slim_hierarchy` 与约化表示的双向等价 `minimal_core_iff_goldbach`。
 - #strong[`GoldbachEntropy/General.lean`（定理 A\* 与链式分解）：] 完整检查了有限空间两格合并数据处理不等式 `dBin_le_klDiv`、一般分片下界 `ihat_gen_ge_psi` 与渐近比值稳定性 `ratio_tendsto_one_gen`、任意 $k$ 分量构型上的定量下界 `theoremA_star_psi` 与存在性定理 `theoremA_star`，以及单片 $2 times 2$ 相对熵链式分解 `kl_chain_decomp_2x2`。
 - #strong[`GoldbachEntropy/Decomp.lean`（命题 C′）：] 完整检查了初等（无微积分）有限离散分布 Pinsker 不等式 `pinsker_finset`、总量项与分布项精确分解 `ihat_eq_psi_add_J_add_U`、余项上界 `Uval_le_six_pinsker` 以及二元渐近充要条件 `ihat_tendsto_zero_iff`。
-- #strong[`GoldbachEntropy/MultiOrbit.lean`（附录 I：多轨道双抵消、碰撞熵转移与三重表出）：] 完整检查了 14 条核心定理——反射相位无关性 `addPhase_mul_reflect`、CRT 单位群切片分解 `crt_unit_slice_sum`、实二次特征乘积无关性 `realChar_mul_reflect`、零均值对比双抵消 `multiOrbit_double_cancel` 与三项全抵消 `multiOrbit_triple_cancel`、理想均匀与经验边际参照桥接 `kl_ideal_empirical_bridge`、多轨道均匀参照 $chi^2$ 上界 `multiOrbit_J_sandwich`、模 5 双通道夹逼 `mod5_J_sandwich`、初等 Chebyshev 归纳的 $k$ 阶 Hölder–Rényi 转移界 `holder_renyi_transfer`、无进位 $b$ 进制唯一性 `baseEval_eq_iff` 与逐位相等 `noCarry_digit_sums_eq`、反射奇投影–Bhattacharyya 恒等式 `reflection_bhattacharyya_id`、素数坐标扩维相对熵 `primeCoord_expansion_kl` 以及邻域异常传播矛盾 `anomaly_propagation_contradiction`。
+- #strong[`GoldbachEntropy/MultiOrbit.lean`（附录 I.1–I.5：多轨道双抵消、碰撞熵转移与三重表出）：] 完整检查了 14 条核心定理——反射相位无关性 `addPhase_mul_reflect`、CRT 单位群切片分解 `crt_unit_slice_sum`、实二次特征乘积无关性 `realChar_mul_reflect`、零均值对比双抵消 `multiOrbit_double_cancel` 与三项全抵消 `multiOrbit_triple_cancel`、理想均匀与经验边际参照桥接 `kl_ideal_empirical_bridge`、多轨道均匀参照 $chi^2$ 上界 `multiOrbit_J_sandwich`、模 5 双通道夹逼 `mod5_J_sandwich`、初等 Chebyshev 归纳的 $k$ 阶 Hölder–Rényi 转移界 `holder_renyi_transfer`、无进位 $b$ 进制唯一性 `baseEval_eq_iff` 与逐位相等 `noCarry_digit_sums_eq`、反射奇投影–Bhattacharyya 恒等式 `reflection_bhattacharyya_id`、素数坐标扩维相对熵 `primeCoord_expansion_kl` 以及邻域异常传播矛盾 `anomaly_propagation_contradiction`。
+- #strong[`GoldbachEntropy/Grimm.lean`（附录 I.6：格林猜想解码熵夹逼、跨空间缺额转移与奇偶切换停机族）：] 完整检查了 7 条核心定理——标准自然数上的三项格林句 `grimm_three_consecutive`、条件解码熵无微积分双侧夹逼 `grimm_fiber_entropy_sandwich`、离散跳变阈值 `grimm_zero_deficiency_of_entropy_lt`、跨空间标签变换匹配损耗界 `deficiency_transfer_bound`、加乘度量无线性互控 `no_linear_bound_add_by_mul`、未停机全覆盖 `halting_sumset_all_even_of_none` 以及停机情形精确遗漏集 `halting_sumset_exact_missing`。
 
 #strong[作为显式前提、未在 Lean 内证成的外部输入：] 引理 K（依赖 Siegel–Walfisz 定理 [79]，Mathlib 尚无）、附录 I.3–I.4 的解析主/次弧输入（Siegel 与 Siegel–Walfisz 定理 [79] 及 Vaughan 次弧指数和估计 [80]）以及 $4 times 10^(18)$ 以内的计算验证 [7]。
 
-#strong[未形式化部分：] 命题 D（HL-AP $==>$ 熵公设）、命题 F（几乎所有偶数无条件熵渐近，依赖 Salmensuu 定理 1.4 [78] 与 Siegel–Walfisz 定理 [79]）、稀疏删除集合构造（附录 A.8）、$hat(I)_(w(N)) (N) < 1$ 的可判定性（附录 A.9）、附录 I 的解析积分步骤与数值表。
+#strong[未形式化部分：] 命题 D（HL-AP $==>$ 熵公设）、命题 F（几乎所有偶数无条件熵渐近，依赖 Salmensuu 定理 1.4 [78] 与 Siegel–Walfisz 定理 [79]）、稀疏删除集合构造（附录 A.8）、$hat(I)_(w(N)) (N) < 1$ 的可判定性（附录 A.9）、附录 I 的解析积分步骤与数值表、Ramachandra–Shorey–Tijdeman 定理 [86] 与 Cook–Reckhow 形式系统 [87] 下的有限截断证明长度跨空间转换界（附录 I.6）。
 
 #strong[与正文记号的细微差异：] Lean 中样本空间取 `0 ≤ n < N` 且 `gcd(N, n) = 1`（$N >= 2$ 时与正文一致）；正文中 $K = 0$ 时约定 $hat(I) = +infinity$，而 Lean 中除以 $0$ 返回 $0$，故相关公设与定理显式要求 $0 < K$；`Real.log 0 = 0` 与正文 $0 ln 0 = 0$ 约定完全一致。
+]
 
 = 数值表与可复现计算方法 <app:numerical>
 
@@ -894,15 +900,17 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 ]
 
 #strong[复现指令：]
-#v(0.35em)
+#v(0.25em)
 #[
-#set text(size: 9.2pt)
-#set list(spacing: 0.22em)
+#set text(size: 8.7pt)
+#set par(leading: 0.62em, spacing: 0.35em)
+#set list(spacing: 0.28em)
 - 计算 @tab:empirical-full：`python3 paper/compute_info.py 1000000 1000002 10000000 30030000`
 - 计算命题 C′ 分解与多模数随机置换基线校准：`python3 paper/compute_info.py --diagnose`
 - 计算 @tab:ulam（Ulam 螺旋二次多项式检验，纯 Python 标准库）：`python3 paper/ulam_check.py`
 - 核查第 6.3 节三变量反例（精确有理数与高精度自然对数）：`python3 paper/check_kl_converse.py`
 - 核查附录 I 多轨道双抵消、三重表出与二次稀疏族数值检验（纯 Python 标准库）：`python3 paper/check_multiorbit.py`
+- 核查附录 I.6 格林猜想、条件解码熵与奇偶切换停机族（纯 Python 标准库）：`python3 discussions/2026-12-27-grimm-proof-complexity/check.py`
 - 重新生成图 1–8：`python3 paper/figures/make_figures.py`
 - 编译本文 PDF（需 Noto Serif/Sans CJK SC 字体）：`typst compile paper/extremely-stupid-proof.typ`
 ]
@@ -913,6 +921,7 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 本文由作者林懿伦与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini，以及用于移动端讨论的豆包［Doubao］手机 App）借助协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 等协作完成。完整原始讨论记录保存于项目 GitHub 仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）的 `discussions/` 目录：
 - #strong[前期讨论（part 1）：] 作者提出的初始核心视角——尝试超越“数”的表象而从空间与对称出发重述问题、以平移和伸缩区分加法与乘法、探究广义素数结构与闭合桥。
 - #strong[后续收敛讨论（part 2 与总结文档）：] 与多个模型共同将上述直觉推进至阿代尔视角、局部–整体原理、奇偶障碍、接触面与条件互信息、余数通道与反相关错位模型、GRH 与纯筛法界限、公设三步极小化与四维放宽坐标系。
+- #strong[专题研究稿归档（PR #6、#7、#8、#10，已并入 `main`）：] 仓库同步保存了围绕剩余熵几何的四份独立专题稿——`paper/entropy-correlation-targets.md`（五项可证伪算术相关性目标）、`paper/mod5-entropy/`（模 5 双通道抵消与牛顿幂和极稀疏族）、`discussions/2026-12-27-generation-geometry-information/`（生成几何、奇投影–Bhattacharyya 恒等式、素数平方邻域与异常传播边界）及 `discussions/2026-12-27-grimm-proof-complexity/`（格林猜想、解码熵夹逼、奇偶切换停机族与证明复杂度传递），其核心结论与 Lean 4 形式化证明均已提炼整合至附录 I。
 - #strong[作者贡献与模型分工：] 空间思考框架、以收敛刻画整数、“数是一种幻觉”与“可数性投影”的哲学母题、整数熵公设及其与平行公设的类比、论文标题与研究定位来自作者；将直觉形式化为精确数学定义、完成并审校定理 A/A\*/B 与命题 C/D/E 的证明及反例边界、编写数值脚本与 SVG 示意图、检索核实文献、执行 Lean 4 形式化证明及论文排版由各模型协作完成。
 
 文中标为已发表定理的引用均经过检索核实作者、标题、年份、出处与页码。正文中引用的近期预印本（[38]–[40]、[43]、[44]、[72]–[74]）均已对照 arXiv 或 GitHub 原文核实并明确标示预印本身份；讨论记录 part 1 中提及的其余未核实预印本均未采用。
@@ -1053,7 +1062,7 @@ $ cal(S)_N : quad exp(bold(e) dot bold(w)) + exp(bold(f) dot bold(w)) = N $
 #set list(spacing: 0.32em)
 
 #remark(title: "定位与验证边界")[
-  本附录汇集并提炼仓库后续探索（PR #6、#7、#8）及推广版多轨道分析的核心数学成果，展示#strong[剩余熵几何]框架如何超出“改写猜想本身”，生成一批可证伪的目标、无条件的稀疏序列定理与跨领域诊断工具。本附录严格区分两类依据：代数、CRT、谐波插值、KL 桥接、Rényi 碰撞熵转移与传播矛盾等核心均已在 `lean/GoldbachEntropy/MultiOrbit.lean` 中零 `sorry` 形式化核验（共 14 条定理，见附录 D）；解析主/次弧积分仍显式依赖经典教材结果（Siegel 与 Siegel–Walfisz 定理 [79]、Vaughan 次弧估计 [80]）。未经同行评审的外部博客与网络手稿未纳入本附录正式参考文献。
+  本附录汇集并提炼仓库后续探索（PR #6、#7、#8、#10）及推广版多轨道分析的核心数学成果，展示#strong[剩余熵几何]框架如何超出“改写猜想本身”，生成一批可证伪的目标、无条件的稀疏序列定理、跨问题对偶及跨领域诊断工具。本附录严格区分两类依据：代数、CRT、谐波插值、KL 桥接、Rényi 碰撞熵转移、传播矛盾、条件解码熵夹逼、缺额转移与奇偶切换停机族等核心均已在 `lean/GoldbachEntropy/MultiOrbit.lean`（14 条定理）与 `lean/GoldbachEntropy/Grimm.lean`（7 条定理）中零 `sorry` 形式化核验（共 21 条定理，见附录 D）；解析主/次弧积分与有限截断证明长度界仍显式依赖经典教材与文献结果（Siegel 与 Siegel–Walfisz 定理 [79]、Vaughan 次弧估计 [80]、Ramachandra–Shorey–Tijdeman 定理 [86] 与 Cook–Reckhow 框架 [87]）。未经同行评审的外部博客与网络手稿未纳入本附录正式参考文献。
 ]
 
 == 三重等价表出与素数坐标扩维的精确信息代价
@@ -1167,6 +1176,53 @@ $ J_W^("eq") (N) = T(N) / M(N) D( (r_t (N) \/ T(N))_(t in G) || (1 \/ phi(W))_(t
 最后，剩余熵几何所提炼的“生成规则–几何坐标–信息量”三元组在邻近领域亦可充当统一的试验场：
 - #strong[布尔约数立方体与平均谱陷阱（Tao [12]）：] 固定 $k >= 3$，取 $Q_k = product_(j=1)^k p_j$，其约数构成 $k$ 维布尔立方体，乘除素因子对应翻转坐标位。在 $N = 2 Q_k + 10 n$ 的镜像下定义 $f_n (d) = (-1)^(Omega(N - d))$，由 Tao 的对数平均两点 Chowla 定理 [12]，不同约数的交叉项在对数平均下归零，从而每个归一化 Walsh 系数平方的均值趋于 $2^(-k)$、平均影响量 $bb(E)_X^(log) [I(f_n)] -> k \/ 2$。然而“平均谱均匀”并不足以保证个体高熵（正如均匀随机抽取单一 Walsh 特征时，平均谱完全均匀而个体谱熵恒为零），这再次印证了从平均跨越到逐点所需的额外刚性。
 - #strong[动力系统与布尔分析的平行边界：] 在 Furstenberg 的 $times 2, times 3$ 不变测度猜想 [81] 中，前两根素数轴在圆周上产生 $x mapsto 2^a 3^b x mod 1$；Rudolph 定理 [82] 证明了只要至少一个变换具有正的动力系统熵（且联合遍历），唯一无原子共同不变测度必为均匀 Lebesgue 测度，真正困难的壁垒恰好落在“零熵”情形。在理论计算机中，Friedgut–Kalai 的傅里叶熵与影响量猜想 [83] 则试图以布尔立方体的边界敏感度 $I(f)$ 控制频谱 Shannon 熵 $H(hat(f)^2)$。这些经典问题与二元哥德巴赫猜想共同表明：剩余熵几何的真正潜力，不在于替代深厚的专门技术，而在于把分散的“生成规则、覆盖对称性与反常传播缺口”投影到同一张精确可核验的坐标图上。
+
+== 跨问题对偶与跨空间证明复杂度传递：以格林猜想为例
+
+前述 I.1–I.5 节围绕“偶数镜像对折”检验了剩余熵几何；本节提炼 PR #10（`discussions/2026-12-27-grimm-proof-complexity/`）的成果，将同一框架横向迁移至格林（Grimm）猜想 [84]，展示其在#strong[跨问题对偶分类]、#strong[加乘度量扭曲诊断]与#strong[跨空间证明复杂度传递]三个维度上的统一解释力。
+
+#strong[“争用 vs. 闪避”加乘对偶与离散跳变阈值.] 格林猜想 [84] 断言：对任意连续 $k$ 个正合数 $I = \{n + 1, dots, n + k\}$，总能为每个 $x in I$ 选出一个互不重复的质因数。将其视作二分整除关系 $R subset.eq I times N(I)$（$N(U) = union_(x in U) P(x)$），记最大匹配边数为 $nu(R)$、匹配缺额为 $d(R) = k - nu(R)$。由 Hall 婚姻定理 [85]，缺额恰等于任意局部素数轴集合 $S$ 的超额占用峰值：
+$ d(R) = max_(U subset.eq I) (|U| - |N(U)|) = max_(S subset.eq N(I)) (|I inter cal(M)(S)| - |S|), $
+其中 $cal(M)(S)$ 为素数集 $S$ 生成的乘法半群（含空积 $1$）。例如 $I = \{24, dots, 28\}$ 中 $S = \{2, 3\}$ 生成 $\{24, 27\}$ 已用满两个名额，故仅检查总素因数个数会漏掉局部拥挤冲突。在初等层面，当 $min I > op("lcm")(1, dots, k - 1)$ 时给每个 $x in I$ 分配满足 $p^a >= k$ 的素数幂底数即可得 $d(R) = 0$；特别地，标准自然数上的三项格林句 $D_3$ 恒成立（已由 `grimm_three_consecutive` 形式化核验）。
+
+在信息论侧，对任意有限非空输入集 $X$（$|X| = k$）及逐点合法赋值 $f : X -> Y$，记纤维大小 $m_y = |f^(-1)(y)|$，定义以 $2$ 为底的最小条件解码熵
+$ E(R) = min_f H_2 (U | f(U)) = 1 / k min_f sum_(y : m_y > 0) m_y log_2 m_y. $
+若允许输出失败符号 $bot$，最优擦除解码错误率为 $cal(L)(R) = 1 - max_(f, g) bb(P)((U, f(U)) in R "且" g(f(U)) = U)$。
+
+#proposition(num: "I.3", title: "格林条件解码熵夹逼、离散跳变阈值与跨空间缺额账本")[
+  对任意有限非空关系 $R subset.eq X times Y$（$|X| = k$），设 $d(R) = k - nu(R)$：
+  1. #strong[双侧夹逼与离散跳变：] 若每个输入至少有一个合法标签，则（`grimm_fiber_entropy_sandwich`）
+     $ (2 d(R)) / k <= E(R) <= ((d(R) + 1) log_2 (d(R) + 1)) / k, $
+     两界皆可取到。特别地，$E(R) = 0 <==> d(R) = 0$，且一旦 $E(R) < 2 \/ k$ 必有 $d(R) = 0$（`grimm_zero_deficiency_of_entropy_lt`）。
+  2. #strong[最优擦除错误率与跨空间缺额转移：] 允许失败输出 $bot$ 时 $cal(L)(R) = d(R) \/ k$。若 $R_A subset.eq X times Y_A$ 与 $R_B subset.eq X times Y_B$ 之间存在标签映射 $h : Y_A -> Y_B$，除至多 $s$ 个例外输入外均有 $(x, y) in R_A ==> (x, h(y)) in R_B$，且碰撞损耗 $t = |Y_A| - |h(Y_A)|$，则（`deficiency_transfer_bound`）
+     $ d(R_B) <= d(R_A) + s + t. $
+]
+
+其中 (1) 的下界由无微积分初等不等式 $4^(m - 1) <= m^m$（即 $m log_2 m >= 2(m - 1)$）逐纤维求和得到；上界由超可加性 $(1 + a) ln(1 + a) + (1 + b) ln(1 + b) <= (1 + a + b) ln(1 + a + b)$ 归纳得到。(2) 提示即使 $s + t = 1$（除以 $k$ 后趋零），也足以令满匹配破产——这与仅凭 $E(R) = O(1\/k)$ 仍无法排除 $d(R) = 1$ 的离散门槛完全呼应。@tab:grimm-goldbach-duality 将格林猜想与二元哥德巴赫猜想并置在同一解码账本下。
+
+#block(breakable: false)[
+#figure(
+  caption: [统一解码框架下的“闪避型”与“争用型”加乘对偶对比。],
+  booktabs-table(
+    columns: (1.05fr, 1.15fr, 1.35fr, 1.45fr),
+    align: (left, left, left, left),
+    header: ([问题], [输入与合法标签], [亏空来源（失败几何）], [对应的信息论判据]),
+    [二元哥德巴赫], [偶数 $m >= 4$；\ 素数对 $(p, q)$，$p + q = m$], [#strong[闪避／空置型]：不同输入标签集合互不交，失败源于存在空行 $r(m) = 0$], [单侧散度 $hat(I)_w^-(N) < 1$（命题 E）或擦除损失 $cal(L)(R) = 0$],
+    [格林猜想], [连续合数 $x in I$；\ 整除 $x$ 的质因数 $p divides x$], [#strong[争用／拥挤型]：每行非空，失败源于局部多行共享过少素数轴], [解码熵 $E(R) < 2 \/ k$（命题 I.3）或 Hall 缺额 $d(R) = 0$],
+  ),
+) <tab:grimm-goldbach-duality>
+]
+
+#strong[两把尺子的双向无界扭曲与局部反扭曲定理.] 在正整数集 $NN_(>0)$ 上对比两把自然度量：加性 $+1$ 步距 $d_+(a, b) = |a - b|$ 与附录 H.3 素数坐标空间上的乘除 $ell^1$ 步距 $d_times (a, b) = sum_p |v_p (a) - v_p (b)|$。二者在恒等映射下出现双向无界扭曲：$(8, 9)$ 处 $d_+ = 1$ 而 $d_times = 5$；$(8, 16)$ 处 $d_+ = 8$ 而 $d_times = 1$；对任意素数 $p$，$(1, p)$ 处 $d_times = 1$ 而 $d_+ = p - 1$，故不存在任何线性上界 $d_+ <= a d_times + b$（`no_linear_bound_add_by_mul`）。在此视角下，Ramachandra–Shorey–Tijdeman 定理 [86]（$n$ 充分大且 $k <= c (ln n \/ ln ln n)^3$ 时格林猜想成立）恰是一条#strong[局部反扭曲定理]，量化了低维素数坐标生成的 $S$-光滑格点无法在极短加法区间内无限拥挤。
+
+#pagebreak()
+
+#strong[弱公理底座校准、平均损失盲区与跨空间证明长度守恒.] 最后，从元数学与证明复杂度视角审视 PR #10 揭示了三条关键边界：
+1. #emph[弱基底同败不等于强系统等难：] 在附录 H.2 的 Shepherdson `IOpen` 模型 $ZZ plus.o QQ_("rc")[QQ_(<0)]^(>= 0)$ [68, 77] 中，仅标准素数为不可约元，无穷大元 $H = t^(-1)$ 被所有标准正整数整除。因此不仅偶哥德巴赫句 $G$ 在 $2 H$ 处失败，连标准自然数上平凡成立的三项格林句 $D_3$ 也在 $H + 2, H + 3, H + 4$（可用素因数标签依次为 $\{2\}, \{3\}, \{2\}$，$d = 1$）处同步失败，即 `IOpen` $tack.r.not G$ 且 `IOpen` $tack.r.not D_3$。这警示不可将弱算术模型上的共同不可证性外推为 `PA` 或 `ZFC` 下的难度等价。
+2. #emph[奇偶切换停机族与平均损失盲区：] 对空输入程序编号 $e$，置 $h = t + 2$（若在步 $t$ 首次停机，否则 $h = infinity$），在每个相邻对 $\{2n, 2n + 1\}$（$n >= 1$）中当 $h <= n < 2h$ 时取奇数、否则取偶数，得自然密度 $1\/2$、相邻间距 $<= 3$ 的可计算集合 $A_e$。则 $h = infinity$ 时 $A_e + A_e$ 覆盖全部偶数 $>= 4$（`halting_sumset_all_even_of_none`）；$h < infinity$ 时精确遗漏 $\{4h - 2, 4h\}$（`halting_sumset_exact_missing`）。于是在 $J_N = \{4, dots, 4N\}$ 上平均错误率 $cal(L)_e (N) = 2 bold(1)_(h <= N) \/ (2N - 1) <= 2 \/ (2N - 1) -> 0$ 一致归零，却仍掩盖了 $Pi_1^0$-完全的停机判定问题 $\{e : forall N, d_e (N) = 0\}$；取搜索 `PA` 矛盾证明的程序 $e_(op("Con")("PA"))$ 时，每个有限截断均可在 `PA` 内核验，而全称覆盖句却不可证于 `PA`。
+3. #emph[Cook–Reckhow 框架下的三空间证明长度传递：] 在允许引用前行的 Hilbert 式一阶演算 $T$ 中 [87]，将数码 $overline(N)$ 以二进制倍增项编码（长度 $ell(N) = Theta(log_2 (N + 2))$），记 $L_T (P(overline(N)))$ 为 $P(overline(N))$ 的最短 $T$-证明符号数。若存在固定统一证明 $T tack.r forall x (P(x) <==> Q(x))$，则两族截断句的证明长度仅差对数级开销：
+   $ |L_T (P(overline(N))) - L_T (Q(overline(N)))| <= c ell(N) + c. $
+   将三类表示——#strong[空间 A]（生成与停机轨迹）、#strong[空间 B]（匹配／和集覆盖 $d = 0$）与#strong[空间 C]（零剩余熵／无损解码）——并列审视时，人工族 $A_e$ 上 A、B、C 三向皆已以 $O_e (log(N + 2))$ 损耗打通；而在真实素数上，#strong[B $arrow.l.r$ C] 已通过命题 E 与命题 I.3 的等价刻画零损耗打通，真正尚未弥合的证明复杂度前沿恰好聚焦于 #strong[A（$+1$ 补空洞生成刚性）$arrow.r$ B/C] 这一步。
 ]
 
 #heading(level: 1, numbering: none)[参考文献]
@@ -1254,3 +1310,7 @@ $ J_W^("eq") (N) = T(N) / M(N) D( (r_t (N) \/ T(N))_(t in G) || (1 \/ phi(W))_(t
 #bib-item(81)[H. Furstenberg. Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation. #emph[Mathematical Systems Theory] 1 (1967), 1–49.]
 #bib-item(82)[D. J. Rudolph. $times 2$ and $times 3$ invariant measures and entropy. #emph[Ergodic Theory and Dynamical Systems] 10 (1990), no. 2, 395–406.]
 #bib-item(83)[E. Friedgut, G. Kalai. Every monotone graph property has a sharp threshold. #emph[Proceedings of the American Mathematical Society] 124 (1996), no. 10, 2993–3002.]
+#bib-item(84)[C. A. Grimm. A conjecture on consecutive composite numbers. #emph[The American Mathematical Monthly] 76 (1969), no. 10, 1126–1128.]
+#bib-item(85)[P. Hall. On representatives of subsets. #emph[Journal of the London Mathematical Society] 10 (1935), no. 1, 26–30.]
+#bib-item(86)[K. Ramachandra, T. N. Shorey, R. Tijdeman. On Grimm's problem relating to factorisation of a block of consecutive integers. #emph[Journal für die reine und angewandte Mathematik] 273 (1975), 109–124.]
+#bib-item(87)[S. A. Cook, R. A. Reckhow. The relative efficiency of propositional proof systems. #emph[Journal of Symbolic Logic] 44 (1979), no. 1, 36–50.]

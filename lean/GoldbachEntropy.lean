@@ -3,4 +3,5 @@ import GoldbachEntropy.Slim
 import GoldbachEntropy.General
 import GoldbachEntropy.Decomp
 import GoldbachEntropy.MultiOrbit
+import GoldbachEntropy.Grimm
 import GoldbachEntropy.Check
