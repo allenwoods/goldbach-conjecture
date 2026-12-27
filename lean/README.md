@@ -1,6 +1,6 @@
 # Lean 4 形式化：熵公设 ⇒ 哥德巴赫
 
-论文《An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs》核心证明的 Lean 4 形式化。
+论文《An Extremely Stupid Conditional Proof of the Goldbach Conjecture with Large Language Models》（《一个借助多个大语言模型完成的、极其愚蠢的哥德巴赫猜想条件证明》）核心证明的 Lean 4 形式化。
 
 - Lean 4.37.1，Mathlib v4.37.1（见 `lean-toolchain`、`lakefile.toml`、`lake-manifest.json`）。
 - 构建：`lake exe cache get`（可选，下载 Mathlib 预编译缓存）然后 `lake build`。

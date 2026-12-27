@@ -10,6 +10,7 @@
   title-en: [],
   title-zh: [],
   subtitle: none,
+  subtitle-en: none,
   short-title: [],
   author: [],
   author-note: none,
@@ -22,7 +23,7 @@
   body,
 ) = {
   set document(
-    title: "An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs",
+    title: "An Extremely Stupid Conditional Proof of the Goldbach Conjecture with Large Language Models",
     author: "林懿伦",
   )
 
@@ -47,7 +48,7 @@
             columns: (auto, 1fr),
             align: (left, right),
             [#author],
-            [#emph[An Extremely Stupid Proof of the Goldbach Conjecture]],
+            [#emph[An Extremely Stupid Conditional Proof of the Goldbach Conjecture]],
           )
         }
         v(-0.45em)
@@ -163,18 +164,22 @@
   // --- Title Page Header Block ---
   align(center)[
     #v(0.05em)
-    #text(size: 14.8pt, weight: "bold", font: "New Computer Modern")[#title-en]
-    #v(0.32em)
-    #text(size: 12.5pt, weight: "bold", font: ("New Computer Modern", "Noto Sans CJK SC"))[#title-zh]
-    #if subtitle != none [
-      #v(0.2em)
-      #text(size: 9.8pt, fill: luma(65))[#subtitle]
+    #text(size: 14.2pt, weight: "bold", font: "New Computer Modern")[#title-en]
+    #if subtitle-en != none [
+      #v(0.18em)
+      #text(size: 9.0pt, style: "italic", fill: luma(70), font: "New Computer Modern")[#subtitle-en]
     ]
-    #v(0.55em)
-    #text(size: 10.5pt)[#author]#if author-note != none [#footnote(numbering: "*")[#author-note]]
-    #v(0.18em)
-    #text(size: 8.8pt, fill: luma(90))[#date]
-    #v(0.38em)
+    #v(0.28em)
+    #text(size: 12.2pt, weight: "bold", font: ("New Computer Modern", "Noto Sans CJK SC"))[#title-zh]
+    #if subtitle != none [
+      #v(0.16em)
+      #text(size: 9.6pt, fill: luma(65))[#subtitle]
+    ]
+    #v(0.42em)
+    #text(size: 10.3pt)[#author]#if author-note != none [#footnote(numbering: "*")[#author-note]]
+    #v(0.14em)
+    #text(size: 8.6pt, fill: luma(90))[#date]
+    #v(0.32em)
     #line(length: 100%, stroke: 0.65pt + luma(40))
   ]
 
