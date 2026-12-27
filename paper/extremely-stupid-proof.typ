@@ -108,6 +108,7 @@ $ frak(S)(N) = product_(p divides.not N) (1 - 1/(p-1)^2) product_(p divides N) p
   [熵公设 ⇒ 足够大的偶数都是两素数之和（定理 A）；有效版 + 计算验证 ⇒ 全部偶数], [【本文证明】对任何集合都成立；Lean 4 检查通过（附录 D）],
   [熵公设 ⇒ Hardy–Littlewood 渐近公式（定理 B）], [【本文证明】另外用到 Siegel–Walfisz 定理],
   [Hardy–Littlewood 猜想的一致形式 ⇒ 熵公设（命题 D）；削到最弱 ⇔ 哥德巴赫（命题 E）], [【本文证明】D 的证明是梗概；E 已由 Lean 检查],
+  [一般构型上的耦合公设下界与存在性（定理 A\*）], [【本文证明】Lean 4 检查通过（#raw("General.lean");，附录 D）],
   [熵公设本身、耦合公设族], [【公设】],
   [坐标系、公设树], [【构造】],
   [3×10⁷ 以内剩余信息量确实很小], [数值事实，不是证据],
@@ -361,7 +362,7 @@ $ hat(I)_1 (N) < 1 quad ==> quad hat(I)_1^(-) (N) < 1 quad ==> quad psi^(-) ((R(
 
 == 6.2 耦合公设族（信息论形式）
 
-【构造】把“加法操作”写成一个#strong[构型]; 𝓛 = (L₁(n), …, L#sub[k];(n))：一组作用在 n 上的加法操作，例如 (n, N − n)（镜像）、(n, n + 2)（平移）、(n, n + 2, n + 6)，或多项式取值 f(n)。对构型 𝓛 和分辨率 W，令 ξ#sub[i]; = \[L#sub[i];(n) 是素数\]，τ = n mod W。比较两个分布：实际的 (ξ₁, …, ξ#sub[k];) 在每一片 τ = t 上的联合分布，和一个#strong[参考模型]; Q：各分量独立，每个分量的素数概率用余数修正过的预测值（这就是 Granville 意义下的修正随机模型）。定义
+【构造】把“加法操作”写成一个#strong[构型]; 𝓛 = (L₁(n), …, L#sub[k];(n))：一组作用在 n 上的加法操作，例如 (n, N − n)（镜像）、(n, n + 2)（平移）、(n, n + 2, n + 6)，或多项式取值 f(n)。固定非空有限样本集 S（取均匀分布），对构型 𝓛 和分辨率 W，令 ξ#sub[i]; = \[L#sub[i];(n) 是素数\]，τ = n mod W。比较两个分布：实际的 (ξ₁, …, ξ#sub[k];) 在每一片 τ = t 上的联合分布，和一个#strong[参考模型]; Q：各分量独立，每个分量的素数概率用余数修正过的预测值（这就是 Granville 意义下的修正随机模型）。定义
 
 - K#sub[𝓛]; = Σ#sub[t]; P(t)·Q(全部是素数 | t)，即预测的“全部同时是素数”的概率；
 - Î#sub[𝓛]; = D(P#sub[ξ|τ]; ‖ Q | τ) / K#sub[𝓛];，即实际分布相对参考模型的条件相对熵，按 K#sub[𝓛]; 归一。
@@ -372,19 +373,19 @@ $ hat(I)_1 (N) < 1 quad ==> quad hat(I)_1^(-) (N) < 1 quad ==> quad psi^(-) ((R(
 
 这就是简单版公设的精确形式：“平移和镜像不携带乘法信息”说的是实际分布等于独立的模型；“余数能看到的部分除外”说的是模型的每个分量已经用余数修正过。
 
-#strong[熵公设是镜像实例。]; 对两个分量，相对熵有链式分解（Cover–Thomas 第 2 章）：
+#strong[熵公设是镜像实例。]; 对两个分量，在每一片 τ = t 上相对熵有链式分解（Cover–Thomas 第 2 章），按 P(τ = t) 加权求和得
 
-$ D(P_(xi eta) || Q_xi ⊗ Q_eta) = I(xi; eta) + D(P_xi || Q_xi) + D(P_eta || Q_eta). $
+$ D(P_(xi eta | tau) || Q_(xi | tau) ⊗ Q_(eta | tau) | tau) = I(xi; eta | tau) + D(P_(xi | tau) || Q_(xi | tau) | tau) + D(P_(eta | tau) || Q_(eta | tau) | tau). $
 
-取 Q 的边缘就等于实际的边缘时，后两项为 0，剩下的正是第 3 节的条件互信息。对镜像构型，边缘（每片上的素数比例）由 Siegel–Walfisz 定理控制，所以熵公设就是 P#sub[(n, N − n)]; 只保留“联合配对”那一项。【启发式】按引理 K 的估计，模型边缘与实际边缘的差别带来的修正远小于 K，但我们没有把这一点写成逐行的证明。
+取 Q 的边缘就等于实际的边缘时，后两项为 0，剩下的正是第 3 节的条件互信息（单片恒等式已由 Lean 4 检查，见 #raw("General.lean");）。对镜像构型，边缘（每片上的素数比例）由 Siegel–Walfisz 定理控制，所以熵公设就是 P#sub[(n, N − n)]; 只保留“联合配对”那一项。【启发式】按引理 K 的估计，模型边缘与实际边缘的差别带来的修正远小于 K，但我们没有把这一点写成逐行的证明。
 
 #strong[定理 A 对任意构型都成立。];
 
 #block(fill: luma(242), inset: 10pt, radius: 4pt, width: 100%)[
-#strong[定理 A\*【本文证明】]; 对任意构型 𝓛、任意分辨率和任意参考模型 Q，若 K#sub[𝓛]; \> 0，则 Î#sub[𝓛]; ≥ ψ(R#sub[𝓛];/K#sub[𝓛];)，其中 R#sub[𝓛]; 是实际的“全部同时是素数”的概率。特别地，Î#sub[𝓛]; \< 1 推出存在 n 使 L₁(n), …, L#sub[k];(n) 全是素数。
+#strong[定理 A\*【本文证明】]; 对任意构型 𝓛、任意非空有限样本集 S、任意分辨率和任意正边缘独立参考模型 Q，若 K#sub[𝓛]; \> 0，则 Î#sub[𝓛]; ≥ ψ(R#sub[𝓛];/K#sub[𝓛];)，其中 R#sub[𝓛]; 是实际的“全部同时是素数”的概率。特别地，Î#sub[𝓛]; \< 1 推出存在 n ∈ S 使 L₁(n), …, L#sub[k];(n) 全是素数。
 ]
 
-证明和定理 A 一字不差（附录 A.11）。所以每个实例都有同样的形状：公设 ⇒ 至少一个解；公设的“趋于 0”版本 ⇒ 解的个数渐近于模型预测（要把 K#sub[𝓛]; 算出来，对线性构型用 Siegel–Walfisz 即可，和引理 K 同理；对非线性的多项式，连单个分量的预测本身都是猜想）。
+证明和定理 A 一字不差（附录 A.11；已用 Lean 4 检查，见附录 D）。所以每个实例都有同样的形状：公设 ⇒ 至少一个解；公设的“趋于 0”版本 ⇒ 解的个数渐近于模型预测（要把 K#sub[𝓛]; 算出来，对线性构型用 Siegel–Walfisz 即可，和引理 K 同理；对非线性的多项式，连单个分量的预测本身都是猜想）。
 
 #figure(table(columns: 4, align: left + horizon, stroke: 0.4pt + luma(160), inset: 5pt,
   table.header([#strong[构型]], [#strong[实例]], [#strong[公设（Î → 0）推出的]], [#strong[现状]]),
@@ -423,7 +424,7 @@ $ D(P_(xi eta) || Q_xi ⊗ Q_eta) = I(xi; eta) + D(P_xi || Q_xi) + D(P_eta || Q_
 - #strong[斜线是二次多项式的取值。]; 有的多项式恰好很难被 3、5、7 这些小素数整除，线上的素数就多；有的总被某个小素数整除，线上几乎没有素数。Hardy 与 Littlewood（1923）的#strong[猜想 F]; 正是按这些局部因子（每个素数 p 上多项式有几个根）给出每条线的预测密度【猜想】。
 - #strong[奇偶性。]; 除 2 以外的素数都落在相间的对角线上，因为同一条对角线上的数奇偶性固定。【启发式】所以螺旋的一部分“规律感”来自奇偶性：同样密度、同样只取奇数的随机点画成螺旋，也会看到斜线，只是淡一些。
 
-【数值事实】我们按猜想 F 对三个多项式算了 n ≤ 10⁶ 时的素数个数（脚本见 #raw("paper/ulam_check.py");）：
+【数值事实】我们按猜想 F 对三个多项式算了 n ≤ 10⁶ 时的素数个数，其中局部因子之积 C 截断计算到素数 p ≤ 2×10⁶（纯 Python 标准库脚本见 #raw("paper/ulam_check.py");）：
 
 #figure(table(columns: 6, align: left + horizon, stroke: 0.4pt + luma(160), inset: 5pt,
   table.header([#strong[多项式]], [#strong[局部因子之积 C]], [#strong[实际素数个数]], [#strong[猜想 F 的预测]], [#strong[实际 ÷ 预测]], [#strong[不看余数的朴素预测]]),
@@ -762,7 +763,7 @@ w(N) = max(1, ⌊log₂⌊log₂ N⌋⌋) 只用整数运算（二进制位数�
 #strong[为什么纯筛法证明不了哥德巴赫猜想。];
 
 - #strong[同影的假权重。]; 【定理 + 启发式】纯筛法向整数索取的输入，只有一份“各条模 d 余数片里的点数”。【定理】Bombieri 的渐近筛法（Bombieri 1976；系统论述见 Friedlander 与 Iwaniec 的《Opera de Cribro》）说明：只知道一个序列在模 d ≤ x^ν（对每个 ν \< 1）的余数片上分布良好，推不出它含有素数；Selberg 的序列 a#sub[n]; = 1 + λ(n) 满足这些分布条件，却在素数上全为 0。【启发式】把这个现象搬到哥德巴赫的镜像问题上，也就是存在图 5(c) 右边那种假权重：即使假设广义黎曼猜想（GRH）乃至 Elliott–Halberstam 猜想（分布水平 θ = 1），它在筛法能读取的余数片计数上和真实情形一致，红对红接触数却为 0。这是筛法界公认的奇偶原理，但对 {N − p} 这个具体序列，它还需要假设 λ 在平移素数 N − p 上没有关联，我们没有找到把它写成定理的文献。既然只看余数片分不开图 5(c) 的左右两图，纯筛法能证出的任何结论必须在两图上同时成立，因此它能给出的红对红接触数下界不可能大于 0。（GRH 与纯筛法的具体关系见附录 C.2。）
-- #strong[在半素数因子分离指数 ε 上的表现。]; 【定理 + 构造】这件事在加强版的“1 + 2”问题里也看得很清楚。假设在“若 N 不是两素数之和，则 N = p + q·r（q \< r 为素数，且 q \> N#super[α];）”里再要求 q \< r#super[ε];，其中 ε 越小，两个素因子分得越开。一旦 ε 压过临界值 α/(1 − α)（比如 q \> N#super[1/8]; 时临界值为 1/7 ≈ 0.1429，q \> N#super[1/3]; 时临界值为 0.5），满足条件的半素数区间 (N#super[α];, N#super[ε/(1+ε)];) 就变为空集，“1 + 2”就退化成“1 + 1”。在这条轴上，ε 落在临界值以上的中间目标其实不需要跨过奇偶障碍。已发表的数值用的是第 5 节“1 + a”的写法（ε = a − 1，较小的素因子没有 N#super[α]; 这类下限）：无条件方面，预印本已把 ε 压到约 0.70（Guo 等 arXiv:2612.04463 给出 0.699998）；假设一个加权形式的 Elliott–Halberstam 猜想，李嘉旻、刘建亚得到 ε = 0.4（arXiv:2606.05224）。加上 q \> N#super[1/8]; 这一下限之后的具体数值，我们没有找到文献，这里不给数字。【启发式】这些中间结论在全蓝的假权重里同样成立。但一到半素数区间归零的临界值（比如在 q \> N#super[1/3];、θ = 1 的极简线性筛里，主项系数 2 ln 2 减去坏半素数上界系数 2 ln((1 − β)/β)，在 β = 1/3 即 ε = 0.5 处恰好抵消为 2 ln 2 − 2 ln 2 = 0），单侧筛法给出的下界就恰好归零。想不依赖公设真正证明哥德巴赫猜想，必须在余数片计数之外引入能看见 q·r 乘法结构与 N − n 对折之间干涉的工具（比如附录 C.1提到的双线性估计），直接排除图 5(c) 右边的错位排列。
+- #strong[在半素数因子分离指数 ε 上的表现。]; 【定理 + 构造】这件事在加强版的“1 + 2”问题里也看得很清楚。假设在“若 N 不是两素数之和，则 N = p + q·r（q \< r 为素数，且 q \> N#super[α];）”里再要求 q \< r#super[ε];，其中 ε 越小，两个素因子分得越开。一旦 ε 压过临界值 α/(1 − α)（比如 q \> N#super[1/8]; 时临界值为 1/7 ≈ 0.1429，q \> N#super[1/3]; 时临界值为 0.5），满足条件的半素数区间 (N#super[α];, N#super[ε/(1+ε)];) 就变为空集，“1 + 2”就退化成“1 + 1”。在这条轴上，ε 落在临界值以上的中间目标其实不需要跨过奇偶障碍。已发表的数值用的是第 5 节“1 + a”的写法（ε = a − 1，较小的素因子没有 N#super[α]; 这类下限）：无条件方面，预印本已把 ε 压到约 0.70（Guo 等 arXiv:2612.04463 给出 0.699998）；假设一个加权形式的 Elliott–Halberstam 猜想，李嘉旻、刘建亚得到 ε = 0.4（arXiv:2606.05224）。加上 q \> N#super[1/8]; 这一下限之后的具体数值，我们没有找到文献，这里不给数字。【启发式】这些中间结论在全蓝的假权重里同样成立。但一到半素数区间归零的临界值（比如在 q \> N#super[1/3];、θ = 1 的极简线性筛里，主项系数 2 ln 2 减去坏半素数上界系数 2 ln((1 − β)/β)，在 β = 1/3 即 ε = 0.5 处恰好抵消为 2 ln 2 − 2 ln 2 = 0），单侧筛法给出的下界就恰好归零。想不依赖公设真正证明哥德巴赫猜想，必须在余数片计数之外引入能看见 q·r 乘法结构与 N − n 对折之间干涉的工具（比如附录 C.1 提到的双线性估计），直接排除图 5(c) 右边的错位排列。
 
 #line(length: 100%, stroke: 0.4pt + luma(170))
 
@@ -798,7 +799,7 @@ w(N) = max(1, ⌊log₂⌊log₂ N⌋⌋) 只用整数运算（二进制位数�
 【定理】#strong[为什么 GRH 没有提高筛法的平均分布水平。]; 即使假设 GRH，每一条模 d 余数片的误差上界仍有 N#super[1/2]; 量级；把 d = 1, 2, …, D 这些误差的绝对值加起来，总误差至少是 O(D·N#super[1/2]; (ln N)²)。要让它不超过 N/(ln N)² 量级的主项，最大模数仍然只能取到 D ≤ N#super[1/2];/(ln N)#super[B];，也就是分布水平 θ = 1/2。而 Bombieri–Vinogradov 定理（Bombieri 1965）已经无条件证明了平均意义下的 θ = 1/2，所以它常被称为“平均意义下的 GRH”。这解释了两件事：
 
 1. 陈景润证明“1 + 2”不需要假设 GRH，因为无条件的 Bombieri–Vinogradov 定理已经提供了筛法在平均意义下能用到的 θ = 1/2。
-2. 要把附录 B.4的因子分离指数继续往下压，光靠 GRH 也不够；跨过 θ = 1/2 需要不同模数 d 之间的正负误差互相抵消，例如 Elliott–Halberstam 猜想（θ = 1），或者在无条件证明里结合筛法权重的双线性估计。
+2. 要把附录 B.4 的因子分离指数继续往下压，光靠 GRH 也不够；跨过 θ = 1/2 需要不同模数 d 之间的正负误差互相抵消，例如 Elliott–Halberstam 猜想（θ = 1），或者在无条件证明里结合筛法权重的双线性估计。
 
 【定理】#strong[GRH 真正多给筛法的两样东西。]; 第一，它排除了可能存在的异常实零点（Siegel 零点）。无条件的 Bombieri–Vinogradov 定理底层依赖 Siegel–Walfisz 定理，受 Siegel 零点影响，隐含常数是非有效的，只能说明“存在某个充分大的 N₀”，算不出它具体是多少；GRH 下误差常数可以显式写出，便于算出具体的 N₀ 并和计算机验证或形式化证明对接。第二，它对每一个模 d 单独成立，不留极少数偏差很大的例外模数，所以在短区间筛法、指定特殊模数的筛法，以及圆法估计例外偶数集（Hardy–Littlewood 1924，在 GRH 下推出“几乎所有偶数都成立”）和三素数问题里有额外作用。
 
@@ -820,7 +821,7 @@ w(N) = max(1, ⌊log₂⌊log₂ N⌋⌋) 只用整数运算（二进制位数�
 
 【定理】Vinogradov 与 Helfgott 能证明三素数版本，靠的是圆法里的“小弧估计”：素数不和任何非有理的频率共振。
 
-【构造，类比】用本文的语言：三个素数时，“镜子”变成一整个二维的家族（N = p + q + r，固定 p 后对 q + r 是一面镜子，p 本身也在变）。对 p 的平均提供了一份共享的预算，就像附录 C.1的熵预算。两个素数时没有这份平均，每面镜子只能靠自己。
+【构造，类比】用本文的语言：三个素数时，“镜子”变成一整个二维的家族（N = p + q + r，固定 p 后对 q + r 是一面镜子，p 本身也在变）。对 p 的平均提供了一份共享的预算，就像附录 C.1 的熵预算。两个素数时没有这份平均，每面镜子只能靠自己。
 
 #strong[图像：一场考试与很多场考试。]; 两素数要求每一面镜子（每个 N）单独及格，镜子之间没有任何联系，每个 N 是一场独立的考试。三素数 N = p + q + r 不一样：先任意挑一个素数 r，剩下的问题是“N − r 能不能拆成两个素数”。r 有很多种选法，所以只要 N − r 这一大批镜子里有一面及格就行。也就是说，三素数只需要两素数的熵公设“在平均意义上”成立。
 
@@ -916,6 +917,7 @@ Preobrazhenskiĭ 与 Preobrazhenskaya 的预印本（arXiv:1405.0682，未经同
 - #strong[定理 B：]; 熵公设推出 R/K → 1；再加上引理 K（作为前提），推出 r\*(N) 渐近于 𝔖(N)·N/(ln N)² 这类公式；以及 R·φ(N) = r\*(N)。（Lean 的结论是关于 r\*(N) 的；从 r\*(N) 到 r(N) 只差 0 或 1 的最后一步没有形式化。）
 - #strong[命题 C 的单片上界：]; 在 0 \< p, q \< 1 条件下，每一片的相对熵不超过 χ² 表达式（求和形式未单独形式化）。
 - #strong[命题 E（公设的三步削弱，附录 A.10）：]; 单侧版本不强于原公设且仍推出两素数之和，并在 N = 10、w = 1 处严格更弱（Î₁⁻ = 0 \< 1 \< Î₁）；w = 1 时对一切 N ≥ 3 自动有 K₁(N) \> 0；在 0.66 ≤ a/b ≤ 1 且 0 \< b ≤ 0.1 时单侧亏损不超过 1/7；削弱链与最小核心的双向等价 ψ⁻(R/K₁) \< 1 ⇔ r\*(N) \> 0。
+- #strong[定理 A\* 与 2×2 链式分解（第 6.2 节、附录 A.11，#raw("GoldbachEntropy/General.lean");）：]; 有限样本空间上的两格合并数据处理不等式 #raw("dBin_le_klDiv");；一般分片下 #raw("ihat_gen_ge_psi"); 与渐近比值稳定性 #raw("ratio_tendsto_one_gen");；任意 k 分量构型 L = (L₁, …, L#sub[k];)、非空有限样本集 S 与正边缘独立参考模型 Q 上的 #raw("theoremA_star_psi");（Î#sub[cfg]; ≥ ψ(R#sub[cfg];/K#sub[cfg];)）与存在性 #raw("theoremA_star");；以及单片 2×2 相对熵链式分解 #raw("kl_chain_decomp_2x2");。
 
 #strong[作为前提写出、没有在 Lean 中检查的：]; 引理 K（需要 Siegel–Walfisz 定理，Mathlib 中没有）；4×10¹⁸ 以内的计算验证。
 
@@ -971,7 +973,7 @@ PDF 由 Typst 排版：#raw("typst compile paper/extremely-stupid-proof.typ");�
 - #strong[来自作者的想法：]; 用空间而不是数来思考；先定义投射、以收敛定义整数；用对称和破缺理解加法与乘法；用球的接触面定义熵；“整数集的熵公设”本身，以及它与平行公设的类比；论文的标题和结论。
 - #strong[模型在本文的工作：]; 把这些想法和已有数学对接（阿代尔、局部–整体原理、奇偶障碍、熵递减、筛法与 GRH、四个放宽方向）；把这一熵直觉写成精确公设；写出、审校并修订定理 A、B 与命题 C、D、E 的证明和边界条件；计算数值表并绘制示意图；用网络检索核实参考文献；把核心证明与命题 E 写成 Lean 4 形式化证明（附录 D）。
 
-文中所有标注为【定理】的引用都经过检索核实（作者、标题、年份、出处）。讨论记录 part 1 中提到的若干 2026 年预印本没有核实，本文没有使用。数学推导由大语言模型写出，作者不是数学家；我们尽力标明每一处的性质，但仍可能有错误，欢迎指正。
+文中所有标注为【定理】的引用都经过检索核实（作者、标题、年份、出处）。正文中引用的近期预印本（\[38\]–\[40\]、\[43\]、\[44\]）均已对照 arXiv 原文核实并标明预印本身份；讨论记录 part 1 中提到的其余未核实预印本本文没有使用。数学推导由大语言模型写出，作者不是数学家；我们尽力标明每一处的性质，但仍可能有错误，欢迎指正。
 
 #line(length: 100%, stroke: 0.4pt + luma(170))
 
@@ -980,7 +982,7 @@ PDF 由 Typst 排版：#raw("typst compile paper/extremely-stupid-proof.typ");�
 以下文献的作者、标题、年份和出处都经过网络检索核实。
 
 1. G. H. Hardy, J. E. Littlewood. Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes. #emph[Acta Mathematica]; 44 (1923), 1–70.
-2. G. H. Hardy, J. E. Littlewood. Some problems of 'Partitio numerorum' (V): A further contribution to the study of Goldbach's problem. #emph[Proc. London Math. Soc.]; (2) 22 (1924), 46 起.
+2. G. H. Hardy, J. E. Littlewood. Some problems of 'Partitio numerorum' (V): A further contribution to the study of Goldbach's problem. #emph[Proc. London Math. Soc.]; (2) 22 (1924), 46–56.
 3. I. M. Vinogradov. Representation of an odd number as a sum of three primes（俄文）. #emph[Doklady Akad. Nauk SSSR]; 15 (1937), 291–294.
 4. H. A. Helfgott. Major arcs for Goldbach's problem. arXiv:1305.2897 (2013)；The ternary Goldbach problem. arXiv:1501.05438 (2015).
 5. Chen Jingrun（陈景润）. On the representation of a larger even integer as the sum of a prime and the product of at most two primes. #emph[Scientia Sinica]; 16 (1973), 157–176.
@@ -1035,13 +1037,13 @@ PDF 由 Typst 排版：#raw("typst compile paper/extremely-stupid-proof.typ");�
 53. M. Kac. #emph[Statistical Independence in Probability, Analysis and Number Theory];. Carus Mathematical Monographs 12, Mathematical Association of America / Wiley, 1959.
 54. P. Erdős, M. Kac. The Gaussian law of errors in the theory of additive number theoretic functions. #emph[American Journal of Mathematics]; 62 (1940), 738–742.
 55. P. Erdős, E. Szemerédi. On sums and products of integers. 收入 #emph[Studies in Pure Mathematics: To the Memory of Paul Turán];, Birkhäuser, 1983, 213–218.
-56. J. Solymosi. Bounding multiplicative energy by the sumset. #emph[Advances in Mathematics]; 222 (2009). arXiv:0806.1040.
+56. J. Solymosi. Bounding multiplicative energy by the sumset. #emph[Advances in Mathematics]; 222 (2009), no. 2, 402–408. arXiv:0806.1040.
 57. P. Sarnak. Three lectures on the Möbius function, randomness and dynamics. 讲义，Institute for Advanced Study, 2011.
 58. S. Chowla. #emph[The Riemann Hypothesis and Hilbert's Tenth Problem];. Gordon and Breach, 1965.
-59. B. Green, T. Tao. The Möbius function is strongly orthogonal to nilsequences. #emph[Annals of Mathematics]; 175 (2012), no. 2.
-60. T. Tao, J. Teräväinen. Odd order cases of the logarithmically averaged Chowla conjecture. #emph[Journal de Théorie des Nombres de Bordeaux]; 30 (2018), no. 3, 997 起. arXiv:1710.02112.
-61. Th. Skolem. Einige Bemerkungen zur axiomatischen Begründung der Mengenlehre. 第五届斯堪的纳维亚数学家大会报告，Helsinki, 1922.
-62. H. Huber. Zur analytischen Theorie hyperbolischer Raumformen und Bewegungsgruppen. #emph[Mathematische Annalen]; 138 (1959).
+59. B. Green, T. Tao. The Möbius function is strongly orthogonal to nilsequences. #emph[Annals of Mathematics]; 175 (2012), no. 2, 541–566.
+60. T. Tao, J. Teräväinen. Odd order cases of the logarithmically averaged Chowla conjecture. #emph[Journal de Théorie des Nombres de Bordeaux]; 30 (2018), no. 3, 997–1015. arXiv:1710.02112.
+61. Th. Skolem. Einige Bemerkungen zur axiomatischen Begründung der Mengenlehre. 第五届斯堪的纳维亚数学家大会报告，Helsinki, 1922（1923 年出版）, 217–232.
+62. H. Huber. Zur analytischen Theorie hyperbolischer Raumformen und Bewegungsgruppen. #emph[Mathematische Annalen]; 138 (1959), 1–26.
 63. A. Selberg. Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series. #emph[Journal of the Indian Mathematical Society]; 20 (1956), 47–87.
 64. A. Weil. #emph[Sur les courbes algébriques et les variétés qui s'en déduisent];. Hermann, 1948.
 65. A. Connes. Trace formula in noncommutative geometry and the zeros of the Riemann zeta function. #emph[Selecta Mathematica (N.S.)]; 5 (1999), 29–106. arXiv:math/9811068.

@@ -35,6 +35,17 @@
 | `slim_hierarchy` | 正文 4.4 节 / A.10 第三步 | `Î₁ < 1 ⇒ Î₁⁻ < 1 ⇒ ψ⁻(R/K₁) < 1` |
 | `minimal_core_iff_goldbach` | 正文 4.4 节 / A.10 第三步 | `ψ⁻(R/K₁) < 1 ↔ ∃ 互素素数 p + q = N`（与哥德巴赫双向等价） |
 
+## 已检查的一般构型与耦合公设族（`GoldbachEntropy/General.lean`，定理 A\*）
+
+| Lean 名称 | 论文中的位置 | 内容 |
+|---|---|---|
+| `dBin_le_klDiv` | 附录 A.11 | 有限空间上两格合并的数据处理不等式 `d(P(E) ‖ Q(E)) ≤ D(P ‖ Q)` |
+| `ihat_gen_ge_psi` | 附录 A.11 | 一般分片与参考分布下 `K > 0 ⇒ ψ(R/K) ≤ Î` |
+| `ratio_tendsto_one_gen` | 正文 6.2 节 | 一般构型上的稳定性：`K_m > 0` 且 `Î_m → 0 ⇒ R_m/K_m → 1` |
+| `theoremA_star_psi` | 正文 6.2 节 / A.11 | 任意 k 分量构型 `L`、有限样本集 `S` 与正边缘独立参考模型 `Q` 下 `ψ(R_cfg/K_cfg) ≤ Î_cfg` |
+| `theoremA_star` | 定理 A\* | `W > 0`、`K_cfg > 0` 且 `Î_cfg < 1 ⇒ ∃ n ∈ S, ∀ i, (L i n).Prime` |
+| `kl_chain_decomp_2x2` | 正文 6.2 节 | 单片 2×2 链式分解 `D(P_{ξη} ‖ Q_ξ ⊗ Q_η) = I(ξ; η) + D(P_ξ ‖ Q_ξ) + D(P_η ‖ Q_η)` |
+
 ## 作为前提写出、没有在 Lean 中检查的
 
 - **引理 K**（附录 A.4）：预测接触率的渐近公式，证明需要 Siegel–Walfisz 定理，Mathlib 中没有。`theoremB` 把它作为假设 `hLemmaK`。

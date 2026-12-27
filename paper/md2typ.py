@@ -25,7 +25,7 @@ DM = [
     (r'\sum_t \omega_t\,\psi', r'sum_t omega_t psi(a_t \/ b_t) >= psi(sum_t omega_t a_t \/ b_t) = psi(1/K sum_t P(t) a_t) = psi(R \/ K).'),
     (r'K_w(N)\,\varphi(N) =', r'K_w (N) phi(N) = (1+o(1)) frak(S)_w (N) N/(ln N)^2, \ frak(S)_w (N) = product_(p <= w\ p divides.not N) (1 - 1/(p-1)^2) product_(p divides N) p/(p-1),'),
     (r'\chi^2_t = \delta^2', r'chi_t^2 &= delta^2 (1/(p_t q_t) + 1/(p_t (1-q_t)) + 1/((1-p_t) q_t) + 1/((1-p_t)(1-q_t))) \ &= delta^2/(p_t (1-p_t) q_t (1-q_t)) = (a_t-b_t)^2/(b_t (1-p_t)(1-q_t)).'),
-    (r'D(P_{\xi\eta}', r'D(P_(xi eta) || Q_xi ⊗ Q_eta) = I(xi; eta) + D(P_xi || Q_xi) + D(P_eta || Q_eta).'),
+    (r'D(P_{\xi\eta\mid\tau}', r'D(P_(xi eta | tau) || Q_(xi | tau) ⊗ Q_(eta | tau) | tau) = I(xi; eta | tau) + D(P_(xi | tau) || Q_(xi | tau) | tau) + D(P_(eta | tau) || Q_(eta | tau) | tau).'),
     (r'\hat I_1(N) < 1 \;\Longrightarrow\;', r'hat(I)_1 (N) < 1 quad ==> quad hat(I)_1^(-) (N) < 1 quad ==> quad psi^(-) ((R(N))/(K_1 (N))) < 1 quad <==> quad r^* (N) > 0 .'),
 ]
 CHAIN = '#align(center)[HL-AP（猜想） $==>$ 熵公设 E $==>$ 二元 Hardy–Littlewood 渐近公式 $==>$ 足够大的偶数的哥德巴赫]'

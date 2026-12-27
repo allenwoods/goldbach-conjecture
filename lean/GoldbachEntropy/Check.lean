@@ -1,5 +1,6 @@
 import GoldbachEntropy.Basic
 import GoldbachEntropy.Slim
+import GoldbachEntropy.General
 
 /-! 打印主要定理依赖的公理。期望只出现 Lean/Mathlib 的标准公理
     `propext`、`Classical.choice`、`Quot.sound`，没有 `sorryAx`，也没有自定义 axiom。 -/
@@ -22,3 +23,11 @@ import GoldbachEntropy.Slim
 #print axioms GoldbachEntropy.unconditioned_headroom
 #print axioms GoldbachEntropy.slim_hierarchy
 #print axioms GoldbachEntropy.minimal_core_iff_goldbach
+
+-- 一般构型与加乘耦合公设族（General.lean）
+#print axioms GoldbachEntropy.dBin_le_klDiv
+#print axioms GoldbachEntropy.ihat_gen_ge_psi
+#print axioms GoldbachEntropy.ratio_tendsto_one_gen
+#print axioms GoldbachEntropy.theoremA_star_psi
+#print axioms GoldbachEntropy.theoremA_star
+#print axioms GoldbachEntropy.kl_chain_decomp_2x2
