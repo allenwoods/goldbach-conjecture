@@ -55,14 +55,34 @@
 | `Uval_le_six_pinsker` | 命题 C′（4.3 节） | 当各片边际 `p_t, q_t ≤ 1/2` 时，`0 ≤ U ≤ 6(|R/K − 1| + √(2 D(ν ‖ μ)))` |
 | `ihat_tendsto_zero_iff` | 命题 C′（4.3 节） | 二元渐近充要条件：`Î → 0 ↔ R/K → 1 ∧ D(ν ‖ μ) → 0` |
 
+## 已检查的多轨道双抵消、碰撞熵转移与三重表出（`GoldbachEntropy/MultiOrbit.lean`，附录 I）
+
+| Lean 名称 | 论文中的位置 | 内容 |
+|---|---|---|
+| `addPhase_mul_reflect` | 附录 I.3 | 反射配对 `t + t' ≡ N (mod W)` 下加性相位乘积与轨道 `t` 无关 |
+| `crt_unit_slice_sum` | 附录 I.3 | CRT 单位群切片分解（`gcd(W, d) = 1` 且 `gcd(t, W) = 1`） |
+| `realChar_mul_reflect` | 附录 I.3 | `W ∣ N` 时实二次特征反射乘积恒等于 `ψ(-1)` |
+| `multiOrbit_double_cancel` | 定理 I.1 | 零均值对比下 `1×1` 主项与 `β×β` Siegel 平方项精确双抵消 |
+| `multiOrbit_triple_cancel` | 定理 I.1 | `εψ = -1` 或 `ψ` 常数时 `1×1`、`1×β`、`β×β` 三项全抵消 |
+| `kl_ideal_empirical_bridge` | 附录 I.2 | 理想均匀参照与经验边际参照间的 KL 桥接界 `≤ δ` |
+| `multiOrbit_J_sandwich` | 附录 I.2 | 多轨道均匀参照分布熵的非负性与 `χ²` 上界 |
+| `mod5_J_sandwich` | 附录 I.2 | 模 5 双通道 Pinsker–`χ²` 夹逼 `Δ²/(2MT) ≤ J₅ ≤ Δ²/(MT) ≤ \|Δ\|/M` |
+| `holder_renyi_transfer` | 定理 I.1 | 初等 Chebyshev 归纳的 `k` 阶（`k = 2h`）Hölder–Rényi 碰撞熵转移界 |
+| `baseEval_eq_iff` | 附录 I.3 | 无进位 `b` 进制数字表示唯一性 |
+| `noCarry_digit_sums_eq` | 附录 I.3 | `h(p−1) < b` 时多组数字和相等蕴含逐位数字和相等 |
+| `reflection_bhattacharyya_id` | 附录 I.1 | 反射奇投影与 Bhattacharyya / 半阶 Rényi 重叠精确恒等式 |
+| `primeCoord_expansion_kl` | 附录 I.1 | 素数坐标扩维相对熵代价 `D(P_{k,s} ‖ P_{k+1,s}) = −log(1 − q)` |
+| `anomaly_propagation_contradiction` | 附录 I.5 | 邻域平均反三角不等式与 Markov 异常传播矛盾 |
+
 ## 作为前提写出、没有在 Lean 中检查的
 
 - **引理 K**（附录 A.4）：预测接触率的渐近公式，证明需要 Siegel–Walfisz 定理，Mathlib 中没有。`theoremB` 把它作为假设 `hLemmaK`。
+- **Siegel / Siegel–Walfisz 定理与 Vaughan 次弧指数和界**（附录 I.3–I.4）：定理 I.1 与命题 I.2 的解析输入在 `MultiOrbit.lean` 中未予形式化；`MultiOrbit.lean` 机器核验的是其代数、CRT、谐波插值、KL 桥接、碰撞熵转移与传播矛盾核心。
 - **4×10¹⁸ 以内的计算验证**（Oliveira e Silva、Herzog、Pardi 2014）：`goldbach_of_effective` 把它作为假设 `hverified`。
 
 ## 没有形式化的
 
-命题 D（HL-AP ⇒ 熵公设）、命题 F（依赖 Salmensuu 定理 1.4 与 Siegel–Walfisz 定理的几乎所有偶数无条件熵渐近）、稀疏删除集合（附录 A.8）、Î(N) < 1 的可判定性（附录 A.9）、数值表。
+命题 D（HL-AP ⇒ 熵公设）、命题 F（依赖 Salmensuu 定理 1.4 与 Siegel–Walfisz 定理的几乎所有偶数无条件熵渐近）、稀疏删除集合（附录 A.8）、Î(N) < 1 的可判定性（附录 A.9）、附录 I 的解析主/次弧积分与数值表。
 
 ## 与论文定义的细微差别
 

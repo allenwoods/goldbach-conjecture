@@ -192,7 +192,7 @@ $ w(N) = max(1, floor(log_2 floor(log_2 N))), quad W(N) = product_(p <= w(N)) p.
   - #strong[有效熵公设（$E_("eff")$）：] 弱熵公设 $E'$ 成立，且阈值满足 $N_* <= 4 times 10^(18)$。
 ]
 
-显然有 $E ==> E' <== E_("eff")$。由附录 A.9 的 Lindemann 超越性论证，对任意给定偶数 $N$，不等式 $hat(I)_(w(N)) (N) < 1$ 可在有限步内算法判定，因此 $E_("eff")$ 具有逐点可检验性。与随机素数模型相比，Cramér 的独立伯努利模型因忽略小素数整除而与短区间分布相悖（Maier 1985 [24]），而 Granville（1995）[23] 提出的修正模型先纳入小素数同余结构再施加独立性；熵公设 $E$ 正是该修正模型在反射对合 $n mapsto N - n$ 上的信息论表述。
+显然有 $E ==> E' <== E_("eff")$。由附录 A.9 的 Lindemann 超越性论证，对任意给定偶数 $N$，不等式 $hat(I)_(w(N)) (N) < 1$ 可在有限步内算法判定，因此 $E_("eff")$ 具有逐点可检验性。下文将这套结合覆盖塔投影、反射对合与 KL/Rényi 剩余散度的统一框架简称为#strong[剩余熵几何]（#emph[Residual Entropy Geometry]，“局部–整体剩余熵几何”之简称；此处“几何”专指离散对合、同余纤维与信息散度构成的结构舞台，而非黎曼曲率流形或算术张量几何）。与随机素数模型相比，Cramér 的独立伯努利模型因忽略小素数整除而与短区间分布相悖（Maier 1985 [24]），而 Granville（1995）[23] 提出的修正模型先纳入小素数同余结构再施加独立性；熵公设 $E$ 正是该修正模型在反射对合 $n mapsto N - n$ 上的信息论表述。
 
 == 经验数值特征与偏差–方差权衡
 
@@ -818,26 +818,28 @@ Green 与 Tao（2008）[14] 证明素数含任意长等差数列的方法论与�
 
 = Lean 4 形式化验证审计 <app:lean>
 
-开源仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）中的 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,259 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 26 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
+开源仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）中的 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,261 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 40 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`（其中 `baseEval_eq_iff` 仅需 `propext`）。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
 
 各模块形式化范围如下（完整定理名对照表见 `lean/README.md`）：
 - #strong[`GoldbachEntropy/Basic.lean`：] 检查了核心不等式 `lower_bound_c`、`lower_bound_psi`、`ihat_ge_psi` 与 `no_contact`；数论实例定理 A（`theoremA`，定性存在性，正文利用逆函数 $x(hat(I))$ 给出的定量表示数下界未单独展开）；推论 A′ 与 A″（`goldbach_eventually`、`goldbach_of_effective`）；定理 B 第一步（`ratio_of_entropy`）、`R_mul_card` 与条件于引理 K 的 `theoremB`（结论表述为 $r^*(N)$，距 $r(N)$ 的 $0$ 或 $1$ 差值未展开）；以及命题 C 的单片 $chi^2$ 上界（`D2_le_chi2`，求和形式未单独展开）。
 - #strong[`GoldbachEntropy/Slim.lean`（命题 E）：] 完整检查了单侧散度削弱 `ihatMinus_le_ihat`、`theoremA_slim1`、严格削弱见证 `witness_N10`（$hat(I)_1^(-) (10) = 0 < 1 < hat(I)_1 (10)$）、无条件正性 `K_N_one_pos`（$N >= 3$）、无分片定理 `theoremA_slim2`、$1 \/ 7$ 预算余量界 `unconditioned_headroom`、削弱链 `slim_hierarchy` 与约化表示的双向等价 `minimal_core_iff_goldbach`。
 - #strong[`GoldbachEntropy/General.lean`（定理 A\* 与链式分解）：] 完整检查了有限空间两格合并数据处理不等式 `dBin_le_klDiv`、一般分片下界 `ihat_gen_ge_psi` 与渐近比值稳定性 `ratio_tendsto_one_gen`、任意 $k$ 分量构型上的定量下界 `theoremA_star_psi` 与存在性定理 `theoremA_star`，以及单片 $2 times 2$ 相对熵链式分解 `kl_chain_decomp_2x2`。
 - #strong[`GoldbachEntropy/Decomp.lean`（命题 C′）：] 完整检查了初等（无微积分）有限离散分布 Pinsker 不等式 `pinsker_finset`、总量项与分布项精确分解 `ihat_eq_psi_add_J_add_U`、余项上界 `Uval_le_six_pinsker` 以及二元渐近充要条件 `ihat_tendsto_zero_iff`。
+- #strong[`GoldbachEntropy/MultiOrbit.lean`（附录 I：多轨道双抵消、碰撞熵转移与三重表出）：] 完整检查了 14 条核心定理——反射相位无关性 `addPhase_mul_reflect`、CRT 单位群切片分解 `crt_unit_slice_sum`、实二次特征乘积无关性 `realChar_mul_reflect`、零均值对比双抵消 `multiOrbit_double_cancel` 与三项全抵消 `multiOrbit_triple_cancel`、理想均匀与经验边际参照桥接 `kl_ideal_empirical_bridge`、多轨道均匀参照 $chi^2$ 上界 `multiOrbit_J_sandwich`、模 5 双通道夹逼 `mod5_J_sandwich`、初等 Chebyshev 归纳的 $k$ 阶 Hölder–Rényi 转移界 `holder_renyi_transfer`、无进位 $b$ 进制唯一性 `baseEval_eq_iff` 与逐位相等 `noCarry_digit_sums_eq`、反射奇投影–Bhattacharyya 恒等式 `reflection_bhattacharyya_id`、素数坐标扩维相对熵 `primeCoord_expansion_kl` 以及邻域异常传播矛盾 `anomaly_propagation_contradiction`。
 
-#strong[作为显式前提、未在 Lean 内证成的外部输入：] 引理 K（依赖 Siegel–Walfisz 定理 [79]，Mathlib 尚无）以及 $4 times 10^(18)$ 以内的计算验证 [7]。
+#strong[作为显式前提、未在 Lean 内证成的外部输入：] 引理 K（依赖 Siegel–Walfisz 定理 [79]，Mathlib 尚无）、附录 I.3–I.4 的解析主/次弧输入（Siegel 与 Siegel–Walfisz 定理 [79] 及 Vaughan 次弧指数和估计 [80]）以及 $4 times 10^(18)$ 以内的计算验证 [7]。
 
-#strong[未形式化部分：] 命题 D（HL-AP $==>$ 熵公设）、命题 F（几乎所有偶数无条件熵渐近，依赖 Salmensuu 定理 1.4 [78] 与 Siegel–Walfisz 定理 [79]）、稀疏删除集合构造（附录 A.8）、$hat(I)_(w(N)) (N) < 1$ 的可判定性（附录 A.9）与数值表。
+#strong[未形式化部分：] 命题 D（HL-AP $==>$ 熵公设）、命题 F（几乎所有偶数无条件熵渐近，依赖 Salmensuu 定理 1.4 [78] 与 Siegel–Walfisz 定理 [79]）、稀疏删除集合构造（附录 A.8）、$hat(I)_(w(N)) (N) < 1$ 的可判定性（附录 A.9）、附录 I 的解析积分步骤与数值表。
 
 #strong[与正文记号的细微差异：] Lean 中样本空间取 `0 ≤ n < N` 且 `gcd(N, n) = 1`（$N >= 2$ 时与正文一致）；正文中 $K = 0$ 时约定 $hat(I) = +infinity$，而 Lean 中除以 $0$ 返回 $0$，故相关公设与定理显式要求 $0 < K$；`Real.log 0 = 0` 与正文 $0 ln 0 = 0$ 约定完全一致。
 
 = 数值表与可复现计算方法 <app:numerical>
 
 #[
-#set par(spacing: 0.55em)
-#show figure: set block(above: 0.55em, below: 0.55em)
-#set list(spacing: 0.25em)
+#set par(spacing: 0.42em, leading: 0.7em)
+#show figure: set block(above: 0.4em, below: 0.4em)
+#set list(spacing: 0.16em)
+#show math.equation.where(block: true): set block(above: 0.45em, below: 0.45em)
 @tab:empirical-full 报告了分辨率 $w in \{1, 3, 5, 7, 11, 13\}$ 下四个代表性偶数的归一化剩余信息量 $hat(I)_w (N)$（由脚本 `paper/compute_info.py` 精确计算；若环境未安装 `numpy`，自动回退至纯 Python 标准库实现）。同时，实际与预测接触率之比 $R \/ K$ 在 $N = 10^6$ 与 $N = 10^7$ 处均从 $w = 1$ 时的约 $0.70$ 单调上升至 $w = 13$ 时的约 $0.98$。
 
 #figure(
@@ -892,12 +894,18 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 ]
 
 #strong[复现指令：]
+#v(0.35em)
+#[
+#set text(size: 9.2pt)
+#set list(spacing: 0.22em)
 - 计算 @tab:empirical-full：`python3 paper/compute_info.py 1000000 1000002 10000000 30030000`
 - 计算命题 C′ 分解与多模数随机置换基线校准：`python3 paper/compute_info.py --diagnose`
 - 计算 @tab:ulam（Ulam 螺旋二次多项式检验，纯 Python 标准库）：`python3 paper/ulam_check.py`
 - 核查第 6.3 节三变量反例（精确有理数与高精度自然对数）：`python3 paper/check_kl_converse.py`
+- 核查附录 I 多轨道双抵消、三重表出与二次稀疏族数值检验（纯 Python 标准库）：`python3 paper/check_multiorbit.py`
 - 重新生成图 1–8：`python3 paper/figures/make_figures.py`
 - 编译本文 PDF（需 Noto Serif/Sans CJK SC 字体）：`typst compile paper/extremely-stupid-proof.typ`
+]
 ]
 
 = 方法说明与多模型协作记录 <app:collab>
@@ -917,7 +925,7 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 
 == 全文通俗导读（TL;DR）：我们究竟做了什么，又为什么要这样做
 
-#strong[一句话定位。] #strong[本文没有无条件证明哥德巴赫猜想。] 我们所做的，是提出一条显式的“局部–整体剩余熵公设”，用机器可验证的形式化证明阐明它如何推出充分大偶数的哥德巴赫表示，再把单侧判据精确地改写为两个不同素数的配对问题；更重要的是，我们以它为原点，把过去百年间高度专业化的数论名作重新排列在同一张#strong[可视化的放宽坐标系]上。
+#strong[一句话定位。] #strong[本文没有无条件证明哥德巴赫猜想。] 我们所做的，是提出一条显式的“局部–整体剩余熵公设”，构建简称为#strong[剩余熵几何]（#emph[Residual Entropy Geometry]）的信息几何分析框架，用机器可验证的形式化证明阐明它如何推出充分大偶数的哥德巴赫表示，再把单侧判据精确地改写为两个不同素数的配对问题；更重要的是，我们以它为原点，把过去百年间高度专业化的数论名作重新排列在同一张#strong[可视化的放宽坐标系]上。
 
 #strong[核心目标与“数形结合”的人机协同。] 本文希望贡献的核心价值，在于提供一个#strong[新的思考维度]——这恰恰是当前 AI 最不擅长自发提出的东西。模型擅长在既有专业框架内演算，却很难自己跳出常规定义去重新选定观察坐标；而一旦选定了合适的新坐标，散落于各篇艰深论文中的定理便能互相照亮，露出彼此共享的边界、新问题与新思路。正如华罗庚先生所说：“#strong[数缺形时少直觉，形少数时难入微。]”[66] 在过去，一名研究者往往必须同时掌握这两种思维；初学者更是经常需要等待前辈向他展示概念背后的“形”，才能真正跨过抽象符号的门槛——就像《爱与数学》[67] 中，数学家叶夫根尼·彼得罗夫（Evgeny Evgenievich Petrov）在科洛姆纳抛开枯燥公理，用正方形桌面的对称性与夸克“八重道”图形（“形”）让十六岁的爱德华·弗伦克尔（Edward Frenkel）瞬间读懂抽象的对称群 $upright("SU")(3)$。今天，AI 第一次得以在#strong[两个方向上同时]辅助研究者：一边借助 Lean 4 形式化证明与数值脚本把“数”推向滴水不漏的“入微”精度，一边借助空间图景与统一坐标系把“形”直观地呈现出来，帮助跨领域研究者进入陌生领域，并将可能有价值的观点以符合学术规范的方式表达出来。
 
@@ -1013,7 +1021,7 @@ $ cal(S)_N : quad exp(bold(e) dot bold(w)) + exp(bold(f) dot bold(w)) = N $
 
 #strong[“不发生集体闪避反相共振”落回自然数空间的两种具体表现.] 将上述无穷维几何条件投影回标准自然数轴 $NN$，它恰好对应两种彼此等价的具体现象：
 1. #emph[空间位置表现（以 $0$ 为锚点的筛网拒绝围绕 $N\/2$ 全局拉链错齿）]：$NN$ 上的素数与半素数是由以原点 $0$ 为锚点、周期分别为 $2, 3, 5, dots$ 的埃拉托斯特尼筛法定位的，与远处任意指定的中点 $N\/2$ 并无预设相位锁定。所谓“集体闪避”，就是存在某个充分大偶数 $N$，使得 $(1, N\/2)$ 内约 $N \/ (2 ln N)$ 个素数经 $N\/2$ 镜面对折后，百分之百无一例外地落在合数 $N - p$（尤其是与素数共享全部小模同余影子的第 $2$ 球面半素数）之上，围绕 $N\/2$ 拼成一条零缺陷的拉链错齿构型。
-2. #emph[频域波动表现（傅里叶余弧杂波拒绝在 $N$ 处相干反相抵消主项）]：在圆法积分 $sum_(p + q = N) (ln p)(ln q) = integral_0^1 S(alpha)^2 e^(-2 pi i N alpha) dif alpha$ 中，有理数附近的主弧给出正的预测主项 $frak(S)(N) N$（对应无权计数约 $frak(S)(N) N \/ (ln N)^2$）。所谓“集体闪避反相共振”，等价于无理数附近余弧上的高频素数杂波在相位 $e^(-2 pi i N alpha)$ 处发生精密相干聚焦，恰产生幅值为 $-frak(S)(N) N$ 的负尖峰，将正主项精确抵消归零。
+2. #emph[频域波动表现（傅里叶余弧杂波拒绝在 $N$ 处相干反相抵消主项）]：在圆法积分 $sum_(p + q = N) (ln p)(ln q) = integral_0^1 S(alpha)^2 e^(-2 pi i N alpha) dif alpha$ 中，小分母有理数附近的主弧给出预测主项 $frak(S)(N) N$（对应无权计数约 $frak(S)(N) N \/ (ln N)^2$），其补集余弧亦包含大分母有理数。若某偶数处加权计数归零，精确恒等式是余弧积分等于主弧积分之相反数；将主弧积分替换为预测主项 $frak(S)(N) N$ 时，须同时保留主弧近似误差。所谓“集体闪避反相共振”，即指余弧（含该近似误差）在相位 $e^(-2 pi i N alpha)$ 处发生精密相干抵消，将正主项精确压零。
 
 == 零密度例外集与空集之隔：定理、假命题与独立公设的三分判据 <sec:trichotomy>
 
@@ -1034,6 +1042,131 @@ $ cal(S)_N : quad exp(bold(e) dot bold(w)) + exp(bold(f) dot bold(w)) = N $
     [给定一致公理 $T$，同时存在 $cal(E)(cal(M)_1) = emptyset$ 与 $cal(E)(cal(M)_2) != emptyset$ 的合法模型], [#strong[相对于 $T$ 的独立公设]], [若 $T supset.eq Q$，反例必位于非标准层 $M_2 without NN$，标准层仍有 $cal(E)(NN) = emptyset$（对 $Pi_3$ 公设 $E$ 则无此坍缩）],
   ),
 ) <tab:trichotomy>
+]
+
+= 剩余熵几何框架的潜力 <app:potential>
+
+#[
+#set par(spacing: 0.56em, leading: 0.69em)
+#show figure: set block(above: 0.55em, below: 0.55em)
+#show math.equation.where(block: true): set block(above: 0.52em, below: 0.52em)
+#set list(spacing: 0.32em)
+
+#remark(title: "定位与验证边界")[
+  本附录汇集并提炼仓库后续探索（PR #6、#7、#8）及推广版多轨道分析的核心数学成果，展示#strong[剩余熵几何]框架如何超出“改写猜想本身”，生成一批可证伪的目标、无条件的稀疏序列定理与跨领域诊断工具。本附录严格区分两类依据：代数、CRT、谐波插值、KL 桥接、Rényi 碰撞熵转移与传播矛盾等核心均已在 `lean/GoldbachEntropy/MultiOrbit.lean` 中零 `sorry` 形式化核验（共 14 条定理，见附录 D）；解析主/次弧积分仍显式依赖经典教材结果（Siegel 与 Siegel–Walfisz 定理 [79]、Vaughan 次弧估计 [80]）。未经同行评审的外部博客与网络手稿未纳入本附录正式参考文献。
+]
+
+== 三重等价表出与素数坐标扩维的精确信息代价
+
+沿附录 H.3 的素数坐标系，记前 $k$ 个素数生成的乘法半群为 $S_k$（含空积 $1$）。其首个未覆盖正整数必为 $p_(k + 1)$（若最小遗漏数为合数，其真因子已能生成之）。对任意 $s > 0$，在 $S_k$ 上赋予吉布斯–欧拉概率分布 $P_(k, s) (n) = n^(-s) \/ Z_k (s)$，其中 $Z_k (s) = product_(j <= k) (1 - p_j^(-s))^(-1)$。此时各素因子指数彼此独立且服从几何分布；在 $s = 1$ 的形式极限下，$P_(k, 1) (p_j divides n) = 1 \/ p_j$，因此 $ln p_j$ 恰为“被 $p_j$ 整除”的自信息。将旧分布 $P_(k, s)$ 嵌入新坐标为零的超平面，则扩维前后的相对熵满足精确恒等式（`primeCoord_expansion_kl`）：
+$ D(P_(k, s) || P_(k + 1, s)) = -ln(1 - p_(k + 1)^(-s)). $
+对 $s > 1$ 取全素数分布 $P_s (n) = n^(-s) \/ zeta(s)$，因其余项为 $o(p_(k + 1)^(-s))$，故 $lim_(s -> infinity) (-s^(-1) ln D(P_(k, s) || P_s)) = ln p_(k + 1)$。这一关系把“扩增新素数轴”精确量化为信息代价（例如由 $2, 3$ 扩至 $5$ 时新增层占 $1\/5$，扩维相对熵为 $ln(5\/4)$）。
+
+另一方面，在 $1 <= n < N$ 上任取非负非零权 $f$，令 $R f(n) = f(N - n)$、$P_- = (I - R) \/ 2$ 为反射奇子空间的正交投影，$Z = sum_n f(n)^2$、$P(n) = f(n)^2 \/ Z$、$P^R (n) = P(N - n)$，并置 $S_f (alpha) = sum_n f(n) e(n alpha)$（$e(t) = exp(2 pi i t)$）。则有如下连接圆法、奇投影与半阶 Rényi 散度的三重等价恒等式（后两等式已由 `reflection_bhattacharyya_id` 验证）：
+$ 1 / Z integral_0^1 S_f (alpha)^2 e(-N alpha) dif alpha &= (chevron.l f, R f chevron.r) / Z = 1 - (2 norm(P_- f)_2^2) / Z \ &= sum_n sqrt(P(n) P^R (n)) = exp(-1 / 2 D_(1\/2) (P || P^R)). $
+在模 $N$ 单位群上，反射奇子空间由 $chi(-1) = -1$ 的 Dirichlet 特征张成。进一步引入连续衰减权 $f_t (n) = exp(-t(Omega(n) - 1))$（$2 <= n <= N - 2, gcd(n, N) = 1$），因左右素因子向量支撑不交，$t -> infinity$ 时最小指数项占优，给出
+$ lim_(t -> infinity) (D_(1\/2) (P_t || P_t^R)) / (2 t) = min_(2 <= n <= N - 2 \ gcd(n, N) = 1) (Omega(n) + Omega(N - n) - 2). $
+由陈氏定理的计数形式 [5, 45]，该极限对充分大偶数只可能取值 $0$ 或 $1$，前者等价于存在不同素数的表示。这一恒等式将“谱奇投影”与“素数坐标 $ell^1$ 距离”严格焊接在一起。
+
+== 五项可证伪算术相关性目标与筛法熵罚诊断
+
+为把抽象的剩余熵公设转化为可与经典解析数论基准逐项比对的硬指标，@tab:five-targets 汇总并修正了 PR #6 提出的五项定量目标（统一采用有序表示计数 $r(N)$ 与 Hardy–Littlewood 主项 $M(N) = 2 C_2 product_(ell divides N, ell > 2) ((ell - 1) \/ (ell - 2)) N \/ (ln N)^2$）。
+
+#block(breakable: false)[
+#figure(
+  caption: [剩余熵几何框架下的五项可证伪算术相关性目标及其修正定位。],
+  booktabs-table(
+    columns: (0.6fr, 1.5fr, 1.4fr, 1.7fr),
+    align: (center, left, left, left),
+    header: ([编号], [原始目标（PR #6）], [关键代数/信息界], [本框架下的修正定位与进展]),
+    [1], [模 5 双通道抵消（$10 divides N$）：$Delta(N) = A - B = o(M)$], [$Delta^2 \/ (2 M T) <= J_5 <= Delta^2 \/ (M T) <= |Delta| \/ M$（`mod5_J_sandwich`）], [由 `kl_ideal_empirical_bridge` 显式弥合理想 $(1\/2, 1\/2)$ 与经验边际之差 $delta$；见 @tab:multiorbit-checks 与定理 I.1],
+    [2], [跨尺度变化：$I_k - I_(k+1) = I(xi; Z | T_k) - I(xi; Z | eta, T_k)$], [附录 E 证实 $w$ 过大时稀疏性使 $hat(I)_w$ 反弹], [放弃 $k -> infinity$ 单调收缩预期，改写为 Tao 式总熵预算鸽巢引理：存在低增量好尺度 $k^*$],
+    [3], [右支上界：$limsup hat(I) <= c ==> r <= (alpha(c) + o(1)) M$], [$psi(alpha(c)) = c$；$alpha(1) = e approx 2.7183$（对比 Lichtman [41] 的 $3.3907$）], [因 $hat(I) >= psi(s)$，反转用途为#strong[极端筛权重诊断]：度量推过 $s > 2$ 的伪权重必付的 $J + U$ 熵罚下界],
+    [4], [平移构型（孪生素数）：$limsup hat(I)_("shift") <= 1$], [若成立则上界系数降至 $e$（对比 [41] 的 $3.2290$）], [同目标 3，用作平移奇偶障碍的定量诊断，不自动蕴含无穷多对孪生素数],
+    [5], [逐点存在阈值：$K_w (N) > 0$ 且 $hat(I)_w (N) < 1$], [定理 A：$r^*(N) > 0$（严于 $limsup <= 1$）], [明确与均值结果（命题 F、命题 I.2）的分界；需额外传播机制（见 I.5）],
+  ),
+) <tab:five-targets>
+]
+
+特别地，目标 1 中的 `kl_ideal_empirical_bridge`（已形式化）保证：只要经验边际分布 $mu$ 在 $G$ 条好轨道上满足 $|ln(|G| mu_t)| <= delta$，则 $|D(nu || mu) - D(nu || u_G)| <= delta$；结合 Siegel–Walfisz 定理，在慢增模数 $W(N) <= (ln N)^3$ 下 $delta = O(exp(-c sqrt(ln N)))$，从而严格打通了理想等权参照 $J_W^("eq")$ 与命题 C′ 经验边际项 $J_w$。
+
+== 推广版多轨道 Siegel 零点双抵消与极稀疏样本族定理
+
+模 5（PR #7）是“交换对称不强制各好轨道相等”的最小素数模。本节将其系统推广至任意固定无平方因子偶模 $W = 2 ell_1 dots ell_k$（如 $W = 6, 10, 14, 30, 210, dots$），并严格厘清整除锁相条件 $W divides N$ 的作用边界。
+
+记 $cal(N)_(X, W) = [X, 2 X] inter W ZZ$，$L = ln X$。对 $N in cal(N)_(X, W)$，好轨道集合恰为模 $W$ 单位群 $G = (ZZ \/ W ZZ)^times$（共 $phi(W)$ 条），且反射映射为 $t mapsto -t mod W$。记 $r_t (N)$ 为首项满足 $p equiv t (op("mod") W)$ 的有序素数对个数，$T(N) = sum_(t in G) r_t (N)$，理想等权分布相对熵为
+$ J_W^("eq") (N) = T(N) / M(N) D( (r_t (N) \/ T(N))_(t in G) || (1 \/ phi(W))_(t in G) ) quad (T(N) > 0; T(N) = 0 "时取" 0). $
+对 $cal(N)_(X, W)$ 上任意概率分布 $nu$ 及整数 $h >= 1$，记 $C_h (nu) = sum_m pi_h (m)^2 = e^(-H_2 (pi_h))$ 为 $h$ 次独立抽样之和的二阶 Rényi 碰撞概率。
+
+#theorem(num: "I.1", title: "固定模多轨道 Siegel 零点双抵消与 Rényi 碰撞界")[
+  固定无平方因子偶数 $W >= 6$。存在绝对常数 $c > 0$，使得对每个固定 $D > 0$、每个整数 $h >= 1$ 及 $cal(N)_(X, W)$ 上任意概率分布 $nu$，无条件地有
+  $ bb(E)_nu [ J_W^("eq") (N) ] lt.double_(W, D) L^(-D) + L^2 ( X C_h (nu) exp(-c sqrt(L)) )^(1 \/ (2 h)), $
+  且任意零均值对比 $Delta_c (N) = sum_(t in G) c_t r_t (N)$（$sum_(t in G) c_t = 0$）满足同阶上界 $bb(E)_nu (|Delta_c| \/ M) lt.double_(W, c, D) L^(-D) + L^2 (X C_h (nu) e^(-c sqrt(L)))^(1\/(2h))$。隐含常数与 $h, nu$ 无关，因使用 Siegel 定理 [79, 推论 11.15] 而非有效。
+]
+
+#proof[
+  记 $S_t (alpha) = sum_(p <= 2 X, p equiv t (W)) e(p alpha)$，$F_c (alpha) = sum_(t in G) c_t S_t (alpha) S_(-t) (alpha)$，则正交性给出 $Delta_c (N) = integral_0^1 F_c (alpha) e(-N alpha) dif alpha$。取 $P = exp(eta sqrt(L))$（$eta > 0$ 足够小），主弧 $frak(M)$ 为既约 $a \/ q$（$q <= P$）旁半径 $P \/ X$ 的并，补集为次弧 $frak(m)$。
+
+  #strong[(i) 主弧双抵消与三项全抵消.] 在主弧 $alpha = a \/ q + theta$ 上置 $Q = op("lcm")(q, W) <= W P$。由等差数列素数定理的例外零点统一形式 [79, 推论 11.10、11.15、11.20]，至多存在一个导子 $r <= W P$ 的本原实特征 $chi$ 贡献例外项 $V_beta$，于是 $S_t = U_t V_1 - V'_t V_beta + O(Q^2 X e^(-c_0 sqrt(L)) + sqrt(X))$。若某个奇素数 $ell divides W$ 满足 $ell^2 divides q$，平移 $u mapsto u + Q \/ ell$ 保持特征值与模 $W$ 余数而乘以非平凡相位，故 $U_t = V'_t = 0$。其余情形下令 $q = q_W d$（$q_W divides W$，且 $gcd(d, W \/ 2) = 1$），由 CRT 分解（`crt_unit_slice_sum`）及加性相位乘积公式（`addPhase_mul_reflect`），有 $U_t = C omega(t)$、$V'_t = D psi_W (t) omega(t)$，其中 $omega(t) omega(-t) = omega(0) = 1$，而实二次特征在 $W divides N$ 下满足 $psi_W (t) psi_W (-t) = psi_W (-1) in \{plus.minus 1\}$（`realChar_mul_reflect`）。
+
+  代入零均值对比 $F_c$ 的主弧主项并应用 `multiOrbit_double_cancel`，#strong[$1 times 1$ 主项与 $beta times beta$ Siegel 平方项同时精确归零]，仅余交叉项
+  $ -(C D (1 + psi_W (-1)) V_1 V_beta) sum_(t in G) c_t psi_W (t). $
+  若 $gcd(r, W \/ 2) = 1$（$psi_W$ 为常函数）或 $psi_W (-1) = -1$（如 $W = 6, 14$），由 `multiOrbit_triple_cancel` 知交叉项亦#strong[恒为零]；其余情形下令 $r_W = gcd(r, W \/ 2) > 1$、$r_0 = r \/ r_W$（与 $W$ 的奇部互素），本原 Gauss 和界给出 $|D| <= O_W (sqrt(r_0) \/ phi(Q))$，对 $r_0 divides d <= P$ 求和与 $integral |V_1 V_beta| dif theta lt.double X \/ L^2$ 结合，得总贡献 $O_W ((X \/ L^2) (sqrt(r_0) \/ phi(r_0)) ln(2 P))$。再由 Siegel 定理 $1 - beta gt.double_epsilon r^(-epsilon)$ 与 $1 - beta < b \/ sqrt(L)$ 得 $r_0 gt.double_H L^H$，取 $H$ 足够大即压至 $O_(W, D) (X L^(-D - 2))$。
+
+  #strong[(ii) 次弧与 Rényi 碰撞转移.] 由加性特征展开与 Vaughan 指数和估计 [80, 定理 3.1]（$Q_0 = floor(X \/ sqrt(P))$），得 $sup_(frak(m)) |F_c| lt.double_W X^2 exp(-c_1 sqrt(L))$，而 Parseval 给出 $norm(F_c)_1 lt.double_W X \/ L$。记 $Z(alpha) = sum_N nu(N) z_N e(-N alpha)$（$|z_N| <= 1$），正交性给出 $integral_0^1 |Z|^(2 h) dif alpha <= C_h (nu)$。应用 Hölder–Rényi 转移（离散形式已由 `holder_renyi_transfer` 验证）及 $M gt.double X \/ L^2$，即得 $|Delta_c| \/ M$ 之界；最后由多轨道均匀参照 $chi^2$ 上界（`multiOrbit_J_sandwich`）与 $|r_t - T \/ phi(W)| <= |Delta_(delta_t - 1\/phi(W))|$（当 $T = O(M)$）即推出 $bb(E)_nu [J_W^("eq")]$ 的同阶上界。
+]
+
+#strong[极稀疏应用（$X^(o(1))$ 牛顿幂和族）.] 沿用 PR #7 第 10 节的构造，取 $h = floor(L^(1\/3))$、$b = h p$（$p > h$ 为素数）、$m_a = sum_(j=1)^h [a^j]_p b^(j-1)$ 及 $N_a = N_0 + W m_a in cal(N)_(X, W)$。由无进位数字和唯一性（`baseEval_eq_iff` 与 `noCarry_digit_sums_eq`）及模 $p$ 上 Newton 恒等式，同和元组必具同一多重集，故 $C_h <= h! \/ p^h$ 且样本量仅 $p = exp((1 + o(1)) L^(2\/3)) = X^(o(1))$，仍满足 $bb(E)_a [J_W^("eq") (N_a)] lt.double_(W, D) L^(-D)$。
+
+#remark(title: [非整除情形 $W divides.not N$ 的 Ramanujan 和障碍])[
+  在亚指数主弧 $P = exp(eta sqrt(L))$ 下，$W divides N$ 并非纯粹为了行文方便。若某个奇素数 $ell divides gcd(r, W)$ 而 $ell divides.not N$，则 $chi_ell (t) chi_ell (N - t)$ 依赖于轨道 $t$，$beta times beta$ 平方项不再恒消。此时对 $a' in (ZZ \/ r_0 m ZZ)^times$ 求和会出现 Ramanujan 和因子 $r_0 |c_(r_0) (N)| \/ phi(r_0)^2 <= r_0 gcd(r_0, N) \/ phi(r_0)^2$，在典型 $N$（$gcd(r_0, N) <= r_0^(1\/2)$）上仍能衰减，但在刻意选取的 $r_0 divides N$ 子序列上却未必衰减。下节（I.4 节）表明，当碰撞熵给出 $1\/X$ 幂次节省时，可改用多项对数主弧彻底绕开 Siegel 零点。
+]
+
+== 二次稀疏序列与任意中心素数平方邻域的无条件全熵渐近
+
+对于密度仅 $sqrt(X)$ 的二次稀疏序列，二阶碰撞概率 $C_2 (nu)$ 自带 $X^(-1)$ 量级节省，不再需要亚指数主弧 $P = exp(eta sqrt(L))$——仅需多项对数主弧 $P = L^C$ 即可压垮次弧！此时 $Q = op("lcm")(q, W(N)) <= L^(C + 3)$ 整体落入 #strong[Siegel–Walfisz 无例外项区域]，且无需 $W divides N$ 条件即可直接控制命题 C′ 的完整归一化剩余熵 $hat(I)_(w(m)) (m)$。
+
+#proposition(num: "I.2", title: "二次稀疏序列与素数平方邻域的无条件全熵收敛")[
+  设 $w(m) = max(1, floor(log_2 floor(log_2 m)))$，并固定任意 $D > 0$ 与 $beta > 0$：
+  1. #strong[平方序列 $N = 2 m^2$：] 对 $X <= 2 m^2 <= 2 X$ 上的均匀样本，除至多 $O_D (L^(-D))$ 比例的例外样本外，其余样本同时满足 $r^*(N) gt.double N \/ (ln N)^2$、$J_(w(N)) (N) lt.double_D (ln N)^(-2 D)$ 与 $hat(I)_(w(N)) (N) = O(1 \/ w(N)^2) -> 0$。
+  2. #strong[任意中心素数平方邻域 $m_p = N_0 + 2 p^2$（推广 PR #8）：] 对#emph[每个]充分大的偶数中心 $N_0$，令 $Y = sqrt(N_0) \/ (ln N_0)^beta$，在 $Y < p <= 2 Y$ 的素数上均匀取样，则除至多 $O_(beta, D) (L^(-D))$ 比例外，上述三式对中心 $N_0$ 一致成立。特别地，若 $10 divides N_0$ 且取 $m_p = N_0 + 10 p^2$，则按真实表示数归一化的模 5 失衡度 $b(m_p) = |Delta| \/ T$（$T = 0$ 时置 $1$）满足 $bb(E)_p b(m_p) lt.double_(beta, D) L^(-D)$。
+]
+
+#proof[
+  记 $C_2$ 为样本分布的两样本和碰撞概率。对平方序列 $N = 2 m^2$，碰撞等价于 $a^2 - c^2 = d^2 - b^2$，零差贡献 $K^2$，非零差每侧至多 $tau(|k|)$，结合 $sum_(k <= X) tau(k)^2 lt.double X L^3$ 得 $C_2 lt.double L^3 \/ X$；对素数平方邻域 $m_p = N_0 + 2 p^2$（或 $10 p^2$），同理得 $C_2 lt.double L^(7 + 2 beta) \/ N_0$。取 $P = L^C$，对次弧使用 Vaughan 估计 [80] 与 $h = 2$ 的四次矩 Hölder 转移（`holder_renyi_transfer`），得 $bb(E)_nu |E_F (m)| lt.double_(A, beta) X L^(-A)$（$A$ 可任取大）。
+
+  主弧上因 $W <= L^3$，有 $Q = op("lcm")(q, W) <= L^(C + 3)$，Siegel–Walfisz 定理 [79, 推论 11.20] 无例外零点项。由 `addPhase_mul_reflect` 与 `crt_unit_slice_sum`，$1 times 1$ 相位乘积 $omega(t) omega(m - t) = omega(m)$ 对所有 $Phi_W (m)$ 条好轨道恒定（#strong[无需 $W divides m$]）。将 $q = q_W q'$ 按 $gcd(q', W) = 1$ 与 $q_W divides W$ 分组，逐素数核验即得精确奇异级数恒等式
+  $ 1 / (Phi_W (m)) sum_(q_W divides W) (mu(q_W q')^2 c_(q_W q') (m)) / (phi(q_W q')^2) = W / (phi(W)^2) dot (mu(q')^2 c_(q') (m)) / (phi(q')^2). $
+  对总计数 $S^2$ 的截断奇异级数，拆出 $q = a b$（$a divides m, gcd(b, m) = 1$），内和满足 $sum_(b <= P\/a, (b, m)=1) mu(b) \/ phi(b)^2 >= 2 - product_(ell > 2)(1 + (ell - 1)^(-2)) >= 2 - e^(pi^2 \/ 24) > 0.491$，给出一致正下界 $T(m) gt.double m \/ (ln m)^2$。再由 Markov 不等式剔除 $O(L^(-D))$ 比例样本后，每条好轨道的配对计数误差均不超过 $O(m \/ L^(A\/2))$，直接代入命题 F 证明的第 3–5 步（附录 A.12）即得 $J_(w(m)) (m) lt.double_D (ln m)^(-2 D)$ 与 $hat(I)_(w(m)) (m) = O(1 \/ w(m)^2)$。
+]
+
+需要强调，密度为零的经典例外集定理（如命题 F 与 Montgomery–Vaughan [6] 的 $O(X^(1 - delta))$）对总基数仅 $sqrt(X)$ 的 $N = 2 m^2$ 完全失效，而命题 I.2 则无条件地确立了其上几乎所有点的完整剩余熵收敛。@tab:multiorbit-checks 报告了脚本 `paper/check_multiorbit.py` 的全部有限复核结果。
+
+#block(breakable: false)[
+#figure(
+  caption: [附录 I 的有限代数恒等式、无进位碰撞上界与二次稀疏族数值复核（`paper/check_multiorbit.py`）。],
+  booktabs-table(
+    columns: (1.7fr, 1.3fr, 2.0fr),
+    align: (left, left, left),
+    header: ([检验项目], [样本 / 参数], [实测结果]),
+    [$W divides N$ 双/三项抵消], [$W in \{6, 10, 14, 30\}, q <= 45$], [14,896 组全通过（1,872 组混合项非零）],
+    [任意偶数 $1 times 1$ 与分组奇异级数], [$W in \{6, 10, 14, 30\}, q <= 45$], [37,680 组常性 + 150 组分组全通过],
+    [三重表出与截断奇异级数下界], [$N <= 200$, 截断 $1..120$], [96 偶数全通过；下界 $>= 0.491322$],
+    [牛顿幂和 $b = h p$ 无进位族], [$(h, p) = (5, 13)$（4 组全测）], [6,188 和；$C_5 = 0.000217 <= 5! \/ 13^5 = 0.000323$],
+    [$W = 30$（8 轨道）牛顿样本族], [$N_0 = 555 thin 660, h = 3, p = 7$], [$min r^* =$ 13,452；均值 $hat(I)_(30) = 0.004351$, $J_(30)^("eq") = 0.000069$],
+    [二次稀疏序列 $N = 2 m^2$], [$500 <= m <= 707$ ($K = 208$)], [$C_2 = 0.000050$, $min r^* =$ 4,550, 均值 $hat(I)_6 = 0.011573$, $hat(I)_(30) = 0.004224$],
+    [素数平方邻域 $10^6 + 2 p^2$], [$Y < p <= 2 Y$ ($K = 14$)], [$C_2 = 0.010985$, $min r^* =$ 16,338, 均值 $hat(I)_6 = 0.012938$, $hat(I)_(30) = 0.004026$],
+  ),
+) <tab:multiorbit-checks>
+]
+
+== 从邻域均值到逐点中心的传播缺口与跨领域试验场
+
+命题 I.2 已为每个足够大中心 $N$ 的稀疏邻域建立了极强的一致均值界，但“从邻域回到单个中心”仍存在清晰的逻辑断层。记 $V_N = bb(E)_p |b(N) - b(m_p)|$，由已形式化的 `anomaly_propagation_contradiction` 可得反三角不等式 $|V_N - b(N)| <= bb(E)_p b(m_p) lt.double_(beta, D) L^(-D)$，并得到一条可证伪的#strong[异常传播充分条件]：若对每个 $epsilon > 0$ 存在固定 $a > 0$，使一切充分大中心一旦满足 $b(N) >= epsilon$ 便至少有 $L^(-a)$ 比例的邻点满足 $b(m_p) >= epsilon \/ 2$，则取 $D > a$ 即可由 Markov 不等式导出矛盾并证得逐点 $b(N) -> 0$。然而，在已有均值界下该条件在逻辑上等价于 $b(N) -> 0$ 本身（反向因前件最终为空）；要突破这一步，必须依赖关于素数的额外算术传播机制，而单靠任何仅控制碰撞能量的抽象函数论皆无法排除孤立尖峰。
+
+最后，剩余熵几何所提炼的“生成规则–几何坐标–信息量”三元组在邻近领域亦可充当统一的试验场：
+- #strong[布尔约数立方体与平均谱陷阱（Tao [12]）：] 固定 $k >= 3$，取 $Q_k = product_(j=1)^k p_j$，其约数构成 $k$ 维布尔立方体，乘除素因子对应翻转坐标位。在 $N = 2 Q_k + 10 n$ 的镜像下定义 $f_n (d) = (-1)^(Omega(N - d))$，由 Tao 的对数平均两点 Chowla 定理 [12]，不同约数的交叉项在对数平均下归零，从而每个归一化 Walsh 系数平方的均值趋于 $2^(-k)$、平均影响量 $bb(E)_X^(log) [I(f_n)] -> k \/ 2$。然而“平均谱均匀”并不足以保证个体高熵（正如均匀随机抽取单一 Walsh 特征时，平均谱完全均匀而个体谱熵恒为零），这再次印证了从平均跨越到逐点所需的额外刚性。
+- #strong[动力系统与布尔分析的平行边界：] 在 Furstenberg 的 $times 2, times 3$ 不变测度猜想 [81] 中，前两根素数轴在圆周上产生 $x mapsto 2^a 3^b x mod 1$；Rudolph 定理 [82] 证明了只要至少一个变换具有正的动力系统熵（且联合遍历），唯一无原子共同不变测度必为均匀 Lebesgue 测度，真正困难的壁垒恰好落在“零熵”情形。在理论计算机中，Friedgut–Kalai 的傅里叶熵与影响量猜想 [83] 则试图以布尔立方体的边界敏感度 $I(f)$ 控制频谱 Shannon 熵 $H(hat(f)^2)$。这些经典问题与二元哥德巴赫猜想共同表明：剩余熵几何的真正潜力，不在于替代深厚的专门技术，而在于把分散的“生成规则、覆盖对称性与反常传播缺口”投影到同一张精确可核验的坐标图上。
 ]
 
 #heading(level: 1, numbering: none)[参考文献]
@@ -1117,3 +1250,7 @@ $ cal(S)_N : quad exp(bold(e) dot bold(w)) + exp(bold(f) dot bold(w)) = N $
 #bib-item(77)[D. Biljakovic, M. Kochetov, S. Kuhlmann. #link("https://www.math.uni-konstanz.de/~kuhlmann/downloads/EXP_INT8.pdf")[Primes and irreducibles in truncation integer parts of real closed fields]. In #emph[Logic, Algebra and Arithmetic], Lecture Notes in Logic 26 (2006), 42–64.]
 #bib-item(78)[J. Salmensuu. The Goldbach conjecture with summands in arithmetic progressions. #emph[The Quarterly Journal of Mathematics] 73 (2022), no. 4, 1375–1401. arXiv:2106.00778.]
 #bib-item(79)[H. L. Montgomery, R. C. Vaughan. #emph[Multiplicative Number Theory I. Classical Theory]. Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, Cambridge, 2007.]
+#bib-item(80)[R. C. Vaughan. #emph[The Hardy–Littlewood Method], 2nd ed. Cambridge Tracts in Mathematics 125, Cambridge University Press, Cambridge, 1997.]
+#bib-item(81)[H. Furstenberg. Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation. #emph[Mathematical Systems Theory] 1 (1967), 1–49.]
+#bib-item(82)[D. J. Rudolph. $times 2$ and $times 3$ invariant measures and entropy. #emph[Ergodic Theory and Dynamical Systems] 10 (1990), no. 2, 395–406.]
+#bib-item(83)[E. Friedgut, G. Kalai. Every monotone graph property has a sharp threshold. #emph[Proceedings of the American Mathematical Society] 124 (1996), no. 10, 2993–3002.]

@@ -2,6 +2,7 @@ import GoldbachEntropy.Basic
 import GoldbachEntropy.Slim
 import GoldbachEntropy.General
 import GoldbachEntropy.Decomp
+import GoldbachEntropy.MultiOrbit
 
 /-! 打印主要定理依赖的公理。期望只出现 Lean/Mathlib 的标准公理
     `propext`、`Classical.choice`、`Quot.sound`，没有 `sorryAx`，也没有自定义 axiom。 -/
@@ -38,3 +39,19 @@ import GoldbachEntropy.Decomp
 #print axioms GoldbachEntropy.ihat_eq_psi_add_J_add_U
 #print axioms GoldbachEntropy.Uval_le_six_pinsker
 #print axioms GoldbachEntropy.ihat_tendsto_zero_iff
+
+-- 附录 I 多轨道双抵消、碰撞熵转移与三重表出（MultiOrbit.lean）
+#print axioms GoldbachEntropy.addPhase_mul_reflect
+#print axioms GoldbachEntropy.crt_unit_slice_sum
+#print axioms GoldbachEntropy.realChar_mul_reflect
+#print axioms GoldbachEntropy.multiOrbit_double_cancel
+#print axioms GoldbachEntropy.multiOrbit_triple_cancel
+#print axioms GoldbachEntropy.kl_ideal_empirical_bridge
+#print axioms GoldbachEntropy.multiOrbit_J_sandwich
+#print axioms GoldbachEntropy.mod5_J_sandwich
+#print axioms GoldbachEntropy.holder_renyi_transfer
+#print axioms GoldbachEntropy.baseEval_eq_iff
+#print axioms GoldbachEntropy.noCarry_digit_sums_eq
+#print axioms GoldbachEntropy.reflection_bhattacharyya_id
+#print axioms GoldbachEntropy.primeCoord_expansion_kl
+#print axioms GoldbachEntropy.anomaly_propagation_contradiction
