@@ -1,0 +1,13 @@
+Coefficient and entropy bounds: 999 targets
+CRT/character tests: 16804 nonzero mixed terms: 5150
+h = 2 p = 11 distinct multiset sums = 66 collision probability = 0.01577761 bound = 0.01652893
+h = 3 p = 7 distinct multiset sums = 84 collision probability = 0.01398227 bound = 0.01749271
+h = 4 p = 11 distinct multiset sums = 1001 collision probability = 0.00123676 bound = 0.00163923
+h = 5 p = 13 distinct multiset sums = 6188 collision probability = 0.00021735 bound = 0.00032319
+a, N, A, B, Delta = 0 185220 3136 3218 -82
+a, N, A, B, Delta = 1 189850 1380 1362 18
+a, N, A, B, Delta = 2 190490 1392 1428 -36
+a, N, A, B, Delta = 3 212130 2916 3016 -100
+a, N, A, B, Delta = 4 190090 1344 1354 -10
+a, N, A, B, Delta = 5 212570 1526 1502 24
+a, N, A, B, Delta = 6 211950 2962 3030 -68
