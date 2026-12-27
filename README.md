@@ -23,8 +23,8 @@
 
 ### 论文与非数学专业导读
 
-- **[PDF 成稿](paper/extremely-stupid-proof.pdf)**（34 页，含中英文摘要、MSC 2020 `11P32, 94A17, 11N36, 03F30`、三线表、编号公式、8 幅示意图、独立分页后记与附录 A–G 及 67 条核实文献）
-  - **推荐入口（非数学专业 / 跨领域读者）**：可直接从 **附录 G（PDF 第 30–32 页）** 开始阅读，其中包含全文通俗导读（TL;DR）及 15 个核心概念的科普释义。
+- **[PDF 成稿](paper/extremely-stupid-proof.pdf)**（37 页，含中英文摘要、MSC 2020 `11P32, 94A17, 11N36, 03F30`、三线表、编号公式、8 幅示意图、独立分页后记与附录 A–H 及 70 条核实文献）
+  - **推荐入口（非数学专业 / 跨领域读者）**：可直接从 **附录 G（PDF 第 31–33 页）** 开始阅读，其中包含全文通俗导读（TL;DR）及 15 个核心概念的科普释义；将加乘独立或哥德巴赫猜想证为相对独立公设的三步模型论路线图见 **附录 H（PDF 第 34–35 页）**。
 - **[论文主文件](paper/extremely-stupid-proof.typ)**（基于自包含模板 [paper/academic-template.typ](paper/academic-template.typ)）
 - 编译命令（需 Noto Serif CJK SC 与 Noto Sans CJK SC 字体）：
   ```bash
@@ -80,8 +80,8 @@ This repository collects the paper, Lean 4 formal proofs, reproducible numerical
 
 ### Paper & Non-Specialist Guide
 
-- **[PDF Paper](paper/extremely-stupid-proof.pdf)** (34 pages; bilingual abstracts, MSC 2020 `11P32, 94A17, 11N36, 03F30`, booktabs tables, numbered equations, 8 vector figures, independently paginated Postscript and Appendices A–G, and 67 verified references; written in Chinese with an English abstract and bilingual title/subtitle).
-  - **Recommended entry point for non-specialists**: Start with **Appendix G (pp. 30–32)** for a plain-language TL;DR and conceptual glossary covering 15 core mathematical terms.
+- **[PDF Paper](paper/extremely-stupid-proof.pdf)** (37 pages; bilingual abstracts, MSC 2020 `11P32, 94A17, 11N36, 03F30`, booktabs tables, numbered equations, 8 vector figures, independently paginated Postscript and Appendices A–H, and 70 verified references; written in Chinese with an English abstract and bilingual title/subtitle).
+  - **Recommended entry point for non-specialists**: Start with **Appendix G (pp. 31–33)** for a plain-language TL;DR and conceptual glossary covering 15 core mathematical terms. For the three-step model-theoretic independence roadmap, see **Appendix H (pp. 34–35)**.
 - **[Main Typst Source](paper/extremely-stupid-proof.typ)** (using the self-contained template [paper/academic-template.typ](paper/academic-template.typ))
 - Build command (requires Noto Serif CJK SC and Noto Sans CJK SC fonts):
   ```bash

@@ -185,35 +185,35 @@
 
   // Chinese & English Abstracts
   if abstract-zh != none [
-    #block(width: 100%, inset: (x: 0.7em, y: 0.35em))[
-      #set text(size: 8.85pt)
-      #set par(leading: 0.62em, first-line-indent: 0em, spacing: 0.42em, justify: true)
+    #block(width: 100%, inset: (x: 0.7em, y: 0.24em))[
+      #set text(size: 8.35pt)
+      #set par(leading: 0.56em, first-line-indent: 0em, spacing: 0.34em, justify: true)
       #strong[摘要：]#abstract-zh
       #if keywords-zh != none [
-        #v(0.25em)
+        #v(0.18em)
         #strong[关键词：]#keywords-zh
       ]
     ]
   ]
 
   if abstract-en != none [
-    #block(width: 100%, inset: (x: 0.7em, y: 0.28em))[
-      #set text(size: 8.55pt, lang: "en")
-      #set par(leading: 0.58em, first-line-indent: 0em, spacing: 0.38em, justify: true)
+    #block(width: 100%, inset: (x: 0.7em, y: 0.2em))[
+      #set text(size: 8.1pt, lang: "en")
+      #set par(leading: 0.52em, first-line-indent: 0em, spacing: 0.32em, justify: true)
       #strong[Abstract. ]#abstract-en
       #if keywords-en != none [
-        #v(0.22em)
+        #v(0.16em)
         #strong[Keywords: ]#keywords-en
       ]
       #if msc != none [
-        #v(0.16em)
+        #v(0.12em)
         #strong[MSC 2020: ]#msc
       ]
     ]
   ]
 
   line(length: 100%, stroke: 0.45pt + luma(140))
-  v(0.35em)
+  v(0.25em)
 
   body
 }

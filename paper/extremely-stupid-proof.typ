@@ -11,13 +11,13 @@
   date: [2026 年 12 月 27 日],
   msc: [11P32, 94A17, 11N36, 03F30],
   abstract-zh: [
-    二元哥德巴赫猜想断言每个大于 $2$ 的偶数均可表示为两个素数之和。本文#strong[不]宣称无条件证明该猜想，而是研究一个严格的条件命题，并在加乘耦合公设谱系与算术逻辑层级中刻画哥德巴赫猜想的位置。其出发点在于加法与乘法一阶理论的可判定性反差：Presburger 算术 $(NN, +)$ 与 Skolem 算术 $(NN, times)$ 各自可判定，而叠加后的 $(NN, +, times)$ 不可判定。由此我们提出一条信息论意义上的单向先验公设（#strong[局部–整体剩余熵公设]）：在模 $W = product_(p <= w) p$（$w(N) = max(1, floor(log_2 floor(log_2 N)))$）的约化余数分片下，反射对合 $n mapsto N - n$ 两侧素性示性变量的条件互信息经局部独立预测接触率 $K_w (N)$ 归一化后，随偶数 $N -> infinity$ 趋于 $0$。
+    二元哥德巴赫猜想断言每个大于 $2$ 的偶数均可表示为两个素数之和。传统算术将乘法定义为重复加法的“扁平视角”遮蔽了加乘关系的本质：Presburger 算术 $(NN, +)$ 与 Skolem 算术 $(NN, times)$ 各自可判定，而叠加后的 $(NN, +, times)$ 不可判定。本文的核心视角在于：一旦将“扣除局部周期（小素数同余）后，加法平移/反射与乘法伸缩相互独立（零剩余熵）”显式抽离为一条几何式的工作公设（#strong[局部–整体剩余熵公设]）——即在模 $W = product_(p <= w) p$（$w(N) = max(1, floor(log_2 floor(log_2 N)))$）的约化余数分片下，反射对合 $n mapsto N - n$ 两侧素性变量的条件互信息经局部独立预测接触率 $K_w (N)$ 归一化后随偶数 $N -> infinity$ 趋于 $0$——哥德巴赫猜想与孪生素数猜想便都只是它的平凡推论，而百年解析数论的艰难推进，本质上都是在缺少这条公设底座时向不同方向所做的近似与放宽。本文#strong[不]宣称无条件证明哥德巴赫猜想，而是严格量化该条件推演并在公设谱系与算术逻辑层级中刻画其边界。
 
     本文的主要结果包含三部分：（1）#strong[条件推演与极小化]：借助数据处理不等式、凸函数 $psi(x) = x ln x - x + 1$ 及 Jensen 不等式，证得 $hat(I)_w (N) >= psi(R(N) / K_w (N))$（定理 A）；进而 $hat(I)_w (N) < 1$ 推出 $N$ 为两互素素数之和，$hat(I)_(w(N)) (N) -> 0$ 结合 Siegel–Walfisz 定理推出二元 Hardy–Littlewood 渐近公式（定理 B），而余数类上一致形式的 Hardy–Littlewood 猜想（HL-AP）反向推出熵公设（命题 D）。通过引入单侧接触亏损散度 $hat(I)_w^(-) (N)$ 与无分片空间 $w = 1$，我们严格剥离了多余的上界约束与余数分片，证明削弱至极小核心后与哥德巴赫猜想本身逐点等价（命题 E）。（2）#strong[四维放宽坐标系]：以熵公设为原点，将既有解析数论结果统一映射至四个放宽维度（平均化或增加自由变量、放宽目标集合、仅控制单侧边际分布、更换底层空间），并以稀疏删除集合、低次函数域反例及 Selberg 奇偶伪权重刻画各维度的障碍边界。（3）#strong[一般耦合公设族与形式化验证]：将镜像构型推广至任意 $k$ 分量算术构型 $cal(L) = (L_1, dots, L_k)$，证得广义存在性定理（定理 A\*）与 $2 times 2$ 相对熵链式分解，将孪生素数、$k$ 元组与 Bateman–Horn 猜想纳入同一 $Pi_3$ 公设树。核心定理 A、定理 A\*、定理 B（以引理 K 为显式前提）、命题 C 单片上界及命题 E 均已在 Lean 4.37.1（Mathlib v4.37.1）中通过形式化验证，不含 `sorry` 或自定义公理。
   ],
   keywords-zh: [哥德巴赫猜想；条件互信息；奇偶障碍；Hardy–Littlewood 猜想；加乘耦合；Lean 4 形式化],
   abstract-en: [
-    The binary Goldbach conjecture asserts that every even integer $N > 2$ is the sum of two primes. Rather than proving the conjecture unconditionally, we establish a rigorous conditional implication and locate Goldbach's conjecture within a hierarchy of additive–multiplicative coupling postulates and arithmetical quantifier complexity. Motivated by the decidability dichotomy between Presburger arithmetic $(NN, +)$, Skolem arithmetic $(NN, times)$, and the undecidable full structure $(NN, +, times)$, we formulate a one-way prior postulate—the #emph[local–global residual entropy postulate]—stating that on the reduced residue space $Omega_N = {1 <= n <= N - 1 : gcd(n, N) = 1}$ partitioned modulo $W = product_(p <= w) p$ with slowly growing resolution $w(N) = max(1, floor(log_2 floor(log_2 N)))$, the conditional mutual information $I([n "prime"]; [N-n "prime"] | n op("mod") W)$, normalized by the local-independence contact rate $K_w (N)$, vanishes as even $N -> infinity$.
+    The binary Goldbach conjecture asserts that every even integer $N > 2$ is the sum of two primes. Classical arithmetic's "flat" definition of multiplication as iterated addition obscures the essence of additive–multiplicative coupling: Presburger arithmetic $(NN, +)$ and Skolem arithmetic $(NN, times)$ are each decidable, whereas $(NN, +, times)$ is undecidable. Our central thesis is that once "statistical independence (zero residual entropy) between additive translation/reflection and multiplicative scaling after factoring out local small-prime periodicity" is isolated as an explicit geometric working postulate—the #emph[local–global residual entropy postulate], stating that on $Omega_N = {1 <= n <= N - 1 : gcd(n, N) = 1}$ partitioned modulo $W = product_(p <= w) p$ ($w(N) = max(1, floor(log_2 floor(log_2 N)))$), the conditional mutual information $I([n "prime"]; [N-n "prime"] | n op("mod") W)$ normalized by $K_w (N)$ vanishes as even $N -> infinity$—both the Goldbach and twin prime conjectures become elementary corollaries, while a century of analytic number theory can be understood as directional approximations and relaxations in the absence of this postulate. Rather than claiming an unconditional proof of Goldbach's conjecture, we rigorously quantify this conditional deduction and map its logical boundary.
 
     Our main results are threefold. First, using the data processing inequality, the strictly convex function $psi(x) = x ln x - x + 1$, and Jensen's inequality, we prove $hat(I)_w (N) >= psi(R(N)/K_w (N))$ (Theorem A): hence $hat(I)_w (N) < 1$ implies a Goldbach representation, $hat(I)_(w(N)) (N) -> 0$ together with the Siegel–Walfisz theorem implies the binary Hardy–Littlewood asymptotic formula (Theorem B), and a uniform Hardy–Littlewood conjecture in arithmetic progressions (HL-AP) implies the postulate (Proposition D). Introducing the one-sided deficiency divergence $hat(I)_w^(-) (N)$ and setting $w = 1$, we remove all redundant upper-bound and conditioning assumptions and show that the minimal core $psi^-(R(N)/K_1 (N)) < 1$ is logically equivalent to Goldbach's conjecture (Proposition E). Second, taking the postulate as the origin, we organize classical analytic results along four relaxation axes and delimit each axis via explicit counterexamples (sparse deletion sets, $t^2 + t$ in $FF_2 [t]$, and Selberg parity weights). Third, we generalize the mirror configuration to arbitrary $k$-tuple configurations $cal(L)$, proving Theorem A#super[\*] and a conditional KL chain decomposition, thereby embedding Goldbach, twin primes, $k$-tuples, and Bateman–Horn into a unified $Pi_3$ postulate tree. All core results—Theorems A, A#super[\*], B (conditional on Lemma K), the cellwise bound of Proposition C, and Proposition E—are machine-verified in Lean 4.37.1 with Mathlib v4.37.1 without `sorry` or custom axioms.
   ],
@@ -46,7 +46,7 @@ $ frak(S)(N) = product_(p divides.not N) (1 - 1 / (p - 1)^2) product_(p divides 
 
 本文的理论动机源于加法结构与乘法结构之间的张力。在一阶模型论中，这一张力体现为清晰的可判定性二分：仅含加法的 Presburger 算术 $(NN, +)$ 是完备且可判定的（Presburger 1929 [46]）；仅含乘法的 Skolem 算术 $(NN, times)$ 同样可判定（Mostowski 1952 [47]）；然而一旦将两种运算叠加于同一论域，$(NN, +, times)$ 的一阶理论便不可判定，且不能被任何递归公理化系统完全刻画（Gödel 1931 [48]；Tarski、Mostowski 与 Robinson 1953 [49]）。值得注意的是，“$x$ 是素数”在 $(NN, times)$ 中可定义，而在 $(NN, +)$ 中不可定义（因 Presburger 可定义集均为最终周期集）。二元哥德巴赫猜想恰恰同时涉及两者：在加法拆分 $N = n + (N - n)$ 下询问两侧元素的乘法属性（素性）。
 
-若算术难题源于加法与乘法两种观测的叠加，则一个自然的启发式先验假设是：除局部同余所决定的平凡依赖外，两种结构之间不存在额外的全局耦合。以非正式语言表述，即如下#strong[简单版耦合公设]：
+从更本质的视角看，传统皮亚诺式算术把加法（$+1$ 递推）置于主角位置而将乘法定义为重复加法，这种“扁平视角”遮蔽了加乘关系的几何本质，使人难以看清既有算术公理究竟是否锁死了加法平移与乘法伸缩的相对位置。本文的核心洞察可以凝练为一句话：#strong[一旦将“扣除局部周期（小素数余数）后，加法平移/反射与乘法伸缩相互独立（零剩余熵）”显式抽离为一条几何式的工作公设，哥德巴赫猜想与孪生素数猜想便都只是它的平凡推论，而百年解析数论的艰难推进，本质上都是在缺少这条公设底座时向不同方向所做的近似与放宽。] 若以非正式语言表述，即如下#strong[简单版耦合公设]：
 
 #postulate(num: "0", title: "简单版加乘耦合原则")[
   平移 $n mapsto n + h$ 与反射 $n mapsto N - n$ 不传递额外的乘法信息，模小素数的余数结构所能揭示的部分除外。
@@ -88,7 +88,7 @@ $ frak(S)(N) = product_(p divides.not N) (1 - 1 / (p - 1)^2) product_(p divides 
   ),
 ) <tab:scope>
 
-全文其余部分安排如下：第 @sec:geometry 节引入覆盖塔、反射对合、Liouville 奇偶性与余数通道内的反相关错位构型；第 @sec:entropy 节给出熵公设的严格定义及数值特征；第 @sec:results 节陈述主要定理、证明框架与公设极小化；第 @sec:compass 节建立四维放宽坐标系与三类反例检验；第 @sec:general 节将框架推广至一般加乘耦合公设族并讨论算术量词层级；第 @sec:discussion 节总结方法局限并致谢。后记围绕“提供新思考维度与数形结合的人机协同”及“离散可数性的低维投影”给出独立的方法论与哲学注记。全部详细证明、反例构造、分析数论文献评述、Lean 4 审计表、数值计算方法、多模型协作记录以及面向非数学专业读者的通俗导读（TL;DR）与核心概念释义分别列于附录 A–G（非数学背景读者可先行阅读 @app:tldr，再按需回看正文）。
+全文其余部分安排如下：第 @sec:geometry 节引入覆盖塔、反射对合、Liouville 奇偶性与余数通道内的反相关错位构型；第 @sec:entropy 节给出熵公设的严格定义及数值特征；第 @sec:results 节陈述主要定理、证明框架与公设极小化；第 @sec:compass 节建立四维放宽坐标系与三类反例检验；第 @sec:general 节将框架推广至一般加乘耦合公设族并讨论算术量词层级；第 @sec:discussion 节总结方法局限并致谢。后记围绕“提供新思考维度与数形结合的人机协同”及“离散可数性的低维投影”给出独立的方法论与哲学注记。全部详细证明、反例构造、分析数论文献评述、Lean 4 审计表、数值计算方法、多模型协作记录、面向非数学专业读者的通俗导读（TL;DR）与核心概念释义，以及将加乘独立或哥德巴赫猜想证为相对独立公设的三步模型论路线图分别列于附录 A–H（非数学背景读者可先行阅读 @app:tldr，再按需回看正文）。
 
 = 局部–整体几何动机与筛法奇偶障碍 <sec:geometry>
 
@@ -426,7 +426,7 @@ $ C_f = product_p (1 - (omega_f (p)) / p) / (1 - 1 / p). $
 
 由此必须澄清一个常见的逻辑陷阱：#strong[不能声称“哥德巴赫猜想不可证，因而只是公设”。] 原因在于哥德巴赫猜想是 $Pi_1$ 陈述；若它在标准自然数模型 $NN$ 上为假，则必存在具体的有限反例 $N_0$，可在 PA 乃至更弱的 Robinson 算术 $Q$ 中通过有限计算加以否证。故由逆否命题，#emph[只要哥德巴赫猜想独立于 PA，它在标准整数上就必然为真]。换言之，证明其独立于 PA 本身即（在更强元理论中）证明了该猜想。相比之下，熵公设 $E$ 作为 $Pi_3$ 陈述不受此 $Pi_1$ 陷阱约束——即便它独立于 PA，在标准整数上仍可能为假。
 
-在此意义下，#strong[欧几里得平行公设的类比]须严格分层理解：在标准整数 $NN$（二阶皮亚诺公理的唯一模型）上不存在“自由选择”，每个 $Pi_1$ 陈述非真即假；然而在#emph[一阶 PA 的非标准模型]层面，若哥德巴赫猜想果真独立于 PA，则满足与不满足它的整数模型同时存在（后者的反例必落于非标准“无穷大”偶数上，且按 Tennenbaum 定理其加法与乘法皆不可计算），此时将熵公设作为额外公理加入算术系统，确与平行公设在多种合法几何世界中挑选欧氏平面相类似。
+在此意义下，#strong[欧几里得平行公设的类比]须严格分层理解：在标准整数 $NN$（二阶皮亚诺公理的唯一模型）上不存在“自由选择”，每个 $Pi_1$ 陈述非真即假；然而在#emph[一阶 PA 的非标准模型]层面，若哥德巴赫猜想果真独立于 PA，则满足与不满足它的整数模型同时存在（后者的反例必落于非标准“无穷大”偶数上，且按 Tennenbaum 定理其加法与乘法皆不可计算），此时将熵公设作为额外公理加入算术系统，确与平行公设在多种合法几何世界中挑选欧氏平面相类似。关于沿这一方向将加乘独立（或哥德巴赫猜想）严格证为相对独立公设的三步模型论路线及三条现实切口，详见 @app:roadmap。
 
 = 结语与讨论 <sec:discussion>
 
@@ -833,6 +833,39 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 - #strong[非标准模型与平行公设类比的边界：] 为什么欧氏几何的平行公设可以分叉出双曲几何，而 $Pi_1$ 算术命题不能简单照搬？因为一阶逻辑下的 PA 除了我们熟悉的普通自然数 $0, 1, 2, dots$（标准模型）外，还存在带有“无穷大幽灵整数”的非标准模型；不可判定的 $Pi_1$ 命题只能在幽灵整数上失效，在普通自然数上依然成立。
 - #strong[Lean 4 形式化验证（无 `sorry`、无自定义公理）：] Lean 4 是一种交互式定理证明软件，相当于绝不放过任何跳步、笔误或偷换前提的“终极逻辑裁判”。“无 `sorry`”表示全部证明步骤均已完整写出、没有用占位符跳过；“无自定义公理”表示没有往系统里暗塞任何未经证明的数论假设——待探讨的熵公设全部明明白白地写在定理的“如果（前提）”一栏中，任何人都可以在本地一键复核。
 
+= 将加乘独立或哥德巴赫猜想证为相对独立公设的元数学路线图 <app:roadmap>
+
+#remark(title: "性质与边界说明")[
+  本附录梳理将“加乘剩余独立”或二元哥德巴赫猜想相对于给定形式公理体系证为独立公设的元数学路线图，作为第 @sec:general 节算术量词层级分析的方法论延伸，不宣称已完成其中任何独立性证明。
+]
+
+== 核心问题与模型论独立性的三步路线
+
+剥去所有解析数论的技术枝叶，这一问题在逻辑根底上可以还原为一句话：#strong[现有的自然数公理（以 $+1$ 递推生成加法、将乘法定义为重复相加），究竟有没有把“加法平移”与“乘法伸缩”之间的相对位置彻底锁死？] 如果仅凭这些公理根本锁不死，那么“加乘不串通”（乃至哥德巴赫猜想）相对于该公理体系，便在严格意义上属于一条独立的公设。
+
+从罗巴切夫斯基构造双曲平面证明平行公设独立于欧氏前四公理，到哥德尔与科恩构造集合论模型证明连续统假设独立于 `ZFC`，数学上证明“命题 $P$ 相对于公理底座 $T$ 是一条独立公设”的标准范式是构造反例模型。对应到本问题，其三步路线如下：
+
+1. #strong[明确基础公理底座 $T$：] “公设”与“独立性”永远是相对于给定公理体系而言的。对自然数算术，基础底座 $T$ 由弱到强通常分为三档：
+   - #emph[弱算术公理系统]：例如仅含基本有序环法则与无量词（开放公式）归纳的 `IOpen`，或有界公式归纳的 $I Delta_0$（不含高阶解析工具）；
+   - #emph[一阶皮亚诺算术 `PA`]：标准自然数的一阶递归公理化；
+   - #emph[集合论总底座 `ZFC`]：现代数学的常规形式化基础。
+
+2. #strong[构造“合法但加乘串通”的反例算术模型 $cal(M)$：] 核心任务是构造一个算术宇宙 $cal(M) = (M, plus.o, times.o, 0, 1)$，同时满足两项条件：
+   - #emph[合法性]：$cal(M)$ 满足 $T$ 规定的全部加法法则、乘法法则与归纳公理（即 $cal(M) models T$），在公理 $T$ 眼中是一个货真价实的“自然数集”；
+   - #emph[串通反例]：在 $cal(M)$ 内部，加法平移与乘法伸缩发生了极端的反向串通——存在某个“偶数” $N^* in M$，使其全部加法对折搭档 $x$ 与 $N^* minus.o x$（即满足 $x plus.o y = N^*$）至少有一侧不是 $cal(M)$ 中的不可约“素元”，换言之，附录 B 中的拉链式错位反相关在模型 $cal(M)$ 中真实发生。
+
+   一旦同时存在满足哥德巴赫（或熵公设）的模型与这样的串通模型 $cal(M)$，便严格证明了：仅靠公理 $T$ 推不出该命题——相对于 $T$，它确实是一条必须额外添加的独立公设。
+
+3. #strong[终点处的“非标准分岔”与双重推论：] 任何包含 Robinson 算术 $Q$ 的一致理论 $T$ 都已将所有标准有限自然数 $0, 1, 2, dots$ 的加乘运算结果刚性钉死 [49, 70]——例如 $4 = 2 + 2$、$6 = 3 + 3$ 等有限事实在一切模型中完全一致、毫无改动余地。因此，模型 $cal(M)$ 中的串通反例偶数 $N^*$ #emph[只能]落在一阶公理无法排除的“无穷远非标准整数层” $M without NN$ 上。这就导向一个极富戏剧性的双重推论：若真对一阶 `PA` 构造出此类串通模型 $cal(M)$，一方面在#strong[公理体系视角]下证实了 `PA` 未能锁死加乘独立、确需引入额外公设以排除无穷远错位模型；另一方面在#strong[普通计数视角]下，因标准有限偶数中绝无反例（否则反例将在一切模型中证伪哥德巴赫，使其不可能独立），该证明在元理论中同时自动证成了二元哥德巴赫猜想对一切标准有限偶数 $4, 6, 8, dots$ 皆为真。
+
+== 推进独立性或重构公理底座的三条现实切口
+
+在数理逻辑史上，类似路线已有成功先例；结合本文的熵公设与加乘耦合框架，真正可着手的切口有以下三条：
+
+1. #strong[切口一：先对“弱算术公理”（如 `IOpen` 与 $I Delta_0$）证独立。] 对完整 `PA` 而言，Tennenbaum 定理表明其任何非标准模型的加法与乘法都不可递归计算 [70]，因而极难显式写下公式化的模型。然而在弱算术系统中，Shepherdson（1964）[68] 利用实代数数系数上的 Puiseux 分数幂级数显式构造出开放归纳 `IOpen` 的可计算非标准模型，并在其中打破了标准整数的常规素数性质。考察“仅凭低阶归纳能否排除附录 B 中的奇偶拉链错位”，不仅远比完整 `PA` 现实，也直接联通有界算术与计算复杂性前沿。
+2. #strong[切口二：以 $Pi_3$ 的渐近熵公设 $E$（而非 $Pi_1$ 的哥德巴赫）作为独立性靶标。] Paris 与 Harrington（1977）[69] 通过构造 `PA` 的非标准模型，给出了首个自然的组合数论 `PA`-独立命题（加强版有限 Ramsey 定理，属 $Pi_2$ 语句）。相较于会触发“一旦独立即在标准模型自动为真”的 $Pi_1$ 哥德巴赫陈述，渐近熵公设 $E$ 具有 $forall epsilon in QQ_(>0), exists N_0, forall N >= N_0$ 的三层交替量词（$Pi_3$），不会发生真值向标准模型的刚性塌缩，在模型论紧致性与快速增长指标函数的构造上拥有更大的自由度。
+3. #strong[切口三：跳出以 $+1$ 为主角的扁平公理，转向对称几何或跨尺度熵流底座。] 传统皮亚诺公理之所以难于刻画加乘关系，根源在于它把 $+1$ 平移当作第一性操作、将乘法降格为派生运算。如后记与附录 C.1 所提示的，若未来在阿代尔空间 [19, 65]、双曲仿射群 $a x + b$ [62, 63] 或一元域 $FF_1$ 纲领 [21, 22] 中重构公理底座，使平移与伸缩从起点即平起平坐，或者仿照 Tao（2016）[12] 沿覆盖塔分辨率步进 $w mapsto w'$ 建立排除奇偶不动点的跨尺度条件熵耗散公理，那么“扣除局部周期后加乘正交（零剩余熵）”便有望像几何中的平行公设或物理中的各向同性公设一样，成为一条名正言顺、一目了然的基础公理。
+
 #heading(level: 1, numbering: none)[参考文献]
 
 #bib-item(1)[G. H. Hardy, J. E. Littlewood. Some problems of 'Partitio numerorum'; III: On the expression of a number as a sum of primes. #emph[Acta Mathematica] 44 (1923), 1–70.]
@@ -902,3 +935,6 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 #bib-item(65)[A. Connes. Trace formula in noncommutative geometry and the zeros of the Riemann zeta function. #emph[Selecta Mathematica (N.S.)] 5 (1999), 29–106. arXiv:math/9811068.]
 #bib-item(66)[L.-K. Hua (华罗庚). #emph[谈谈与蜂房结构有关的数学问题] (On Mathematical Problems Related to the Honeycomb Structure). Science Press (科学出版社), Beijing, 1964.]
 #bib-item(67)[E. Frenkel. #emph[Love and Math: The Heart of Hidden Reality]. Basic Books, New York, 2013 (Chinese transl. by X. Hu, #emph[爱与数学：隐藏在现实核心中的美], CITIC Press, Beijing, 2016).]
+#bib-item(68)[J. C. Shepherdson. A non-standard model for a free variable fragment of number theory. #emph[Bulletin de l'Académie Polonaise des Sciences, Série des Sciences Mathématiques, Astronomiques et Physiques] 12 (1964), 79–86.]
+#bib-item(69)[J. Paris, L. Harrington. A mathematical incompleteness in Peano Arithmetic. In J. Barwise (ed.), #emph[Handbook of Mathematical Logic], North-Holland, Amsterdam, 1977, 1133–1142.]
+#bib-item(70)[R. Kaye. #emph[Models of Peano Arithmetic]. Oxford Logic Guides 15, Clarendon Press / Oxford University Press, Oxford, 1991.]
