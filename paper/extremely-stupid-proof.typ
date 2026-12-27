@@ -7,7 +7,7 @@
   subtitle: [局部–整体剩余熵公设、放宽坐标系与加乘耦合猜想谱系],
   short-title: [局部–整体剩余熵公设、放宽坐标系与加乘耦合猜想谱系],
   author: [林懿伦],
-  author-note: [本文研究构想与写作过程由作者与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini）借助协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 协作完成。各部分具体分工与核实说明见附录 F。],
+  author-note: [本文由作者与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini 及豆包手机 App）借助协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 等协作完成（见附录 F）。源码与 Lean 4 形式化见 #link("https://github.com/allenwoods/goldbach-conjecture")[github.com/allenwoods/goldbach-conjecture]。],
   date: [2026 年 12 月 27 日],
   msc: [11P32, 94A17, 11N36, 03F30],
   abstract-zh: [
@@ -438,7 +438,9 @@ $ C_f = product_p (1 - (omega_f (p)) / p) / (1 - 1 / p). $
 
 #strong[局限说明.] 熵公设 $E$ 与一般耦合公设族 $P_(cal(L))$ 均未得到证明，有限数值计算（$N <= 3 times 10^7$ 及 $n <= 10^6$ 的二次多项式表）不构成渐近证据；命题 D 的证明仅给出梗概，未对一致性误差与坏片细节作逐行展开；第 @sec:general 节对一般构型 $cal(L)$ 的渐近公式推论仅限于可应用 Siegel–Walfisz 定理的线性构型；文献综述受限于 2026 年 12 月的检索范围，文中引用的数篇 2026 年预印本均未经同行评审并已逐一标明。最后，数学推导、代码与 Lean 形式化主要借助大语言模型完成，虽核心定理经机器验证无误，但非形式化叙述与文献评述仍可能存在疏漏，敬请读者指正。
 
-#strong[致谢.] 感谢协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 及参与本次研究讨论与审校的大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi 与 Gemini）。作者贡献与模型分工的详细说明见附录 F。
+#strong[代码与形式化仓库.] 本文源码、Lean 4 形式化证明（`lean/`）、数值计算与绘图脚本（`paper/`）及原始讨论记录（`discussions/`）均公开于 GitHub 仓库：#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]。
+
+#strong[致谢.] 感谢协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 及参与本次研究讨论与审校的大语言模型与客户端（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini 及豆包［Doubao］手机 App）。作者贡献与模型分工的详细说明见附录 F。
 
 #pagebreak(weak: true)
 
@@ -722,7 +724,7 @@ Green 与 Tao（2008）[14] 证明素数含任意长等差数列的方法论与�
 
 = Lean 4 形式化验证审计 <app:lean>
 
-仓库 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,257 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 22 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
+开源仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）中的 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,257 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 22 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
 
 各模块形式化范围如下（完整定理名对照表见 `lean/README.md`）：
 - #strong[`GoldbachEntropy/Basic.lean`：] 检查了核心不等式 `lower_bound_c`、`lower_bound_psi`、`ihat_ge_psi` 与 `no_contact`；数论实例定理 A（`theoremA`，定性存在性，正文利用逆函数 $x(hat(I))$ 给出的定量表示数下界未单独展开）；推论 A′ 与 A″（`goldbach_eventually`、`goldbach_of_effective`）；定理 B 第一步（`ratio_of_entropy`）、`R_mul_card` 与条件于引理 K 的 `theoremB`（结论表述为 $r^*(N)$，距 $r(N)$ 的 $0$ 或 $1$ 差值未展开）；以及命题 C 的单片 $chi^2$ 上界（`D2_le_chi2`，求和形式未单独展开）。
@@ -764,7 +766,7 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 
 = 方法说明与多模型协作记录 <app:collab>
 
-本文由作者林懿伦与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini）借助协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 协作完成。完整原始讨论记录保存于本仓库 `discussions/` 目录：
+本文由作者林懿伦与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini，以及用于移动端讨论的豆包［Doubao］手机 App）借助协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 等协作完成。完整原始讨论记录保存于项目 GitHub 仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）的 `discussions/` 目录：
 - #strong[前期讨论（part 1）：] 作者提出的初始核心视角——尝试超越“数”的表象而从空间与对称出发重述问题、以平移和伸缩区分加法与乘法、探究广义素数结构与闭合桥。
 - #strong[后续收敛讨论（part 2 与总结文档）：] 与多个模型共同将上述直觉推进至阿代尔视角、局部–整体原理、奇偶障碍、接触面与条件互信息、余数通道与反相关错位模型、GRH 与纯筛法界限、公设三步极小化与四维放宽坐标系。
 - #strong[作者贡献与模型分工：] 空间思考框架、以收敛刻画整数、“数是一种幻觉”与“可数性投影”的哲学母题、整数熵公设及其与平行公设的类比、论文标题与研究定位来自作者；将直觉形式化为精确数学定义、完成并审校定理 A/A\*/B 与命题 C/D/E 的证明及反例边界、编写数值脚本与 SVG 示意图、检索核实文献、执行 Lean 4 形式化证明及论文排版由各模型协作完成。
