@@ -1,35 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="470" viewBox="0 0 700 470" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<rect width="700" height="470" fill="white"/>
-<text x="20" y="28" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 8　两条放宽轴：能拿来平均的自由度 × 对颜色的容忍（本文的整理）</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="426" viewBox="0 0 700 426" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="700" height="426" fill="white"/>
+<g transform="translate(0,-38)">
 <defs><marker id="ax7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#333"/></marker></defs>
-<line x1="110" y1="380" x2="670" y2="380" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>
-<line x1="110" y1="380" x2="110" y2="60" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>
-<text x="390.0" y="416" font-size="13" text-anchor="middle" fill="#222" font-weight="normal">横轴：能拿来平均的自由度（方向一，用到共享预算）→</text>
-<text x="40" y="220.0" font-size="13" text-anchor="middle" fill="#222" transform="rotate(-90 40 220.0)">纵轴：对颜色（奇偶）的容忍（方向二）→</text>
-<rect x="118" y="318" width="150" height="54" rx="7" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
-<text x="193.0" y="342.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">两素数哥德巴赫</text>
-<text x="193.0" y="360.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">两条都不放松：未解</text>
-<rect x="290" y="318" width="120" height="54" rx="7" fill="#e8f6f3" stroke="#16a085" stroke-width="1.5"/>
-<text x="350.0" y="342.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">Linnik 型</text>
-<text x="350.0" y="360.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">p + q + K 个 2 的幂</text>
-<rect x="425" y="318" width="125" height="54" rx="7" fill="#e8f6f3" stroke="#16a085" stroke-width="1.5"/>
-<text x="487.5" y="342.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">几乎所有 N</text>
-<text x="487.5" y="360.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">对 N 平均；MRT 短区间</text>
-<rect x="565" y="318" width="115" height="54" rx="7" fill="#e8f6f3" stroke="#16a085" stroke-width="1.5"/>
-<text x="622.5" y="342.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">三素数</text>
-<text x="622.5" y="360.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">多一个变量 r</text>
-<rect x="118" y="230" width="190" height="54" rx="7" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
-<text x="213.0" y="254.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">1 + 1.70 / 1 + 1.9（预印本）</text>
-<text x="213.0" y="272.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">另一边可为 rq，r ≤ q^(a-1)</text>
-<rect x="118" y="142" width="190" height="54" rx="7" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
-<text x="213.0" y="166.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">1 + 1.99681（GRH 下）</text>
-<text x="213.0" y="184.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">公众号文章，未经同行评审</text>
-<rect x="118" y="62" width="190" height="54" rx="7" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
-<text x="213.0" y="86.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold">陈景润 1 + 2</text>
-<text x="213.0" y="104.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal">另一边：素数或两素数之积</text>
-<text x="360" y="180" font-size="12" text-anchor="start" fill="#555" font-weight="normal">已知结果都至少放松了一条轴；</text>
-<text x="360" y="200" font-size="12" text-anchor="start" fill="#555" font-weight="normal">能“看见颜色”又不需要平均的估计，</text>
-<text x="360" y="220" font-size="12" text-anchor="start" fill="#555" font-weight="normal">正是熵公设直接假设的东西。</text>
-<text x="20" y="458" font-size="11" text-anchor="start" fill="#555" font-weight="normal">注：纵轴上越往下越接近哥德巴赫（a 越小，另一边的两个素因子越悬殊；a = 1 就是哥德巴赫），但只要 a &gt; 1，另一边仍然允许蓝色的数。</text>
+<line x1="110" y1="374" x2="670" y2="374" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>
+<line x1="110" y1="374" x2="110" y2="54" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>
+<text x="390.0" y="410" font-size="12.5" text-anchor="middle" fill="#222" font-weight="normal">横轴：可供平均的自由度（方向一，共享 Parseval / 熵预算）→</text>
+<text x="40" y="214.0" font-size="12.5" text-anchor="middle" fill="#222" transform="rotate(-90 40 214.0)">纵轴：奇偶性容忍度（方向二，“1 + a”型松弛）→</text>
+<rect x="118" y="312" width="152" height="54" rx="7" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+<text x="194.0" y="336.0" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">二元哥德巴赫</text>
+<text x="194.0" y="354.0" font-size="10.6" text-anchor="middle" fill="#444" font-weight="normal">零松弛原点（未解）</text>
+<rect x="290" y="312" width="122" height="54" rx="7" fill="#e8f6f3" stroke="#16a085" stroke-width="1.5"/>
+<text x="351.0" y="336.0" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">Linnik 型</text>
+<text x="351.0" y="354.0" font-size="10.6" text-anchor="middle" fill="#444" font-weight="normal">p + q + K 个 2 的幂</text>
+<rect x="427" y="312" width="125" height="54" rx="7" fill="#e8f6f3" stroke="#16a085" stroke-width="1.5"/>
+<text x="489.5" y="336.0" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">几乎所有 N</text>
+<text x="489.5" y="354.0" font-size="10.6" text-anchor="middle" fill="#444" font-weight="normal">均值估计 · MRT</text>
+<rect x="567" y="312" width="113" height="54" rx="7" fill="#e8f6f3" stroke="#16a085" stroke-width="1.5"/>
+<text x="623.5" y="336.0" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">三素数定理</text>
+<text x="623.5" y="354.0" font-size="10.6" text-anchor="middle" fill="#444" font-weight="normal">附加自由变量 r</text>
+<rect x="118" y="224" width="198" height="54" rx="7" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
+<text x="217.0" y="248.0" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">1 + 1.70 / 1 + 1.9（预印本）</text>
+<text x="217.0" y="266.0" font-size="10.6" text-anchor="middle" fill="#444" font-weight="normal">另一项允许 rq，r ≤ q^(a-1)</text>
+<rect x="118" y="138" width="198" height="54" rx="7" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
+<text x="217.0" y="162.0" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">1 + 1.99681（GRH 下）</text>
+<text x="217.0" y="180.0" font-size="10.6" text-anchor="middle" fill="#444" font-weight="normal">未发表手稿，未经同行评审</text>
+<rect x="118" y="58" width="198" height="54" rx="7" fill="#fef5e7" stroke="#d68910" stroke-width="1.5"/>
+<text x="217.0" y="82.0" font-size="12.5" text-anchor="middle" fill="#222" font-weight="bold">陈景润 1 + 2</text>
+<text x="217.0" y="100.0" font-size="10.6" text-anchor="middle" fill="#444" font-weight="normal">素数或至多两素数之积</text>
+<text x="362" y="172" font-size="11.8" text-anchor="start" fill="#555" font-weight="normal">现有无条件与条件性结果均至少沿一轴松弛；</text>
+<text x="362" y="192" font-size="11.8" text-anchor="start" fill="#555" font-weight="normal">非平均且能区分 Liouville 奇偶性的双点估计，</text>
+<text x="362" y="212" font-size="11.8" text-anchor="start" fill="#555" font-weight="normal">正是熵公设所直接假设的分析输入。</text>
+<text x="20" y="452" font-size="10.6" text-anchor="start" fill="#555" font-weight="normal">注：纵轴上 a 愈接近 1 则另一项的素因子愈悬殊（a = 1 退化为二元哥德巴赫）；但只要 a &gt; 1，依然允许 λ = +1 的半素数。</text>
 
+</g>
 </svg>
