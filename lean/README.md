@@ -46,6 +46,15 @@
 | `theoremA_star` | 定理 A\*（6.2 节 / 附录 A.11） | `W > 0`、`K_cfg > 0` 且 `Î_cfg < 1 ⇒ ∃ n ∈ S, ∀ i, (L i n).Prime` |
 | `kl_chain_decomp_2x2` | 6.2 节式 (22) | 单片 2×2 链式分解 `D(P_{ξη} ‖ Q_ξ ⊗ Q_η) = I(ξ; η) + D(P_ξ ‖ Q_ξ) + D(P_η ‖ Q_η)` |
 
+## 已检查的精确分解与二元逆向充要条件（`GoldbachEntropy/Decomp.lean`，命题 C′）
+
+| Lean 名称 | 论文中的位置 | 内容 |
+|---|---|---|
+| `pinsker_finset` | 4.3 节 / 附录 A.6 | 初等（无微积分）有限离散分布 Pinsker 不等式 `(∑ |ν_t − μ_t|)² ≤ 2 · D(ν ‖ μ)` |
+| `ihat_eq_psi_add_J_add_U` | 命题 C′（4.3 节） | 精确分解 `Î = ψ(R/K) + (R/K) · D(ν ‖ μ) + U` |
+| `Uval_le_six_pinsker` | 命题 C′（4.3 节） | 当各片边际 `p_t, q_t ≤ 1/2` 时，`0 ≤ U ≤ 6(|R/K − 1| + √(2 D(ν ‖ μ)))` |
+| `ihat_tendsto_zero_iff` | 命题 C′（4.3 节） | 二元渐近充要条件：`Î → 0 ↔ R/K → 1 ∧ D(ν ‖ μ) → 0` |
+
 ## 作为前提写出、没有在 Lean 中检查的
 
 - **引理 K**（附录 A.4）：预测接触率的渐近公式，证明需要 Siegel–Walfisz 定理，Mathlib 中没有。`theoremB` 把它作为假设 `hLemmaK`。
@@ -53,7 +62,7 @@
 
 ## 没有形式化的
 
-命题 D（HL-AP ⇒ 熵公设）、稀疏删除集合（附录 A.8）、Î(N) < 1 的可判定性（附录 A.9）、数值表。
+命题 D（HL-AP ⇒ 熵公设）、命题 F（依赖 Salmensuu 定理 1.4 与 Siegel–Walfisz 定理的几乎所有偶数无条件熵渐近）、稀疏删除集合（附录 A.8）、Î(N) < 1 的可判定性（附录 A.9）、数值表。
 
 ## 与论文定义的细微差别
 
