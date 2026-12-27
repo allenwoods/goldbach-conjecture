@@ -1,0 +1,8 @@
+24..28: 8 legal assignments, 1 injective, H(first) = 2/5 bit
+Nonempty prime gaps with endpoints <= 10000: 1227 matched
+LCM criterion (k >= 2): 787 checked by explicit labels
+Hall deficiency and decoding: 5050 graphs
+Entropy bounds (integer arithmetic): 2924 left-total graphs
+Relabeling and erasure: 110592 cases, 23907 tight
+Traces and cutoffs: 16512 exact missing sets and coverage tests
+All finite checks passed.
