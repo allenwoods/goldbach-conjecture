@@ -10,6 +10,7 @@ lines = open(src).read().split('\n')
 
 # display math: markdown signature -> typst math
 DM = [
+    (r'\Bigl|\int_{\text{小弧}}', r'abs(integral_("小弧") S(alpha)^3 e^(-2 pi i N alpha) dif alpha) <= max_("小弧") abs(S(alpha)) dot integral_0^1 abs(S(alpha))^2 dif alpha .'),
     (r'r(N) \approx', r'r(N) approx frak(S)(N) N/(ln N)^2,'),
     (r'\mathfrak{S}(N) = \prod_{p \nmid N}', r'frak(S)(N) = product_(p divides.not N) (1 - 1/(p-1)^2) product_(p divides N) p/(p-1).'),
     (r'\hat I_w(N) \approx', r'hat(I)_w (N) approx (1-rho_w)^2/(2(1-macron(p))^2) + "有接触可能的片数"/(2 r^* (N)),'),

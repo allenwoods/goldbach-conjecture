@@ -352,3 +352,34 @@ b+=T(20,358,"读法：(a) 去掉多余的上界和余数分片后，最弱版本
 b+=T(20,378,"(b) 方向一被 8.1 排除，方向二、三被 8.3–8.4 排除；跨过奇偶障碍需要方向四里的双线性估计。",12.5)
 svg("fig6-slim-compass.svg",680,390,b)
 print("ok")
+
+# ---------- fig7: two axes (averaging freedom x colour tolerance) ----------
+Wd,Ht=700,470
+ox,oy=110,380   # origin
+b=T(20,28,"图 7　两条放宽轴：能拿来平均的自由度 × 对颜色的容忍（本文的整理）",16,weight="bold")
+b+='<defs><marker id="ax7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#333"/></marker></defs>\n'
+b+=f'<line x1="{ox}" y1="{oy}" x2="{Wd-30}" y2="{oy}" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>\n'
+b+=f'<line x1="{ox}" y1="{oy}" x2="{ox}" y2="60" stroke="#333" stroke-width="1.5" marker-end="url(#ax7)"/>\n'
+b+=T((ox+Wd-30)/2,oy+36,"横轴：能拿来平均的自由度（方向一，用到共享预算）→",13,"middle")
+b+=f'<text x="40" y="{(oy+60)/2}" font-size="13" text-anchor="middle" fill="#222" transform="rotate(-90 40 {(oy+60)/2})">纵轴：对颜色（奇偶）的容忍（方向二）→</text>\n'
+def box(x,y,w,h,title,sub,fill,stroke):
+    s=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>\n'
+    s+=T(x+w/2,y+h/2-3,title,13,"middle",weight="bold")
+    s+=T(x+w/2,y+h/2+15,sub,11,"middle",fill="#444")
+    return s
+# corner: Goldbach
+b+=box(ox+8,oy-62,150,54,"两素数哥德巴赫","两条都不放松：未解","#fdecea","#c0392b")
+# horizontal axis results
+b+=box(ox+180,oy-62,120,54,"Linnik 型","p + q + K 个 2 的幂","#e8f6f3","#16a085")
+b+=box(ox+315,oy-62,125,54,"几乎所有 N","对 N 平均；MRT 短区间","#e8f6f3","#16a085")
+b+=box(ox+455,oy-62,115,54,"三素数","多一个变量 r","#e8f6f3","#16a085")
+# vertical axis results
+b+=box(ox+8,oy-150,190,54,"1 + 1.745928 / 1 + 1.9","另一边可为 rq，r ≤ q^(a−1)","#fef5e7","#d68910")
+b+=box(ox+8,oy-238,190,54,"1 + 1.99681（GRH 下）","公众号文章，未经同行评审","#fef5e7","#d68910")
+b+=box(ox+8,oy-318,190,54,"陈景润 1 + 2","另一边：素数或两素数之积","#fef5e7","#d68910")
+# arrows hint
+b+=T(ox+250,oy-200,"已知结果都至少放松了一条轴；",12,fill="#555")
+b+=T(ox+250,oy-180,"能“看见颜色”又不需要平均的估计，",12,fill="#555")
+b+=T(ox+250,oy-160,"正是熵公设直接假设的东西。",12,fill="#555")
+b+=T(20,Ht-12,"注：纵轴上越往下越接近哥德巴赫（a 越小，另一边的两个素因子越悬殊；a = 1 就是哥德巴赫），但只要 a > 1，另一边仍然允许蓝色的数。",11,fill="#555")
+svg("fig7-two-axes.svg",Wd,Ht,b)

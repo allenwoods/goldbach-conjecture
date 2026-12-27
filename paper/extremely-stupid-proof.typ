@@ -505,6 +505,18 @@ $ \#\{n <= N-1 : n equiv t space (op("mod") q), n "与" N-n "都是素数"\} \ =
 
 【构造，类比】用本文的语言：三个素数时，“镜子”变成一整个二维的家族（N = p + q + r，固定 p 后对 q + r 是一面镜子，p 本身也在变）。对 p 的平均提供了一份共享的预算，就像第 9.1 节的熵预算。两个素数时没有这份平均，每面镜子只能靠自己。
 
+#strong[图像：一场考试与很多场考试。]; 两素数要求每一面镜子（每个 N）单独及格，镜子之间没有任何联系，每个 N 是一场独立的考试。三素数 N = p + q + r 不一样：先任意挑一个素数 r，剩下的问题是“N − r 能不能拆成两个素数”。r 有很多种选法，所以只要 N − r 这一大批镜子里有一面及格就行。也就是说，三素数只需要两素数的熵公设“在平均意义上”成立。
+
+#strong[为什么平均意义能证明：总能量是固定的。]; 【定理】在圆法里，记 S(α) = Σ#sub[p≤N]; (ln p)·e#super[2πipα];，则加权的三素数表示数等于 ∫₀¹ S(α)³ e#super[−2πiNα]; dα。把 \[0, 1\] 分成主弧（靠近分母小的有理数）和小弧（其余部分）。Parseval 恒等式给出 ∫₀¹ |S(α)|² dα = Σ#sub[p≤N]; (ln p)² ≈ N ln N，这就是“素数在所有频率上的总能量”，它是一个固定的预算。于是小弧部分至多是
+
+$ abs(integral_("小弧") S(alpha)^3 e^(-2 pi i N alpha) dif alpha) <= max_("小弧") abs(S(alpha)) dot integral_0^1 abs(S(alpha))^2 dif alpha . $
+
+Vinogradov 证明了小弧上 |S(α)| 比 N 小一个任意的对数幂，乘上预算 N ln N 之后仍然小于主项（约 N² 量级），三素数就成立了。两素数时被积函数只有 S(α)²，把 |S|² 积分起来恰好就是整个预算，没有多余的一个 |S| 可以用来“乘上一个小数”，所以小弧估计对单个 N 失效；但如果对 N 求平方和，同一个预算又能控制住大多数 N，这就是“几乎所有偶数都成立”的来历（Chudakov、van der Corput、Estermann，见第 9.6 节）。
+
+【构造，本文的解读】用熵公设的语言：所有镜子的“额外信息量”共享同一个总预算。如果大批镜子的额外信息量都很大，总量就会超支，所以大多数镜子一定是及格的，也就是平均意义下的公设自动成立。这和第 9.1 节 Tao 的熵递减是同一个道理。这里的对应是类比：本文的 Î(N) 并不就是圆法里的小弧积分，我们没有证明两者之间的定量关系。
+
+#strong[一句话：]; 从熵公设看，三素数和两素数的差别不在难度大小，而在于有没有一个“可以拿来平均的自由度”。
+
 == 9.4 Chowla 型猜想推出什么
 
 Preobrazhenskiĭ 与 Preobrazhenskaya 的预印本（arXiv:1405.0682，未经同行评审）称，一个推广的 Chowla 猜想（关于 Möbius / Liouville 函数的关联）借助 Bombieri 的结果基本上推出孪生素数猜想。【定理】Polymath 计划（2014）证明：在推广的 Elliott–Halberstam 猜想下，要么孪生素数猜想成立，要么每个足够大的偶数与某个两素数之和相差不超过 2。
@@ -585,6 +597,26 @@ $ hat(I)_1 (N) < 1 quad ==> quad hat(I)_1^(-) (N) < 1 quad ==> quad psi^(-) ((R(
 ))]
 
 【本文的判断】这张对照图说清了一件事：在方向一、二、三里继续把参数推到极限，都碰不到原点。如果想真正证明二元哥德巴赫猜想，需要的不是更强的单侧分布估计，而是把方向四里已经跨过奇偶障碍的那类工具（双线性估计）用到 p + q = N 这个一维情形上，直接排除图 5(c) 右边那种错位排列。
+
+#strong[三、两条放宽轴：一张更粗的图];
+
+#figure(image("figures/fig7-two-axes.svg", width: 100%))
+
+【构造，本文的整理】上面四个方向里，和二元哥德巴赫关系最直接的是方向一和方向二。把它们画成两条轴，已知结果的位置就一目了然。#strong[这个两轴分类是本文的整理，不是文献里现成的分类。];
+
+- #strong[横轴：能拿来平均的自由度（方向一）。]; 所谓自由度，是扣掉约束之后还剩几个能动的变量。两素数 p + q = N 在 N 固定后只剩 1 个自由变量，它正好用来数“有几对”，没有多余的可以拿来平均。沿横轴往右，每一步都多出一点可以平均的东西：
+  - #strong[Linnik 型结果：]; 每个足够大的偶数都是两个素数与 K 个 2 的幂之和（Linnik 1953）。加进几个很小的变量，就有了一点平均的余地。Heath-Brown 与 Puchta（2002）得到 K = 13，在 GRH 下 K = 7；据 Johnston 与 Trudgian 的综述（arXiv:2605.17825，预印本），目前无条件最好的是 Pintz 与 Ruzsa 的 K = 8，在 GRH 下他们自己得到 K = 6。
+  - #strong[几乎所有偶数：]; 对 N 本身平均（第 9.6 节）；Matomäki、Radziwiłł、Tao 把平均范围缩到了很短的一段 N。
+  - #strong[三素数：]; 多一个自由变量 r（第 9.3 节）。
+- #strong[纵轴：对颜色的容忍（方向二）。]; 筛法看不见颜色（第 4 节），所以只能证明“另一边是某种颜色之一”。这类结果常写成“1 + a”：每个足够大的偶数 N = p + rq，p、q 是素数，r 等于 1 或是一个不超过 q#super[a−1]; 的素数。a = 2 时另一边可以是任何“素数或两素数之积”；a 越小，另一边的两个素因子必须越悬殊；a = 1 时 r 只能是 1，就是哥德巴赫本身。
+  - #strong[陈景润（1973）：]; 1 + 2。
+  - #strong[李嘉旻、刘建亚（arXiv:2606.05224，预印本）：]; 无条件得到 1 + 1.9；假设 Elliott–Halberstam 猜想可以到 1 + 1.4。
+  - #strong[王建诏、朱涛宇、宋希丹（arXiv:2612.04863，预印本）：]; 1 + 1.745928，摘要称主定理已在 Lean 4 中相对于已知数学结果做了形式验证。
+  - #strong[“黎曼塔”公众号 2026 年 12 月 23 日的文章（署名 Lemmata）：]; 称在 GRH 下、ln N ≥ 10¹² 时得到相当于 1 + 1.99681 的结果（另一边是 qr，且 q \< r#super[0.99681];，两项都落在 (N/4, 3N/4) 里）。我们只读到公众号文章本身，没有找到论文或 Lean 仓库，它没有经过同行评审。按上面的写法，它比李嘉旻、刘建亚的无条件 1 + 1.9 弱。
+
+  纵轴上的所有结果，不管 a 多接近 1，只要 a \> 1，另一边就仍然允许“蓝色”的数（两个素数之积），所以颜色问题一点没有碰到。它们改进的是蓝色的数可以藏身的位置，而不是让蓝色消失。GRH 在这里的作用是让每一片上的单侧分布更精确（方向三），它不提供看见颜色的能力（第 9.2 节）。
+
+#strong[这张图说明什么。]; 二元哥德巴赫正好卡在两条轴都不放松的角落：没有平均可用，也不能容忍颜色。目前已知能“看见颜色”的工具有两类：一类是双线性估计（Friedlander–Iwaniec、Heath-Brown 在特殊形状上用过，方向四）；另一类是 Tao 的熵方法，但它需要平均（横轴）。所以真正缺的，是一种既能看见颜色、又不需要平均的估计。这正是熵公设直接假设掉的那件事。
 
 = 10. 为什么说它“极其愚蠢”：平行公设的类比，以及它在哪一层成立
 
@@ -894,4 +926,9 @@ PDF 由 Typst 排版：#raw("typst compile paper/extremely-stupid-proof.typ");�
 33. W. Banks, K. Ford, T. Tao. Large prime gaps and probabilistic models. arXiv:1908.08613.
 34. I. Kontoyiannis. Some information-theoretic computations related to the distribution of prime numbers. arXiv:0710.4076 (2007).
 35. E. Bombieri. The asymptotic sieve. #emph[Rend. Accad. Naz. XL]; (5) 1–2 (1976), 243–269.
+36. Yu. V. Linnik. #emph[Mat. Sbornik N.S.]; 74(32) (1953)（俄文；出处按 Johnston–Trudgian 的引用）.
+37. D. R. Heath-Brown, J.-C. Puchta. Integers represented as a sum of primes and powers of two. arXiv:math/0201299 (2002).
+38. D. R. Johnston, T. Trudgian. An update on the Linnik–Goldbach problem. arXiv:2605.17825（预印本）.
+39. J. Li, J. Liu（李嘉旻、刘建亚）. Theorem (1+1.9) on the Goldbach conjecture. arXiv:2606.05224（预印本）.
+40. J. Wang, T. Zhu, X. Song. The (1 + 1.745928) bound in Goldbach's problem via a quadratic refinement of Chen's weight. arXiv:2612.04863（预印本）.
 
