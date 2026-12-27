@@ -1,10 +1,8 @@
 # goldbach-conjecture
 
-Allen（林懿伦）与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini）关于哥德巴赫猜想的讨论记录、学术版论文（纯 Typst 排版）与 Lean 4 形式化证明。
+Allen（林懿伦）与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini）关于哥德巴赫猜想的讨论记录、论文与 Lean 4 形式化证明。
 
-## 论文（学术修订版，Typst）
-
-自本版本起，论文以 Typst 源文件为唯一排版与维护来源（已移除旧版 Markdown 及转换脚本）：
+## 论文
 
 - [PDF 成稿](paper/extremely-stupid-proof.pdf)（34 页，含中英文摘要、MSC 2020、三线表、编号公式、8 幅示意图、独立分页后记与附录 A–G［含面向非数学专业读者的 TL;DR 与核心概念科普释义］及 67 条参考文献）
 - [论文主文件](paper/extremely-stupid-proof.typ)（基于自包含学术模板 [paper/academic-template.typ](paper/academic-template.typ)）
@@ -17,7 +15,7 @@ Allen（林懿伦）与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM
 
 - `paper/compute_info.py`（依赖 `numpy`）：计算各偶数 `N` 与分辨率 `w` 下的剩余信息量 `Î_w(N)` 与 `R/K`。
 - `paper/ulam_check.py`（纯 Python 标准库）：按 Hardy–Littlewood 猜想 F 检验三个二次多项式在 `n ≤ 10⁶` 上的素数计数。
-- `paper/figures/`：8 张 SVG 示意图及其生成脚本 `make_figures.py`（图题由 Typst 自动编号排版）。
+- `paper/figures/`：8 张 SVG 示意图及其生成脚本 `make_figures.py`。
 
 ## Lean 4 形式化
 

@@ -8,7 +8,7 @@
   short-title: [局部–整体剩余熵公设、放宽坐标系与加乘耦合猜想谱系],
   author: [林懿伦],
   author-note: [本文研究构想与写作过程由作者与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini）借助协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 协作完成。各部分具体分工与核实说明见附录 F。],
-  date: [2026 年 12 月 27 日 · 学术修订版（Typst）],
+  date: [2026 年 12 月 27 日],
   msc: [11P32, 94A17, 11N36, 03F30],
   abstract-zh: [
     二元哥德巴赫猜想断言每个大于 $2$ 的偶数均可表示为两个素数之和。本文#strong[不]宣称无条件证明该猜想，而是研究一个严格的条件命题，并在加乘耦合公设谱系与算术逻辑层级中刻画哥德巴赫猜想的位置。其出发点在于加法与乘法一阶理论的可判定性反差：Presburger 算术 $(NN, +)$ 与 Skolem 算术 $(NN, times)$ 各自可判定，而叠加后的 $(NN, +, times)$ 不可判定。由此我们提出一条信息论意义上的单向先验公设（#strong[局部–整体剩余熵公设]）：在模 $W = product_(p <= w) p$（$w(N) = max(1, floor(log_2 floor(log_2 N)))$）的约化余数分片下，反射对合 $n mapsto N - n$ 两侧素性示性变量的条件互信息经局部独立预测接触率 $K_w (N)$ 归一化后，随偶数 $N -> infinity$ 趋于 $0$。
@@ -760,14 +760,14 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 - 计算 @tab:empirical-full：`python3 paper/compute_info.py 1000000 1000002 10000000 30030000`
 - 计算 @tab:ulam（Ulam 螺旋二次多项式检验，纯 Python 标准库）：`python3 paper/ulam_check.py`
 - 重新生成图 1–8：`python3 paper/figures/make_figures.py`
-- 编译本文 PDF（唯一排版源为 `paper/extremely-stupid-proof.typ` 与 `paper/academic-template.typ`，需 Noto Serif/Sans CJK SC 字体）：`typst compile paper/extremely-stupid-proof.typ`
+- 编译本文 PDF（需 Noto Serif/Sans CJK SC 字体）：`typst compile paper/extremely-stupid-proof.typ`
 
 = 方法说明与多模型协作记录 <app:collab>
 
 本文由作者林懿伦与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini）借助协同工具 #link("https://github.com/Hyprial/mobe/")[mobe] 协作完成。完整原始讨论记录保存于本仓库 `discussions/` 目录：
 - #strong[前期讨论（part 1）：] 作者提出的初始核心视角——尝试超越“数”的表象而从空间与对称出发重述问题、以平移和伸缩区分加法与乘法、探究广义素数结构与闭合桥。
 - #strong[后续收敛讨论（part 2 与总结文档）：] 与多个模型共同将上述直觉推进至阿代尔视角、局部–整体原理、奇偶障碍、接触面与条件互信息、余数通道与反相关错位模型、GRH 与纯筛法界限、公设三步极小化与四维放宽坐标系。
-- #strong[作者贡献与模型分工：] 空间思考框架、以收敛刻画整数、“数是一种幻觉”与“可数性投影”的哲学母题、整数熵公设及其与平行公设的类比、论文标题与研究定位来自作者；将直觉形式化为精确数学定义、完成并审校定理 A/A\*/B 与命题 C/D/E 的证明及反例边界、编写纯标准库数值脚本与 SVG 示意图、检索核实文献、执行 Lean 4 形式化证明及 Typst 学术排版由各模型协作完成。
+- #strong[作者贡献与模型分工：] 空间思考框架、以收敛刻画整数、“数是一种幻觉”与“可数性投影”的哲学母题、整数熵公设及其与平行公设的类比、论文标题与研究定位来自作者；将直觉形式化为精确数学定义、完成并审校定理 A/A\*/B 与命题 C/D/E 的证明及反例边界、编写数值脚本与 SVG 示意图、检索核实文献、执行 Lean 4 形式化证明及论文排版由各模型协作完成。
 
 文中标为已发表定理的引用均经过检索核实作者、标题、年份、出处与页码。正文中引用的近期预印本（[38]–[40]、[43]、[44]）均已对照 arXiv 原文核实并明确标示预印本身份；讨论记录 part 1 中提及的其余未核实预印本均未采用。
 
