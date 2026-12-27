@@ -17,7 +17,7 @@
 本项目由 Allen（林懿伦）与多个大语言模型（Claude、ChatGPT、DeepSeek、GLM-5.4、Kimi、Gemini 及豆包［Doubao］手机 App）借助协同工具 [mobe](https://github.com/Hyprial/mobe/) 等协作完成，包含学术论文（Typst 源码与 PDF 成稿）、Lean 4 形式化证明、数值复现脚本与完整讨论记录。
 
 **本文不宣称无条件证明二元哥德巴赫猜想。** 核心工作围绕三条主线展开：
-1. **条件推演与极小等价核**：提出单向的“局部–整体剩余熵公设”（在扣除小素数余数分片后，镜像 $n \mapsto N - n$ 两侧素性变量的条件互信息经归一化后趋于 $0$），用三步初等信息论不等式导出哥德巴赫猜想及二元 Hardy–Littlewood 公式（定理 A/B），并经三步“瘦身”证明最小核心与哥德巴赫猜想逐点等价（命题 E）。
+1. **条件推演与极小等价核**：提出单向的“局部–整体剩余熵公设”（在扣除小素数余数分片后，镜像 $n \mapsto N - n$ 两侧素性变量的条件互信息经归一化后趋于 $0$），由此导出充分大偶数的哥德巴赫表示及二元 Hardy–Littlewood 公式（定理 A/B 与引理 K）。命题 E 的判据逐点等价于存在两个不同素数的表示。普通表示还要计入 $p+p$。
 2. **四维可视化放宽坐标系**：以熵公设为原点，将三素数圆法、陈氏“1 + 2”、Bombieri–Vinogradov、广义黎曼猜想（GRH）与函数域结果统一排布在同一放宽坐标系下，并借助三类显式反例（稀疏删除集合、$\mathbb{F}_2[t]$ 中的 $t^2 + t$、Selberg 奇偶伪权重）刻画各方向的障碍边界。
 3. **一般加乘耦合公设树与“数形结合”人机协同**：将镜像构型推广至一般 $k$ 分量算术构型（定理 A\*），把孪生素数、$k$ 元组与 Bateman–Horn 纳入同一 $\Pi_3$ 公设树，阐明 $\Pi_1$ 独立性陷阱；同时探索由人类提出跨维度坐标、AI 在“数”（Lean 4 与数值工具）和“形”（空间图景与坐标系）两个方向协同搭桥的研究范式。
 
@@ -36,7 +36,7 @@
 见 [Lean 4 形式化说明](lean/README.md)（**Lean 4.37.1 + Mathlib v4.37.1**，`lake build` 通过，**零 `sorry`、零自定义公理**；`Check.lean` 打印审计的 22 条核心定理仅依赖 `[propext, Classical.choice, Quot.sound]`）：
 
 - `lean/GoldbachEntropy/Basic.lean`：核心下界、定理 A、推论 A′/A″、定理 B（以引理 K 为显式前提）与命题 C 单片 $\chi^2$ 上界。
-- `lean/GoldbachEntropy/Slim.lean`：命题 E（公设的三步极小化、$N = 10$ 严格削弱见证及最小核心与哥德巴赫的双向等价）。
+- `lean/GoldbachEntropy/Slim.lean`：命题 E（公设的三步极小化、$N = 10$ 严格削弱见证及最小核心与约化表示存在性的双向等价）。
 - `lean/GoldbachEntropy/General.lean`：一般 $k$ 分量构型上的定理 A\*（两格数据处理不等式、相对熵下界、存在性、渐近稳定性）与单片 $2 \times 2$ 相对熵链式分解。
 
 ```bash
@@ -46,6 +46,8 @@ lake build
 ```
 
 ### 数值计算与绘图脚本
+
+- `python3 paper/check_kl_converse.py`（纯 Python 标准库）复核第 6.3 节的三变量反例。固定边际、保持三者同时发生的概率不变，所有格的相对误差趋零，归一化相对熵仍可趋于 $1/2$。
 
 - `paper/compute_info.py`（依赖 `numpy`）：计算指定偶数 $N$ 与分辨率 $w$ 下的归一化剩余信息量 $\hat{I}_w(N)$ 与 $R/K$。
   ```bash
@@ -74,7 +76,7 @@ lake build
 This repository collects the paper, Lean 4 formal proofs, reproducible numerical/plotting scripts, and raw discussion archive produced collaboratively by Allen (林懿伦) and multiple large language models (Claude, ChatGPT, DeepSeek, GLM-5.4, Kimi, Gemini, and the Doubao［豆包］mobile app) with the assistance of [mobe](https://github.com/Hyprial/mobe/).
 
 **This work does not claim an unconditional proof of the binary Goldbach conjecture.** Instead, it pursues three tightly connected goals:
-1. **Conditional deduction & minimal equivalence core**: We formulate a one-way *local–global residual entropy postulate* stating that, modulo small primes $W = \prod_{p \le w} p$, the normalized conditional mutual information between $[n \text{ prime}]$ and $[N - n \text{ prime}]$ vanishes as even $N \to \infty$. Three elementary information-theoretic inequalities yield Goldbach representations and the binary Hardy–Littlewood formula (Theorems A & B), and a three-step minimization strips away redundant assumptions down to a minimal core strictly equivalent to Goldbach's conjecture (Proposition E).
+1. **Conditional deduction & minimal equivalence core**: We formulate a one-way *local–global residual entropy postulate* stating that, modulo small primes $W = \prod_{p \le w} p$, the normalized conditional mutual information between $[n \text{ prime}]$ and $[N - n \text{ prime}]$ vanishes as even $N \to \infty$. This gives representations for sufficiently large even integers and, with Lemma K, the binary Hardy–Littlewood asymptotic. Proposition E characterizes a representation by two distinct primes. Ordinary Goldbach representations also allow $p+p$.
 2. **A 4D relaxation coordinate system**: Placing the postulate at the origin, we organize classical analytic number theory results—ternary Goldbach / circle method, Chen's $1 + 2$, Bombieri–Vinogradov, GRH, and function-field theorems—along four relaxation axes, delimiting obstacle boundaries with explicit counterexamples (sparse deletion sets, $t^2 + t$ in $\mathbb{F}_2[t]$, and Selberg parity weights).
 3. **General coupling postulate tree & human–AI synergy**: We generalize the mirror configuration to arbitrary $k$-tuple configurations (Theorem A\*), embedding Goldbach, twin primes, $k$-tuples, and Bateman–Horn into a unified $\Pi_3$ postulate tree and clarifying the $\Pi_1$ independence trap—while exploring a human–AI research workflow where humans propose new coordinate perspectives and AI bridges both *number* (Lean 4 and numerical checks) and *shape* (spatial intuition and visual maps).
 
@@ -93,7 +95,7 @@ This repository collects the paper, Lean 4 formal proofs, reproducible numerical
 See [lean/README.md](lean/README.md) (**Lean 4.37.1 + Mathlib v4.37.1**; `lake build` succeeds with **no `sorry` and no custom axioms**—all 22 audited theorems in `Check.lean` depend only on `[propext, Classical.choice, Quot.sound]`):
 
 - `lean/GoldbachEntropy/Basic.lean`: Core inequalities, Theorem A, Corollaries A′/A″, Theorem B (conditional on Lemma K), and the cellwise $\chi^2$ bound of Proposition C.
-- `lean/GoldbachEntropy/Slim.lean`: Proposition E (three-step minimization, the $N = 10$ strict-weakening witness, and logical equivalence between the minimal core and Goldbach's conjecture).
+- `lean/GoldbachEntropy/Slim.lean`: Proposition E (three-step minimization, the $N = 10$ strict-weakening witness, and equivalence of the minimal core to a representation by distinct primes).
 - `lean/GoldbachEntropy/General.lean`: Theorem A\* for arbitrary $k$-tuple configurations (two-cell DPI, relative-entropy lower bound, existence, asymptotic stability) and the cellwise $2 \times 2$ KL chain decomposition.
 
 ```bash
@@ -103,6 +105,8 @@ lake build
 ```
 
 ### Reproducible Scripts & Figures
+
+- `python3 paper/check_kl_converse.py` (standard library) checks the three-variable example in §6.3. The marginals and triple count are exact, yet the normalized divergence can approach $1/2$ even as all relative cell errors vanish.
 
 - `paper/compute_info.py` (requires `numpy`): Computes normalized residual information $\hat{I}_w(N)$ and $R/K$ across even $N$ and resolutions $w$.
   ```bash

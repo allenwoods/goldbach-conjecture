@@ -33,7 +33,7 @@
 | `theoremA_slim2` | 4.4 节 / 附录 A.10 | `N ≥ 3` 且 `Î₁⁻(N) < 1` ⇒ `N = p + q`（无需 `K > 0` 前提与 Siegel–Walfisz） |
 | `unconditioned_headroom` | 4.4 节 / 附录 A.10 | `33/50 ≤ a/b ≤ 1` 且 `0 < b ≤ 1/10` 时，`dMinus a b / b < 1/7` |
 | `slim_hierarchy` | 4.4 节 / 附录 A.10 | `Î₁ < 1 ⇒ Î₁⁻ < 1 ⇒ ψ⁻(R/K₁) < 1` |
-| `minimal_core_iff_goldbach` | 4.4 节 / 附录 A.10 | `ψ⁻(R/K₁) < 1 ↔ ∃ 互素素数 p + q = N`（与哥德巴赫双向等价） |
+| `minimal_core_iff_goldbach` | 4.4 节 / 附录 A.10 | `ψ⁻(R/K₁) < 1 ↔ ∃ 互素素数 p + q = N`（等价于存在两个不同素数的表示，普通表示还允许 p = q） |
 
 ## 已检查的一般构型与耦合公设族（`GoldbachEntropy/General.lean`，定理 A\*）
 
