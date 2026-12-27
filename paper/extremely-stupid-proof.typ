@@ -1041,7 +1041,7 @@ PDF 由 Typst 排版：#raw("typst compile paper/extremely-stupid-proof.typ");�
 59. B. Green, T. Tao. The Möbius function is strongly orthogonal to nilsequences. #emph[Annals of Mathematics]; 175 (2012), no. 2.
 60. T. Tao, J. Teräväinen. Odd order cases of the logarithmically averaged Chowla conjecture. #emph[Journal de Théorie des Nombres de Bordeaux]; 30 (2018), no. 3, 997 起. arXiv:1710.02112.
 61. Th. Skolem. Einige Bemerkungen zur axiomatischen Begründung der Mengenlehre. 第五届斯堪的纳维亚数学家大会报告，Helsinki, 1922.
-62. H. Huber. Zur analytischen Theorie hyperbolischer Raumformen und Bewegungsgruppen. #emph[Mathematische Annalen]; 138 (1959), 1–26.
+62. H. Huber. Zur analytischen Theorie hyperbolischer Raumformen und Bewegungsgruppen. #emph[Mathematische Annalen]; 138 (1959).
 63. A. Selberg. Harmonic analysis and discontinuous groups in weakly symmetric Riemannian spaces with applications to Dirichlet series. #emph[Journal of the Indian Mathematical Society]; 20 (1956), 47–87.
 64. A. Weil. #emph[Sur les courbes algébriques et les variétés qui s'en déduisent];. Hermann, 1948.
 65. A. Connes. Trace formula in noncommutative geometry and the zeros of the Riemann zeta function. #emph[Selecta Mathematica (N.S.)]; 5 (1999), 29–106. arXiv:math/9811068.
