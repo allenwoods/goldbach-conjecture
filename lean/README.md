@@ -1,0 +1,62 @@
+# Lean 4 形式化：熵公设 ⇒ 哥德巴赫
+
+论文《An Extremely Stupid Proof of the Goldbach Conjecture under the Help of LLMs》核心证明的 Lean 4 形式化。
+
+- Lean 4.37.1，Mathlib v4.37.1（见 `lean-toolchain`、`lakefile.toml`、`lake-manifest.json`）。
+- 构建：`lake exe cache get`（可选，下载 Mathlib 预编译缓存）然后 `lake build`。
+- 结果：`lake build` 通过，**没有 sorry，没有自定义 axiom**。`GoldbachEntropy/Check.lean` 打印的主要定理只依赖 Lean 的三条标准公理 `propext`、`Classical.choice`、`Quot.sound`。
+
+## 已检查的内容（`GoldbachEntropy/Basic.lean`）
+
+| Lean 名称 | 论文中的位置 | 内容 |
+|---|---|---|
+| `lower_bound_c` | 附录 A.3 | 对一切 c > 0，R·log c + K − c·K ≤ I |
+| `lower_bound_psi`、`ihat_ge_psi` | 定理 A 的不等式 | K·ψ(R/K) ≤ I，即 Î ≥ ψ(R/K) |
+| `no_contact` | 定理 A | 没有接触点时 I ≥ K |
+| `theoremA` | 定理 A | K > 0 且 Î < 1 ⇒ N = p + q，p、q 是与 N 互素的素数（定性存在性；正文 4.1 节的逆函数定量下界未展开） |
+| `EntropyPostulate`、`WeakEntropyPostulate` | 正文 3.2 节 | 熵公设作为 Lean 命题，只作为假设使用 |
+| `goldbach_eventually` | 推论 A′ | 熵公设 ⇒ 足够大的偶数都是两素数之和 |
+| `goldbach_of_effective` | 推论 A″ | 有效熵公设 + 计算验证（作为前提）⇒ 完整的哥德巴赫猜想 |
+| `ratio_of_entropy` | 定理 B 第一步 | 熵公设 ⇒ R/K → 1 |
+| `R_mul_card` | 正文 3.2 节 | R·φ(N) = r*(N) |
+| `theoremB` | 定理 B | 熵公设 + 引理 K（作为前提）⇒ r*(N) ~ S(N)·N/(log N)² |
+| `D2_le_chi2` | 命题 C 上界 | 0 < p, q < 1 时每一片的相对熵 ≤ χ² 表达式（单片形式） |
+
+## 已检查的公设削弱（`GoldbachEntropy/Slim.lean`，命题 E）
+
+| Lean 名称 | 论文中的位置 | 内容 |
+|---|---|---|
+| `ihatMinus_le_ihat` | 正文 4.4 节 / A.10 第一步 | 单侧版本 `Î⁻_W(N) ≤ Î_W(N)`（不强于原双侧互信息） |
+| `theoremA_slim1` | 正文 4.4 节 / A.10 第一步 | `W > 0`、`K > 0` 且 `Î⁻_W(N) < 1` ⇒ `N = p + q`（互素素数对） |
+| `witness_N10` | 正文 4.4 节 / A.10 第一步 | `Î₁⁻(10) = 0 < 1 < Î₁(10)`（真实素数上的严格削弱见证） |
+| `K_N_one_pos` | 正文 4.4 节 / A.10 第二步 | 对一切 `N ≥ 3`，不按余数分片（`w = 1`）时 `0 < K₁(N)` 自动成立 |
+| `theoremA_slim2` | 正文 4.4 节 / A.10 第二步 | `N ≥ 3` 且 `Î₁⁻(N) < 1` ⇒ `N = p + q`（无需 `K > 0` 前提与 Siegel–Walfisz） |
+| `unconditioned_headroom` | 正文 4.4 节 / A.10 第二步 | `33/50 ≤ a/b ≤ 1` 且 `0 < b ≤ 1/10` 时，`dMinus a b / b < 1/7` |
+| `slim_hierarchy` | 正文 4.4 节 / A.10 第三步 | `Î₁ < 1 ⇒ Î₁⁻ < 1 ⇒ ψ⁻(R/K₁) < 1` |
+| `minimal_core_iff_goldbach` | 正文 4.4 节 / A.10 第三步 | `ψ⁻(R/K₁) < 1 ↔ ∃ 互素素数 p + q = N`（与哥德巴赫双向等价） |
+
+## 已检查的一般构型与耦合公设族（`GoldbachEntropy/General.lean`，定理 A\*）
+
+| Lean 名称 | 论文中的位置 | 内容 |
+|---|---|---|
+| `dBin_le_klDiv` | 附录 A.11 | 有限空间上两格合并的数据处理不等式 `d(P(E) ‖ Q(E)) ≤ D(P ‖ Q)` |
+| `ihat_gen_ge_psi` | 附录 A.11 | 一般分片与参考分布下 `K > 0 ⇒ ψ(R/K) ≤ Î` |
+| `ratio_tendsto_one_gen` | 正文 6.2 节 | 一般构型上的稳定性：`K_m > 0` 且 `Î_m → 0 ⇒ R_m/K_m → 1` |
+| `theoremA_star_psi` | 正文 6.2 节 / A.11 | 任意 k 分量构型 `L`、有限样本集 `S` 与正边缘独立参考模型 `Q` 下 `ψ(R_cfg/K_cfg) ≤ Î_cfg` |
+| `theoremA_star` | 定理 A\* | `W > 0`、`K_cfg > 0` 且 `Î_cfg < 1 ⇒ ∃ n ∈ S, ∀ i, (L i n).Prime` |
+| `kl_chain_decomp_2x2` | 正文 6.2 节 | 单片 2×2 链式分解 `D(P_{ξη} ‖ Q_ξ ⊗ Q_η) = I(ξ; η) + D(P_ξ ‖ Q_ξ) + D(P_η ‖ Q_η)` |
+
+## 作为前提写出、没有在 Lean 中检查的
+
+- **引理 K**（附录 A.4）：预测接触率的渐近公式，证明需要 Siegel–Walfisz 定理，Mathlib 中没有。`theoremB` 把它作为假设 `hLemmaK`。
+- **4×10¹⁸ 以内的计算验证**（Oliveira e Silva、Herzog、Pardi 2014）：`goldbach_of_effective` 把它作为假设 `hverified`。
+
+## 没有形式化的
+
+命题 D（HL-AP ⇒ 熵公设）、稀疏删除集合（附录 A.8）、Î(N) < 1 的可判定性（附录 A.9）、数值表。
+
+## 与论文定义的细微差别
+
+- `Ω N` 取 0 ≤ n < N 且 gcd(N, n) = 1；N ≥ 2 时与论文的 1 ≤ n ≤ N − 1 相同，元素个数就是欧拉函数 φ(N)。
+- 论文约定 K = 0 时 Î = +∞；Lean 里除以 0 得 0，所以公设中显式要求 K > 0。
+- 对数用 Mathlib 的 `Real.log`，约定 log 0 = 0，和论文中 0·ln 0 = 0 的约定一致。

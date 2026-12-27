@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="639" height="310" viewBox="0 0 639 310" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect width="639" height="310" fill="white"/>
+<text x="20" y="28" font-size="16" text-anchor="start" fill="#222" font-weight="bold">图 3　镜子与接触点（以 N = 50 为例）</text>
+<text x="20" y="52" font-size="13" text-anchor="start" fill="#222" font-weight="normal">上排：n 是素数的位置；下排：镜子另一侧 N - n 是素数的位置</text>
+<rect x="35.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="35.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="57.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="101.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="101.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="123.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="145.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="167.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="167.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="211.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="233.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="233.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="255.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="277.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="321.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="343.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="365.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="365.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="387.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="431.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="431.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="453.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="475.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="497.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="497.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<rect x="541.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="563.5" y="98" width="9" height="24" fill="#f5d7d3"/>
+<rect x="563.5" y="178" width="9" height="24" fill="#d6e4f0"/>
+<line x1="30" y1="110" x2="578" y2="110" stroke="#999"/>
+<line x1="30" y1="190" x2="578" y2="190" stroke="#999"/>
+<circle cx="51" cy="110" r="4.5" fill="#c0392b"/>
+<rect x="56" y="92" width="12" height="116" fill="none" stroke="#27ae60" stroke-width="2.5" rx="4"/>
+<circle cx="62" cy="110" r="4.5" fill="#c0392b"/>
+<circle cx="62" cy="190" r="4.5" fill="#2471a3"/>
+<circle cx="84" cy="110" r="4.5" fill="#c0392b"/>
+<text x="84" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">5</text>
+<rect x="100" y="92" width="12" height="116" fill="none" stroke="#27ae60" stroke-width="2.5" rx="4"/>
+<circle cx="106" cy="110" r="4.5" fill="#c0392b"/>
+<circle cx="106" cy="190" r="4.5" fill="#2471a3"/>
+<circle cx="128" cy="190" r="4.5" fill="#2471a3"/>
+<text x="139" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">10</text>
+<circle cx="150" cy="110" r="4.5" fill="#c0392b"/>
+<rect x="166" y="92" width="12" height="116" fill="none" stroke="#27ae60" stroke-width="2.5" rx="4"/>
+<circle cx="172" cy="110" r="4.5" fill="#c0392b"/>
+<circle cx="172" cy="190" r="4.5" fill="#2471a3"/>
+<text x="194" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">15</text>
+<circle cx="216" cy="110" r="4.5" fill="#c0392b"/>
+<rect x="232" y="92" width="12" height="116" fill="none" stroke="#27ae60" stroke-width="2.5" rx="4"/>
+<circle cx="238" cy="110" r="4.5" fill="#c0392b"/>
+<circle cx="238" cy="190" r="4.5" fill="#2471a3"/>
+<text x="249" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">20</text>
+<circle cx="260" cy="190" r="4.5" fill="#2471a3"/>
+<circle cx="282" cy="110" r="4.5" fill="#c0392b"/>
+<text x="304" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">25</text>
+<circle cx="326" cy="190" r="4.5" fill="#2471a3"/>
+<circle cx="348" cy="110" r="4.5" fill="#c0392b"/>
+<text x="359" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">30</text>
+<rect x="364" y="92" width="12" height="116" fill="none" stroke="#27ae60" stroke-width="2.5" rx="4"/>
+<circle cx="370" cy="110" r="4.5" fill="#c0392b"/>
+<circle cx="370" cy="190" r="4.5" fill="#2471a3"/>
+<circle cx="392" cy="190" r="4.5" fill="#2471a3"/>
+<text x="414" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">35</text>
+<rect x="430" y="92" width="12" height="116" fill="none" stroke="#27ae60" stroke-width="2.5" rx="4"/>
+<circle cx="436" cy="110" r="4.5" fill="#c0392b"/>
+<circle cx="436" cy="190" r="4.5" fill="#2471a3"/>
+<circle cx="458" cy="190" r="4.5" fill="#2471a3"/>
+<text x="469" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">40</text>
+<circle cx="480" cy="110" r="4.5" fill="#c0392b"/>
+<rect x="496" y="92" width="12" height="116" fill="none" stroke="#27ae60" stroke-width="2.5" rx="4"/>
+<circle cx="502" cy="110" r="4.5" fill="#c0392b"/>
+<circle cx="502" cy="190" r="4.5" fill="#2471a3"/>
+<circle cx="524" cy="190" r="4.5" fill="#2471a3"/>
+<text x="524" y="222" font-size="11" text-anchor="middle" fill="#666" font-weight="normal">45</text>
+<rect x="540" y="92" width="12" height="116" fill="none" stroke="#27ae60" stroke-width="2.5" rx="4"/>
+<circle cx="546" cy="110" r="4.5" fill="#c0392b"/>
+<circle cx="546" cy="190" r="4.5" fill="#2471a3"/>
+<circle cx="557" cy="190" r="4.5" fill="#2471a3"/>
+<line x1="304.0" y1="80" x2="304.0" y2="210" stroke="#555" stroke-dasharray="5 4"/>
+<text x="304.0" y="76" font-size="12" text-anchor="middle" fill="#555" font-weight="normal">镜子轴 N/2</text>
+<text x="20" y="250" font-size="13" text-anchor="start" fill="#222" font-weight="normal">绿框 = 接触点：n 和 N - n 同时是素数（3+47, 7+43, 13+37, 19+31 及其镜像）。</text>
+<text x="20" y="270" font-size="13" text-anchor="start" fill="#222" font-weight="normal">浅色底 = “加粗”的素数区域：不被 2、3、5 整除的位置（低分辨率下看起来像素数的地方）。</text>
+<text x="20" y="290" font-size="13" text-anchor="start" fill="#222" font-weight="normal">浅色底的上下重叠 = 不上色的接触面，它只用局部（余数）信息就能算出来，给出预测的接触个数。</text>
+
+</svg>
