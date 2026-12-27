@@ -722,6 +722,16 @@ Green 与 Tao（2008）[14] 证明素数含任意长等差数列的方法论与�
 
 在更广泛的算术几何文献中，Bost 与 Connes（1995）[20] 构造了在逆温度 $beta = 1$ 处发生对称性自发破缺的量子统计系统；Connes 与 Consani（2014）[21] 提出“算术位点”以试图不预先依赖素数重建算术舞台；Borger（2009）[22] 则通过 $lambda$-环刻画“一元域” $FF_1$。本文仅借用其几何直观，不依赖这些框架中的具体定理。
 
+== 算术张量几何（ATG）前沿预印本与哥德巴赫奇偶分水岭
+
+2026 年 11 月至 12 月，围绕 Strassen（1988）[71] 的张量渐近谱理论，OpenAI 数学仓库与 Levent Alpöge 等相继公布了一批未经同行评审的前沿手稿与 Lean 形式化代码（统称“欧几里得张量几何”与“算术张量几何”［Arithmetic Tensor Geometry, ATG］[72]；关于两套公理与证明结构的独立学术梳理见 Eto [73] 与 Feng [74]），宣称将矩阵乘法复杂度下界推广至一系列丢番图与谱问题（包括 `abc` 猜想、Vojta 猜想、Beal 猜想、Schanuel 猜想及 Dedekind $zeta$ 函数的扩展黎曼猜想 ERH。注：截至本文写作时，其中部分 Lean 导出文件虽经独立编译复核，但顶层形式化题面对齐与完整同行评审尚未完成，故本文不将其视作已确立定理）。
+
+从方法论结构看，ATG 与本文框架存在三处深层呼应：（1）#strong[脱离 $+1$ 扁平递推]：不沿一维整数轴作逐点归纳，而是将算术对象嵌入平面布点张量 $(T; y)$，沿张量幂 $T^(times.o N)$ 做渐近放大以消去 $o(N)$ 边界误差；（2）#strong[单调信息代价下界]：以平面站点凸包半周长（mean width）对跨站点共享索引定价，其“单脚局部线性映射不增价格”（张量限制单调性）与本文定理 A 依赖的数据处理不等式同构；（3）#strong[阿代尔局部–整体对账]：将经典大小–整除乘积公式推广为跨所有素数位 $v$ 与无穷位的张量比较不等式 $sum_v n_v Gamma_v (T) <= lambda h(T)$，以全局对数高度约束实数微扰 $L$ 与高次幂整除跳变 $G$（$Y = Z + G + L$）所能换取的局部降秩收益。
+
+然而，上述手稿并未解决二元哥德巴赫猜想或孪生素数猜想，本文的四维放宽坐标系与奇偶分析恰好揭示了横亘其间的两道结构分水岭：
+1. #strong[单侧零点界穿不透双侧奇偶墙：] 如第 @sec:compass 节及附录 C.2（@tab:grh-cmp）所示，即便 ERH/GRH 最终获证，其提供给筛法的仍是 $theta = 1\/2$ 水平的单侧余数分布控制，无法排除镜像两侧“素数对半素数”的拉链式反相关错位；
+2. #strong[高次素数幂降秩与无平方因子 $plus.minus 1$ 奇偶盲区：] `abc` 与 Beal 等乘法刚性问题的反例天生携带高次素数幂因子 $p^m$（大 $m$），在张量 $T_m = op("diag")(1, p^m)$ 中模 $p^m$ 引发剧烈秩坍缩，从而冲破全局高度预算；相反，二元哥德巴赫中的素数 $p$ 与半素数 $q_1 q_2$ 均为无平方因子数（$v_p <= 1$），二者仅相差 Liouville 奇偶符号 $lambda = plus.minus 1$。Eto（2026）[73, 定理 II] 对正方形四顶点张量的分析恰好揭示了这一盲区的微观原型：将完全独立的系数矩阵 $C_1 = mat(1, 1; 1, 1)$（展平秩 $1$）与含单个负号耦合的矩阵 $C_(-1) = mat(-1, 1; 1, 1)$（展平秩 $2$，对应四量子比特簇态）置于正方形对角线上，因二者模 $2$ 同余，满足 ATG 几何公理的一切泛函（preflats/flats）对两者给出完全相同的价格 $4 ln 2$，无法分辨该 $-1$ 奇偶耦合。因此，若欲将张量定价几何推进至二元哥德巴赫猜想，核心挑战正在于构造能穿透小模同余表象、对无平方因子数双线性拆分敏感的新型张量构型或谱泛函。
+
 = Lean 4 形式化验证审计 <app:lean>
 
 开源仓库（#link("https://github.com/allenwoods/goldbach-conjecture")[https://github.com/allenwoods/goldbach-conjecture]）中的 `lean/` 目录为一个基于 Lean 4.37.1 与 Mathlib v4.37.1 的完整形式化项目。执行 `lake build`（共 4,257 个构建任务）通过，#strong[不含任何 `sorry`，不引入任何自定义公理]；`GoldbachEntropy/Check.lean` 打印审计的 22 条核心定理全部仅依赖 Lean 的三条标准基础公理：`propext`、`Classical.choice` 与 `Quot.sound`。熵公设在形式化中仅作为命题（`Prop`）类型的假设出现，从不被证明，忠实对应“先验公设”的认识论地位。
@@ -771,7 +781,7 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 - #strong[后续收敛讨论（part 2 与总结文档）：] 与多个模型共同将上述直觉推进至阿代尔视角、局部–整体原理、奇偶障碍、接触面与条件互信息、余数通道与反相关错位模型、GRH 与纯筛法界限、公设三步极小化与四维放宽坐标系。
 - #strong[作者贡献与模型分工：] 空间思考框架、以收敛刻画整数、“数是一种幻觉”与“可数性投影”的哲学母题、整数熵公设及其与平行公设的类比、论文标题与研究定位来自作者；将直觉形式化为精确数学定义、完成并审校定理 A/A\*/B 与命题 C/D/E 的证明及反例边界、编写数值脚本与 SVG 示意图、检索核实文献、执行 Lean 4 形式化证明及论文排版由各模型协作完成。
 
-文中标为已发表定理的引用均经过检索核实作者、标题、年份、出处与页码。正文中引用的近期预印本（[38]–[40]、[43]、[44]）均已对照 arXiv 原文核实并明确标示预印本身份；讨论记录 part 1 中提及的其余未核实预印本均未采用。
+文中标为已发表定理的引用均经过检索核实作者、标题、年份、出处与页码。正文中引用的近期预印本（[38]–[40]、[43]、[44]、[72]–[74]）均已对照 arXiv 或 GitHub 原文核实并明确标示预印本身份；讨论记录 part 1 中提及的其余未核实预印本均未采用。
 
 = 面向非数学专业读者的通俗导读与核心概念释义 <app:tldr>
 
@@ -864,7 +874,7 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 
 1. #strong[切口一：先对“弱算术公理”（如 `IOpen` 与 $I Delta_0$）证独立。] 对完整 `PA` 而言，Tennenbaum 定理表明其任何非标准模型的加法与乘法都不可递归计算 [70]，因而极难显式写下公式化的模型。然而在弱算术系统中，Shepherdson（1964）[68] 利用实代数数系数上的 Puiseux 分数幂级数显式构造出开放归纳 `IOpen` 的可计算非标准模型，并在其中打破了标准整数的常规素数性质。考察“仅凭低阶归纳能否排除附录 B 中的奇偶拉链错位”，不仅远比完整 `PA` 现实，也直接联通有界算术与计算复杂性前沿。
 2. #strong[切口二：以 $Pi_3$ 的渐近熵公设 $E$（而非 $Pi_1$ 的哥德巴赫）作为独立性靶标。] Paris 与 Harrington（1977）[69] 通过构造 `PA` 的非标准模型，给出了首个自然的组合数论 `PA`-独立命题（加强版有限 Ramsey 定理，属 $Pi_2$ 语句）。相较于会触发“一旦独立即在标准模型自动为真”的 $Pi_1$ 哥德巴赫陈述，渐近熵公设 $E$ 具有 $forall epsilon in QQ_(>0), exists N_0, forall N >= N_0$ 的三层交替量词（$Pi_3$），不会发生真值向标准模型的刚性塌缩，在模型论紧致性与快速增长指标函数的构造上拥有更大的自由度。
-3. #strong[切口三：跳出以 $+1$ 为主角的扁平公理，转向对称几何或跨尺度熵流底座。] 传统皮亚诺公理之所以难于刻画加乘关系，根源在于它把 $+1$ 平移当作第一性操作、将乘法降格为派生运算。如后记与附录 C.1 所提示的，若未来在阿代尔空间 [19, 65]、双曲仿射群 $a x + b$ [62, 63] 或一元域 $FF_1$ 纲领 [21, 22] 中重构公理底座，使平移与伸缩从起点即平起平坐，或者仿照 Tao（2016）[12] 沿覆盖塔分辨率步进 $w mapsto w'$ 建立排除奇偶不动点的跨尺度条件熵耗散公理，那么“扣除局部周期后加乘正交（零剩余熵）”便有望像几何中的平行公设或物理中的各向同性公设一样，成为一条名正言顺、一目了然的基础公理。
+3. #strong[切口三：跳出以 $+1$ 为主角的扁平公理，转向对称几何或跨尺度熵流底座。] 传统皮亚诺公理之所以难于刻画加乘关系，根源在于它把 $+1$ 平移当作第一性操作、将乘法降格为派生运算。如后记与附录 C.1 所提示的，若未来在阿代尔空间 [19, 65]、双曲仿射群 $a x + b$ [62, 63] 或一元域 $FF_1$ 纲领 [21, 22]（包括附录 C.8 评述的基于 Strassen 渐近谱与阿代尔定价的算术张量几何前沿探索 [71–73]）中重构公理底座，使平移与伸缩从起点即平起平坐，或者仿照 Tao（2016）[12] 沿覆盖塔分辨率步进 $w mapsto w'$ 建立排除奇偶不动点的跨尺度条件熵耗散公理，那么“扣除局部周期后加乘正交（零剩余熵）”便有望像几何中的平行公设或物理中的各向同性公设一样，成为一条名正言顺、一目了然的基础公理。
 
 #heading(level: 1, numbering: none)[参考文献]
 
@@ -938,3 +948,7 @@ $ hat(I)_w (N) approx ((1 - rho_w)^2) / (2 (1 - macron(p))^2) + ("有接触可�
 #bib-item(68)[J. C. Shepherdson. A non-standard model for a free variable fragment of number theory. #emph[Bulletin de l'Académie Polonaise des Sciences, Série des Sciences Mathématiques, Astronomiques et Physiques] 12 (1964), 79–86.]
 #bib-item(69)[J. Paris, L. Harrington. A mathematical incompleteness in Peano Arithmetic. In J. Barwise (ed.), #emph[Handbook of Mathematical Logic], North-Holland, Amsterdam, 1977, 1133–1142.]
 #bib-item(70)[R. Kaye. #emph[Models of Peano Arithmetic]. Oxford Logic Guides 15, Clarendon Press / Oxford University Press, Oxford, 1991.]
+#bib-item(71)[V. Strassen. The asymptotic spectrum of tensors. #emph[Journal für die reine und angewandte Mathematik] 384 (1988), 102–152.]
+#bib-item(72)[OpenAI. Euclidean geometry in the asymptotic spectrum of tensors (2026-11-24); Arithmetic tensor geometry, and Adelic comparison for tensors and Hodge filtrations (2026-12-11/12). Unrefereed preprints in #link("https://github.com/openai/math")[github.com/openai/math] (2026).]
+#bib-item(73)[T. Eto. The integers we thought we knew: Arithmetic tensor geometry through the proofs of Alpöge and OpenAI. arXiv:2612.39031 (preprint, 2026).]
+#bib-item(74)[P. Feng. Arithmetic tensor geometry and the cost of sharing information. arXiv:2612.21913 (preprint, 2026).]
